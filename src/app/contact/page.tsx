@@ -1,177 +1,102 @@
-'use client';
-import { useState } from 'react';
-import {
-  Container,
-  Typography,
-  Box,
-  Grid,
-  Card,
-  CardContent,
-  Link,
-  Stack,
-  Button,
-} from '@mui/material';
-import EmailIcon from '@mui/icons-material/Email';
-import LinkedInIcon from '@mui/icons-material/LinkedIn';
-import GitHubIcon from '@mui/icons-material/GitHub';
-import SchoolIcon from '@mui/icons-material/School';
-import MenuBookIcon from '@mui/icons-material/MenuBook';
-import CheckIcon from '@mui/icons-material/Check';
+import type { Metadata } from 'next';
+import { Box, Container, Typography } from '@mui/material';
+import PageHeader from '@/components/PageHeader';
+import CopyEmailButton from '@/components/CopyEmailButton';
+import { profileLinks } from '@/lib/profile';
+import { fonts } from '@/theme/fonts';
 
-const contactLinks = [
-  {
-    label: 'Email',
-    value: 'chougen@umich.edu',
-    href: null,
-    copyText: 'chougen@umich.edu',
-    icon: <EmailIcon sx={{ fontSize: 40 }} />,
-    description: 'Best for direct communication',
-  },
-  {
-    label: 'LinkedIn',
-    value: 'Connect on LinkedIn',
-    href: 'https://www.linkedin.com/in/conrad-hougen/',
-    icon: <LinkedInIcon sx={{ fontSize: 40 }} />,
-    description: 'Professional networking',
-  },
-  {
-    label: 'GitHub',
-    value: 'View GitHub Profile',
-    href: 'https://github.com/ConradHougen',
-    icon: <GitHubIcon sx={{ fontSize: 40 }} />,
-    description: 'Open-source contributions and code',
-  },
-  {
-    label: 'ORCID',
-    value: 'View ORCID Profile',
-    href: 'https://orcid.org/my-orcid?orcid=0000-0002-2159-726X',
-    icon: <SchoolIcon sx={{ fontSize: 40 }} />,
-    description: 'Research publications and citations',
-  },
-  {
-    label: 'Google Scholar',
-    value: 'View Google Scholar',
-    href: 'https://scholar.google.com/citations?user=DDK5RxMAAAAJ&hl=en',
-    icon: <SchoolIcon sx={{ fontSize: 40 }} />,
-    description: 'Academic publications and metrics',
-  },
-  {
-    label: 'Dissertation',
-    value: 'View PhD Dissertation',
-    href: 'https://deepblue.lib.umich.edu/items/b41ca6cc-acfc-41e8-be3d-53376b291dfa',
-    icon: <MenuBookIcon sx={{ fontSize: 40 }} />,
-    description: 'University of Michigan DeepBlue repository',
-  },
+export const metadata: Metadata = {
+  title: 'Contact',
+  description: 'Get in touch with Conrad D. Hougen about research collaborations, consulting or hard ML problems.',
+};
+
+const interests = [
+  'Graph ML and graph signal processing',
+  'Bayesian methods and uncertainty quantification',
+  'Multi-resolution geometric learning',
+  'Distributed computational intelligence',
+  'Embedded systems and edge computing',
+  'Probabilistic and randomized algorithms',
 ];
 
 export default function Contact() {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopy = (text: string) => {
-    navigator.clipboard.writeText(text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
   return (
-    <Container maxWidth="lg" sx={{ py: 8 }}>
-      <Typography variant="h2" gutterBottom sx={{ mb: 2 }}>
-        Contact
-      </Typography>
-      <Typography variant="body1" paragraph sx={{ mb: 6, fontSize: '1.1rem', color: 'text.secondary' }}>
-        I&apos;m always interested in discussing research collaborations, consulting opportunities,
-        or challenging ML problems. Feel free to reach out through any of the channels below.
-      </Typography>
+    <>
+      <PageHeader
+        eyebrow="Contact"
+        title="Let's talk."
+        lede="I'm always interested in research collaborations, consulting opportunities and challenging ML problems. Email is the best way to start a conversation; I typically reply within a day or two."
+      >
+        <Box sx={{ mt: 4 }}>
+          <CopyEmailButton size="large" />
+        </Box>
+      </PageHeader>
 
-      <Grid container spacing={3}>
-        {contactLinks.map((link, index) => (
-          <Grid item xs={12} sm={6} md={4} key={index}>
-            <Card
-              sx={{
-                height: '100%',
-                transition: 'transform 0.2s, box-shadow 0.2s',
-                '&:hover': {
-                  transform: 'translateY(-4px)',
-                  boxShadow: 4,
-                },
-              }}
-            >
-              <CardContent>
-                <Stack spacing={2} alignItems="center" textAlign="center">
-                  <Box sx={{ color: 'primary.main' }}>{link.icon}</Box>
-                  <Typography variant="h6">{link.label}</Typography>
-                  <Typography variant="body2" color="text.secondary">
-                    {link.description}
+      <Container maxWidth="lg" sx={{ py: { xs: 6, md: 9 } }}>
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: { xs: 7, md: 10 } }}>
+          <Box component="section">
+            <Typography variant="overline" component="h2" color="text.secondary">
+              Profiles
+            </Typography>
+            <Box component="ul" sx={{ listStyle: 'none', p: 0, m: 0, mt: 1 }}>
+              {profileLinks.map((l) => (
+                <Box component="li" key={l.label}>
+                  <Box
+                    component="a"
+                    href={l.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    sx={{
+                      display: 'flex',
+                      alignItems: 'baseline',
+                      justifyContent: 'space-between',
+                      gap: 2,
+                      py: 2,
+                      borderBottom: '1px solid',
+                      borderColor: 'divider',
+                      textDecoration: 'none',
+                      color: 'text.primary',
+                      '&:hover .label': { color: 'primary.main' },
+                      '&:hover .arrow': { transform: 'translate(2px, -2px)', color: 'primary.main' },
+                    }}
+                  >
+                    <Box>
+                      <Typography className="label" sx={{ fontFamily: fonts.serif, fontSize: '1.4rem', transition: 'color .15s' }}>
+                        {l.label}
+                      </Typography>
+                      <Typography variant="body2" color="text.secondary">
+                        {l.note}
+                      </Typography>
+                    </Box>
+                    <Box className="arrow" aria-hidden sx={{ color: 'text.secondary', transition: 'transform .15s, color .15s', fontSize: '1.2rem' }}>
+                      ↗
+                    </Box>
+                  </Box>
+                </Box>
+              ))}
+            </Box>
+          </Box>
+
+          <Box component="section">
+            <Typography variant="overline" component="h2" color="text.secondary">
+              Especially interested in
+            </Typography>
+            <Box component="ul" sx={{ listStyle: 'none', p: 0, m: 0, mt: 1 }}>
+              {interests.map((i, n) => (
+                <Box component="li" key={i} sx={{ display: 'flex', gap: 2, py: 2, borderBottom: '1px solid', borderColor: 'divider' }}>
+                  <Typography sx={{ fontFamily: fonts.mono, fontSize: '0.8rem', color: 'primary.main', pt: '4px' }}>
+                    {String(n + 1).padStart(2, '0')}
                   </Typography>
-                  {'copyText' in link ? (
-                    <Button
-                      variant="outlined"
-                      size="small"
-                      color={copied ? 'success' : 'primary'}
-                      startIcon={copied ? <CheckIcon /> : undefined}
-                      onClick={() => handleCopy(link.copyText!)}
-                    >
-                      {copied ? 'Copied!' : link.value}
-                    </Button>
-                  ) : (
-                    <Button
-                      component={Link}
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      variant="outlined"
-                      size="small"
-                      disabled={link.href.includes('YOUR_')}
-                    >
-                      {link.value}
-                    </Button>
-                  )}
-                </Stack>
-              </CardContent>
-            </Card>
-          </Grid>
-        ))}
-      </Grid>
-
-      <Box sx={{ mt: 8 }}>
-        <Card sx={{ bgcolor: 'primary.main', color: 'white', p: 4 }}>
-          <Typography variant="h4" gutterBottom>
-            Looking to Collaborate?
-          </Typography>
-          <Typography variant="body1" paragraph>
-            I&apos;m particularly interested in projects involving:
-          </Typography>
-          <Grid container spacing={2}>
-            <Grid item xs={12} md={6}>
-              <ul style={{ margin: 0 }}>                
-                <li>Graph ML and graph signal processing</li>
-                <li>Bayesian methods and uncertainty quantification</li>
-                <li>Multi-resolution geometric learning</li>
-              </ul>
-            </Grid>
-            <Grid item xs={12} md={6}>
-              <ul style={{ margin: 0 }}>
-                <li>Distributed computational intelligence</li>
-                <li>Embedded systems and edge computing</li>
-                <li>Probabilistic and randomized algorithms</li>
-              </ul>
-            </Grid>
-          </Grid>
-          <Box sx={{ mt: 3 }}>
-            <Typography variant="body1">
-              Email is usually the best way to start a conversation: <strong>chougen@umich.edu</strong>
+                  <Typography>{i}</Typography>
+                </Box>
+              ))}
+            </Box>
+            <Typography variant="body2" color="text.secondary" sx={{ mt: 3 }}>
+              For anything time-sensitive, put &ldquo;URGENT&rdquo; in the subject line.
             </Typography>
           </Box>
-        </Card>
-      </Box>
-
-      <Box sx={{ mt: 6, textAlign: 'center' }}>
-        <Typography variant="body2" color="text.secondary">
-          Response time: I typically respond within 24-48 hours.
-          <br />
-          For urgent matters, please indicate &quot;URGENT&quot; in the subject line.
-        </Typography>
-      </Box>
-    </Container>
+        </Box>
+      </Container>
+    </>
   );
 }

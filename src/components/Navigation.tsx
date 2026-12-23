@@ -1,117 +1,165 @@
 'use client';
-import React, { useState } from 'react';
-import {
-  AppBar,
-  Toolbar,
-  Typography,
-  Button,
-  Box,
-  IconButton,
-  Drawer,
-  List,
-  ListItem,
-  ListItemButton,
-  ListItemText,
-  useMediaQuery,
-  useTheme,
-} from '@mui/material';
-import MenuIcon from '@mui/icons-material/Menu';
+import { useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { Box, Container, Drawer, IconButton, Stack, Typography } from '@mui/material';
+import MenuIcon from '@mui/icons-material/Menu';
+import CloseIcon from '@mui/icons-material/Close';
+import ThemeToggle from './ThemeToggle';
+import { fonts } from '@/theme/fonts';
 
-const navItems = [
+export const navItems = [
   { label: 'Home', href: '/' },
   { label: 'Career', href: '/career' },
   { label: 'About', href: '/about' },
+  { label: 'Books', href: '/books' },
   { label: 'Blog', href: '/blog' },
   { label: 'Contact', href: '/contact' },
 ];
 
-export default function Navigation() {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+function isActive(pathname: string, href: string) {
+  return href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`);
+}
 
-  const handleDrawerToggle = () => {
-    setMobileOpen(!mobileOpen);
-  };
-
-  const drawer = (
-    <Box onClick={handleDrawerToggle} sx={{ textAlign: 'center' }}>
-      <Typography variant="h6" sx={{ my: 2 }}>
-        Conrad D. Hougen
-      </Typography>
-      <List>
-        {navItems.map((item) => (
-          <ListItem key={item.label} disablePadding>
-            <ListItemButton
-              component={Link}
-              href={item.href}
-              sx={{ textAlign: 'center' }}
-            >
-              <ListItemText primary={item.label} />
-            </ListItemButton>
-          </ListItem>
-        ))}
-      </List>
-    </Box>
-  );
-
+function Wordmark() {
   return (
-    <>
-      <AppBar position="sticky" elevation={1}>
-        <Toolbar>
-          <Typography
-            variant="h6"
-            component={Link}
-            href="/"
-            sx={{
-              flexGrow: 1,
-              textDecoration: 'none',
-              color: 'inherit',
-              fontWeight: 600,
-            }}
-          >
-            Conrad D. Hougen
-          </Typography>
-          {isMobile ? (
-            <IconButton
-              color="inherit"
-              aria-label="open drawer"
-              edge="start"
-              onClick={handleDrawerToggle}
-            >
-              <MenuIcon />
-            </IconButton>
-          ) : (
-            <Box sx={{ display: 'flex', gap: 1 }}>
-              {navItems.map((item) => (
-                <Button
-                  key={item.label}
-                  component={Link}
-                  href={item.href}
-                  sx={{ color: 'white' }}
-                >
-                  {item.label}
-                </Button>
-              ))}
-            </Box>
-          )}
-        </Toolbar>
-      </AppBar>
-      <Drawer
-        variant="temporary"
-        open={mobileOpen}
-        onClose={handleDrawerToggle}
-        ModalProps={{
-          keepMounted: true, // Better open performance on mobile.
-        }}
+    <Box
+      component={Link}
+      href="/"
+      sx={{ display: 'flex', alignItems: 'center', gap: 1.5, textDecoration: 'none', color: 'text.primary' }}
+    >
+      <Box
+        aria-hidden
         sx={{
-          display: { xs: 'block', md: 'none' },
-          '& .MuiDrawer-paper': { boxSizing: 'border-box', width: 240 },
+          width: 34,
+          height: 34,
+          borderRadius: '8px',
+          bgcolor: 'primary.main',
+          color: 'primary.contrastText',
+          display: 'grid',
+          placeItems: 'center',
+          fontFamily: fonts.serif,
+          fontSize: '1.15rem',
+          fontStyle: 'italic',
+          lineHeight: 1,
         }}
       >
-        {drawer}
+        ch
+      </Box>
+      <Typography component="span" sx={{ fontFamily: fonts.serif, fontSize: '1.2rem', fontWeight: 500, letterSpacing: '-0.01em' }}>
+        Conrad Hougen
+      </Typography>
+    </Box>
+  );
+}
+
+export default function Navigation() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+
+  return (
+    <Box
+      component="header"
+      sx={{
+        position: 'sticky',
+        top: 0,
+        zIndex: 10,
+        bgcolor: 'var(--site-header-bg)',
+        backdropFilter: 'saturate(160%) blur(12px)',
+        borderBottom: '1px solid',
+        borderColor: 'divider',
+      }}
+    >
+      <Container maxWidth="lg" sx={{ display: 'flex', alignItems: 'center', height: 68 }}>
+        <Wordmark />
+        <Box sx={{ flexGrow: 1 }} />
+
+        <Stack component="nav" aria-label="Main" direction="row" spacing={0.5} sx={{ display: { xs: 'none', md: 'flex' }, mr: 1 }}>
+          {navItems.map((item) => {
+            const active = isActive(pathname, item.href);
+            return (
+              <Box
+                key={item.href}
+                component={Link}
+                href={item.href}
+                aria-current={active ? 'page' : undefined}
+                sx={{
+                  position: 'relative',
+                  px: 1.5,
+                  py: 1,
+                  fontSize: '0.94rem',
+                  fontWeight: 500,
+                  textDecoration: 'none',
+                  color: active ? 'text.primary' : 'text.secondary',
+                  transition: 'color .15s',
+                  '&:hover': { color: 'text.primary' },
+                  '&::after': {
+                    content: '""',
+                    position: 'absolute',
+                    left: 12,
+                    right: 12,
+                    bottom: 2,
+                    height: 2,
+                    borderRadius: 1,
+                    bgcolor: 'primary.main',
+                    transform: active ? 'scaleX(1)' : 'scaleX(0)',
+                    transition: 'transform .2s',
+                  },
+                }}
+              >
+                {item.label}
+              </Box>
+            );
+          })}
+        </Stack>
+
+        <ThemeToggle />
+        <IconButton
+          aria-label="Open menu"
+          onClick={() => setOpen(true)}
+          sx={{ display: { md: 'none' }, ml: 0.5, color: 'text.primary' }}
+        >
+          <MenuIcon />
+        </IconButton>
+      </Container>
+
+      <Drawer
+        anchor="right"
+        open={open}
+        onClose={() => setOpen(false)}
+        PaperProps={{ sx: { width: 'min(320px, 86vw)', bgcolor: 'background.default', backgroundImage: 'none' } }}
+      >
+        <Box sx={{ display: 'flex', justifyContent: 'flex-end', p: 1.5 }}>
+          <IconButton aria-label="Close menu" onClick={() => setOpen(false)}>
+            <CloseIcon />
+          </IconButton>
+        </Box>
+        <Stack component="nav" aria-label="Main" sx={{ px: 3 }}>
+          {navItems.map((item) => {
+            const active = isActive(pathname, item.href);
+            return (
+              <Box
+                key={item.href}
+                component={Link}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                aria-current={active ? 'page' : undefined}
+                sx={{
+                  py: 1.5,
+                  borderBottom: '1px solid',
+                  borderColor: 'divider',
+                  fontFamily: fonts.serif,
+                  fontSize: '1.5rem',
+                  textDecoration: 'none',
+                  color: active ? 'primary.main' : 'text.primary',
+                }}
+              >
+                {item.label}
+              </Box>
+            );
+          })}
+        </Stack>
       </Drawer>
-    </>
+    </Box>
   );
 }
