@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Graduate statistical learning theory: PAC learning, VC dimension, Sauer-Shelah, concentration, Rademacher complexity, regularization, generalization and validation."><title>Lesson 11 — Statistical Learning Theory and VC Dimension</title><style>:root {
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Graduate statistical learning theory: PAC learning, VC dimension, Sauer-Shelah, concentration, Rademacher complexity, regularization, generalization and validation."><title>Chapter 11 — Statistical Learning Theory and VC Dimension</title><style>:root {
   color-scheme: light;
   --bg:#f5f6f8;--paper:#fff;--ink:#15212c;--muted:#526575;--line:#dce3e9;--soft:#edf2f4;
   --accent:#12645f;--accent-soft:#e7f4f1;--blue:#2963ad;--blue-soft:#edf4fd;
@@ -173,21 +173,21 @@ html:not([data-interactive="ready"]) .lab-controls input{pointer-events:none;opa
 @media(max-width:650px){.metrics.three{grid-template-columns:1fr}.metrics.three strong{font-size:22px}}
 @media(max-width:460px){.partition-part strong{font-size:12px}.partition-part{padding:9px 5px}.metrics.three strong{font-size:16px}}
 
-</style></head><body><div class="shell"><aside class="sidebar"><div class="brand"><span class="mark" aria-hidden="true">Σ</span><div><strong>Statistics, Inference &amp; Learning</strong><small>Module 3 · Lesson 11 of 21</small></div></div>
-<div class="side-progress"><div class="control"><span>Problems</span><output id="side-problem-count">0 / 6</output></div><progress id="side-problem-progress" max="6" value="0"></progress><div class="control"><span>Flashcards</span><output id="side-flash-count">0 / 24</output></div><progress id="side-flash-progress" max="24" value="0"></progress><p class="muted storage-status">Progress tracking requires JavaScript.</p></div><span class="toc-label">Contents</span><nav class="toc" aria-label="Lesson sections"><a href="#resources"><span>01</span>Objectives &amp; resources</a><a href="#framework"><span>02</span>Learning &amp; population risk</a><a href="#concentration"><span>03</span>Concentration &amp; selection</a><a href="#pac"><span>04</span>PAC learning</a><a href="#vc"><span>05</span>VC dimension &amp; shattering</a><a href="#sauer"><span>06</span>Sauer–Shelah growth bound</a><a href="#generalization"><span>07</span>VC generalization proof</a><a href="#theorem"><span>08</span>Fundamental theorem</a><a href="#rademacher"><span>09</span>Rademacher &amp; margins</a><a href="#regularization"><span>10</span>Regularization &amp; SRM</a><a href="#pacbayes"><span>11</span>PAC-Bayes</a><a href="#application"><span>12</span>Rare regimes &amp; SOBNs</a><a href="#workflow"><span>13</span>Validation workflow</a><a href="#problems"><span>14</span>Problem set</a><a href="#flashcards"><span>15</span>Flashcards</a><a href="#summary"><span>16</span>Summary &amp; next lesson</a></nav><div class="side-actions"><button class="secondary theme-toggle">Dark mode</button><button class="secondary reset-progress">Reset progress</button></div></aside>
-<div class="mobile-nav"><div class="mobile-bar"><details><summary>Lesson 11 · Contents</summary><nav class="toc" aria-label="Lesson sections"><a href="#resources"><span>01</span>Objectives &amp; resources</a><a href="#framework"><span>02</span>Learning &amp; population risk</a><a href="#concentration"><span>03</span>Concentration &amp; selection</a><a href="#pac"><span>04</span>PAC learning</a><a href="#vc"><span>05</span>VC dimension &amp; shattering</a><a href="#sauer"><span>06</span>Sauer–Shelah growth bound</a><a href="#generalization"><span>07</span>VC generalization proof</a><a href="#theorem"><span>08</span>Fundamental theorem</a><a href="#rademacher"><span>09</span>Rademacher &amp; margins</a><a href="#regularization"><span>10</span>Regularization &amp; SRM</a><a href="#pacbayes"><span>11</span>PAC-Bayes</a><a href="#application"><span>12</span>Rare regimes &amp; SOBNs</a><a href="#workflow"><span>13</span>Validation workflow</a><a href="#problems"><span>14</span>Problem set</a><a href="#flashcards"><span>15</span>Flashcards</a><a href="#summary"><span>16</span>Summary &amp; next lesson</a></nav><div class="side-actions"><button class="secondary reset-progress">Reset progress</button></div><p class="muted storage-status">Progress tracking requires JavaScript.</p></details><button class="secondary theme-toggle">Dark mode</button></div></div><main id="lesson-top"><header class="hero"><div class="eyebrow">Module 3 · Statistical learning and decision theory</div><h1>Statistical Learning Theory and VC Dimension</h1><div class="meta"><span>Lesson 11 of 21</span><span>Graduate level</span><span>130–160 min lesson</span><span>120–150 min exercises</span></div><p>Derive why empirical risk can generalize to a population: from finite-class concentration to VC dimension, symmetrization, regularization and scale-sensitive capacity.</p><p>Connect sample-complexity guarantees, PAC-Bayes and rare-regime validation to signal processing, probabilistic learning and second-order Bayesian network decisions.</p></header><p id="static-preview-notice" class="no-script">Static preview: the text, equations, and plots show their default values. If sliders and progress tracking do not respond, use a JavaScript-capable browser or HTML viewer. Flashcards have a text-only fallback.</p><section id="resources" class="level1">
+</style></head><body><div class="shell"><aside class="sidebar"><div class="brand"><span class="mark" aria-hidden="true">Σ</span><div><strong>Statistical Foundations of Intelligent Systems</strong><small>Part 3 · Chapter 11 of 21</small></div></div>
+<div class="side-progress"><div class="control"><span>Problems</span><output id="side-problem-count">0 / 6</output></div><progress id="side-problem-progress" max="6" value="0"></progress><div class="control"><span>Flashcards</span><output id="side-flash-count">0 / 24</output></div><progress id="side-flash-progress" max="24" value="0"></progress><p class="muted storage-status">Progress tracking requires JavaScript.</p></div><span class="toc-label">Contents</span><nav class="toc" aria-label="Chapter sections"><a href="#resources"><span>01</span>Objectives &amp; resources</a><a href="#framework"><span>02</span>Learning &amp; population risk</a><a href="#concentration"><span>03</span>Concentration &amp; selection</a><a href="#pac"><span>04</span>PAC learning</a><a href="#vc"><span>05</span>VC dimension &amp; shattering</a><a href="#sauer"><span>06</span>Sauer–Shelah growth bound</a><a href="#generalization"><span>07</span>VC generalization proof</a><a href="#theorem"><span>08</span>Fundamental theorem</a><a href="#rademacher"><span>09</span>Rademacher &amp; margins</a><a href="#regularization"><span>10</span>Regularization &amp; SRM</a><a href="#pacbayes"><span>11</span>PAC-Bayes</a><a href="#application"><span>12</span>Rare regimes &amp; SOBNs</a><a href="#workflow"><span>13</span>Validation workflow</a><a href="#problems"><span>14</span>Problem set</a><a href="#flashcards"><span>15</span>Flashcards</a><a href="#summary"><span>16</span>Summary &amp; next chapter</a></nav><div class="side-actions"><button class="secondary theme-toggle">Dark mode</button><button class="secondary reset-progress">Reset progress</button></div></aside>
+<div class="mobile-nav"><div class="mobile-bar"><details><summary>Chapter 11 · Contents</summary><nav class="toc" aria-label="Chapter sections"><a href="#resources"><span>01</span>Objectives &amp; resources</a><a href="#framework"><span>02</span>Learning &amp; population risk</a><a href="#concentration"><span>03</span>Concentration &amp; selection</a><a href="#pac"><span>04</span>PAC learning</a><a href="#vc"><span>05</span>VC dimension &amp; shattering</a><a href="#sauer"><span>06</span>Sauer–Shelah growth bound</a><a href="#generalization"><span>07</span>VC generalization proof</a><a href="#theorem"><span>08</span>Fundamental theorem</a><a href="#rademacher"><span>09</span>Rademacher &amp; margins</a><a href="#regularization"><span>10</span>Regularization &amp; SRM</a><a href="#pacbayes"><span>11</span>PAC-Bayes</a><a href="#application"><span>12</span>Rare regimes &amp; SOBNs</a><a href="#workflow"><span>13</span>Validation workflow</a><a href="#problems"><span>14</span>Problem set</a><a href="#flashcards"><span>15</span>Flashcards</a><a href="#summary"><span>16</span>Summary &amp; next chapter</a></nav><div class="side-actions"><button class="secondary reset-progress">Reset progress</button></div><p class="muted storage-status">Progress tracking requires JavaScript.</p></details><button class="secondary theme-toggle">Dark mode</button></div></div><main id="lesson-top"><header class="hero"><div class="eyebrow">Part 3 · Statistical learning and decision theory</div><h1>Statistical Learning Theory and VC Dimension</h1><div class="meta"><span>Chapter 11 of 21</span><span>Graduate level</span><span>130–160 min reading</span><span>120–150 min exercises</span></div><p>Derive why empirical risk can generalize to a population: from finite-class concentration to VC dimension, symmetrization, regularization and scale-sensitive capacity.</p><p>Connect sample-complexity guarantees, PAC-Bayes and rare-regime validation to signal processing, probabilistic learning and second-order Bayesian network decisions.</p></header><p id="static-preview-notice" class="no-script">Static preview: the text, equations, and plots show their default values. If sliders and progress tracking do not respond, use a JavaScript-capable browser or HTML viewer. Flashcards have a text-only fallback.</p><section id="resources" class="level1">
 <h1>1. Learning objectives and resources</h1>
-<p>Lesson 10 defined the ideal statistical decision rule as one that
+<p>Chapter 10 defined the ideal statistical decision rule as one that
 minimizes the appropriate expected loss. In machine learning, however,
 the population distribution is unknown and our learning algorithm sees
 only a finite dataset. It chooses one function from a family of
 candidates using their performance on those same data.</p>
-<p>That raises the fundamental question of this lesson: <strong>When
+<p>That raises the fundamental question of this chapter: <strong>When
 does minimizing the empirical loss on a finite training set produce a
 decision rule with low population loss?</strong> This is the problem of
 generalization. Vapnik–Chervonenkis (VC) dimension is one of its central
 tools.</p>
-<p>By the end of this lesson you should be able to:</p>
+<p>By the end of this chapter you should be able to:</p>
 <ul>
 <li>Distinguish the data-generating distribution, a hypothesis class,
 the learning algorithm, its learned hypothesis, expected risk, empirical
@@ -223,7 +223,7 @@ regimes.</li>
 <article class="resource"><span class="type">Modern perspective · Matus Telgarsky</span><h3>Deep learning theory lecture notes — Rademacher complexity</h3><p>A careful transition from uniform deviations to capacity of real-valued predictors and neural network classes. Read the Rademacher section after Section 9.</p><div class="actions"><a class="primary-link" href="https://mjt.cs.illinois.edu/dlt/" target="_blank" rel="noopener noreferrer">Read notes ↗</a></div></article>
 </div>
 <p>The seven interactive laboratories are embedded in this standalone
-file. No internet or external library is required for the lesson itself;
+file. No internet or external library is required for the chapter itself;
 internet is necessary to open the references. Static defaults remain
 visible in HTML viewers that disable JavaScript.</p>
 </section>
@@ -258,7 +258,7 @@ Randomized algorithms may also depend on algorithmic randomness. The
 learned decision rule then maps a new feature input into a prediction
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>h</mi><mo accent="true">̂</mo></mover><mi>S</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mo>*</mo></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\widehat h_S(x_*)</annotation></semantics></math>.</p>
 <div class="panel"><h3>Two nested mappings</h3><div class="flow-chain" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px"><div class="partition-part reduced"><strong>Population P</strong><span>Generates training and fresh examples</span></div><div class="partition-part added"><strong>Training sample S</strong><span>Finite stochastic observation</span></div><div class="partition-part residual"><strong>Learning algorithm A</strong><span>S → ĥ ∈ H</span></div><div class="partition-part reduced"><strong>Learned rule ĥ</strong><span>x → prediction or action</span></div></div><p class="lab-note">Learning theory asks how well A(S) performs on future draws from P, not just how accurately it predicts examples in S. A learning algorithm is itself a statistical procedure whose output is an entire function.</p></div>
-<p>This is the distinction we made in Lesson 10. The optimal Bayes
+<p>This is the distinction we made in Chapter 10. The optimal Bayes
 classifier
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>↦</mo><mo>arg</mo><msub><mo>max</mo><mi>y</mi></msub><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo>=</mo><mi>y</mi><mo>∣</mo><mi>X</mi><mo>=</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x\mapsto\arg\max_y P(Y=y\mid X=x)</annotation></semantics></math>
 is the oracle for 0–1 loss if
@@ -326,7 +326,7 @@ R_P(\widehat h_S)-R_P(h^*_\mathcal H)
 &amp;\quad+\left[\widehat R_S(h^*_\mathcal H)-R_P(h^*_\mathcal H)\right]\\
 &amp;\le 2b_n+\eta.
 \end{aligned}</annotation></semantics></math></p>
-<p>This triangle of inequalities is the core of the lesson. Uniform
+<p>This triangle of inequalities is the core of the chapter. Uniform
 control lets us make a statement about <strong>any</strong> member,
 including one selected because it looked favorable on the data. If the
 infimum is not attained, one can compare to arbitrarily near-optimal
@@ -391,7 +391,7 @@ union:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mo>Pr</mo><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mover><mi>R</mi><mo accent="true">̂</mo></mover><mi>S</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>R</mi><mi>P</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>&gt;</mo><mi>ϵ</mi><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo>≤</mo><mn>2</mn><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mi>n</mi><msup><mi>ϵ</mi><mn>2</mn></msup></mrow></msup><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">\boxed{\Pr\big(|\widehat R_S(h)-R_P(h)|&gt;\epsilon\big)\le 2e^{-2n\epsilon^2}.}</annotation></semantics></math></p>
 <p>A pessimistic bound, but remarkable in that it holds for every
 distribution with the stated support, with no Gaussian approximation.
-Compare Lesson 4’s CLT: the CLT describes approximate sampling
+Compare Chapter 4’s CLT: the CLT describes approximate sampling
 fluctuations as
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
 grows; Hoeffding gives a finite-sample upper bound on tail probability.
@@ -458,7 +458,7 @@ probability of some classifier with zero training error is
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mn>2</mn><mrow><mi>−</mi><mn>20</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><msup><mn>2</mn><mn>20</mn></msup></msup><mo>≈</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1-(1-2^{-20})^{2^{20}}\approx1-e^{-1}</annotation></semantics></math>.
 An apparently perfect classifier can occur without any signal at all.
 This is the multiple-comparisons cousin of choosing the smallest p-value
-in Lesson 6.</p>
+in Chapter 6.</p>
 </section>
 </section>
 <section id="pac" class="level1">
@@ -1150,7 +1150,7 @@ learning guarantees.</li>
 <p>Some versions distinguish proper versus improper algorithms,
 measurable selection and more general sample/set-theoretic issues; these
 claims are for the standard well-behaved classes considered in this
-course. They do not say that ERM is computationally tractable.
+book. They do not say that ERM is computationally tractable.
 Expressiveness, statistical learnability and computational learnability
 are distinct.</p>
 <p>We already showed the finite-VC implication for agnostic learning
@@ -1806,7 +1806,7 @@ class="level2">
 nodes characterize computing demand, queue slack, scheduling decisions,
 environmental regime, and outcomes. The learned CPTs may come from
 complete or incomplete data via likelihood optimization, Bayesian
-inference, EM or MCMC (Lessons 7–9). Let the full learning pipeline
+inference, EM or MCMC (Chapters 7–9). Let the full learning pipeline
 produce a downstream decision rule
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>δ</mi><mi>S</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>e</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\delta_S(e)</annotation></semantics></math>
 from evidence
@@ -1820,7 +1820,7 @@ be strongly dependent. Ten thousand rows from one trajectory are not ten
 thousand i.i.d. scenarios. Neither the sample-size count
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
 in the proofs above nor the effective sample size of an MCMC chain from
-Lesson 9 is automatically the effective number of independent deployment
+Chapter 9 is automatically the effective number of independent deployment
 episodes. These are different sampling processes.</p>
 <p>There are concentration theorems for dependent sequences under
 mixing, martingale or other structural conditions, but the conditions
@@ -1989,7 +1989,7 @@ necessary for realistic deployment evaluation.</p>
 <section id="what-changes-with-regularized-statistical-estimation"
 class="level2">
 <h2>13.2 What changes with regularized statistical estimation?</h2>
-<p>A distinction worth keeping from Lessons 4–5:</p>
+<p>A distinction worth keeping from Chapters 4–5:</p>
 <div class="table-scroll"><table>
 <colgroup>
 <col style="width: 50%" />
@@ -2024,7 +2024,7 @@ class="level2">
 </tr>
 <tr class="even">
 <td>How well do reported probabilities match frequencies?</td>
-<td>Calibration and proper scoring rules (Lesson 12)</td>
+<td>Calibration and proper scoring rules (Chapter 12)</td>
 </tr>
 <tr class="odd">
 <td>How much should we trust an action’s estimated cost?</td>
@@ -2033,7 +2033,7 @@ uncertainty and decision margin</td>
 </tr>
 <tr class="even">
 <td>What if deployment deviates from training?</td>
-<td>Distribution shift analysis, robustness, revalidation (Lessons 12
+<td>Distribution shift analysis, robustness, revalidation (Chapters 12
 and 16)</td>
 </tr>
 </tbody>
@@ -2271,7 +2271,7 @@ network</h2>
 <div class="problem-meta"><span>Structured decisions · 15 points</span><label><input type="checkbox" class="problem-check" data-index="5"> Complete</label></div>
 <p>A BN-based scheduler estimates probabilities of several outcomes
 under uncertain CPTs, then chooses feasible worker allocations as in
-Lesson 10. In evaluation, a rare congestion regime occurs independently
+Chapter 10. In evaluation, a rare congestion regime occurs independently
 with probability
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.005</mn></mrow><annotation encoding="application/x-tex">p=0.005</annotation></semantics></math>
 per scenario; conditional action losses are bounded in
@@ -2320,8 +2320,8 @@ viewers.</p>
 <div class="panel flash-panel"><div class="control"><span id="flash-index">Card 1 of 24</span><output id="flash-mastered">0 mastered</output></div><progress id="flash-progress" value="0" max="24"></progress><button id="flash-card" class="flash-card" aria-label="Reveal flashcard answer"><span id="flash-side" class="type">Question</span><span id="flash-content">What is a hypothesis class?</span><span id="flash-hint">Click or press Enter to flip</span></button><div class="flash-grade" id="flash-grade" hidden><button id="flash-review" class="secondary">Needs review</button><button id="flash-known">Mastered</button></div><div class="actions between"><button id="flash-prev" class="secondary">← Previous</button><button id="flash-next" class="secondary">Next →</button></div></div><div class="panel" id="static-flashcards"><h3>Review flashcards without JavaScript</h3><p class="muted">Questions and answers are shown below. Collapse individual answers if your viewer supports disclosure controls.</p><details class="static-flash" open><summary>1. What is a hypothesis class?</summary><p>A prespecified family of candidate maps from inputs to reports or actions. A learning algorithm maps a training dataset into a candidate rule.</p></details><details class="static-flash" open><summary>2. Population risk versus empirical risk?</summary><p>Population risk averages loss over a fresh draw from P. Empirical risk averages loss on the observed finite sample.</p></details><details class="static-flash" open><summary>3. Why does fixed-h concentration not suffice for ERM?</summary><p>The selected hypothesis depends on the same training sample. A bound valid for each fixed h does not automatically hold for the data-dependent selection.</p></details><details class="static-flash" open><summary>4. What does the ERM excess-risk bound require?</summary><p>If sup_h |R(h)−R̂(h)|≤b, an η-approximate ERM has excess risk ≤2b+η relative to the best in-class rule.</p></details><details class="static-flash" open><summary>5. State bounded-loss Hoeffding for a fixed hypothesis.</summary><p>For n iid examples and loss in [0,1], P(|R̂−R|&gt;ε)≤2 exp(−2nε²).</p></details><details class="static-flash" open><summary>6. How does a finite-class union bound change Hoeffding?</summary><p>For M candidates fixed before observing data, P(sup |R̂−R|&gt;ε)≤2M exp(−2nε²), even if candidates&#x27; errors are dependent.</p></details><details class="static-flash" open><summary>7. What does PAC probably approximately correct mean?</summary><p>With probability ≥1−δ over random training sets, the population risk obeys the specified ε-error/excess-risk target.</p></details><details class="static-flash" open><summary>8. Realizable versus agnostic PAC?</summary><p>Realizable assumes an in-class rule of zero population error. Agnostic allows noise/misspecification and compares to the best in-class population risk.</p></details><details class="static-flash" open><summary>9. What are the simple finite-class PAC sample bounds?</summary><p>Realizable consistency: n≥(ln M+ln(1/δ))/ε. Agnostic exact ERM: n≥2 ln(2M/δ)/ε².</p></details><details class="static-flash" open><summary>10. What does shattering mean?</summary><p>A fixed input set is shattered if every one of its binary labelings can be realized by some member of the class.</p></details><details class="static-flash" open><summary>11. Define VC dimension.</summary><p>Largest size of an input set that can be shattered; infinite if arbitrarily large sets can be shattered.</p></details><details class="static-flash" open><summary>12. How do you prove VC dimension equals d?</summary><p>Exhibit one shattered d-point set and show every set of d+1 points has a nonrealizable labeling.</p></details><details class="static-flash" open><summary>13. VC dimensions: thresholds, intervals, affine halfspaces?</summary><p>Fixed-direction real threshold: 1; interval: 2; union of k intervals: 2k; affine halfspaces in ℝᵈ: d+1.</p></details><details class="static-flash" open><summary>14. What is the growth function?</summary><p>The maximum number of distinct prediction patterns a class realizes over input sets of size m.</p></details><details class="static-flash" open><summary>15. State Sauer–Shelah.</summary><p>For finite VC dimension d, Π_H(m)≤Σ_{i=0}^d binom(m,i), ≤(em/d)^d for 1≤d≤m.</p></details><details class="static-flash" open><summary>16. Why use a ghost sample in the VC proof?</summary><p>An independent second sample lets us compare empirical risks via random swaps and count finite loss patterns on the pooled data.</p></details><details class="static-flash" open><summary>17. State one derived two-sided VC inequality.</summary><p>P(sup |R−R̂|&gt;ε)≤4 Π_H(2n) exp(−nε²/8), for nε²≥2, under iid binary-loss conditions.</p></details><details class="static-flash" open><summary>18. What does the fundamental theorem relate?</summary><p>For standard measurable binary classes, finite VC dimension, distribution-free uniform convergence, realizable PAC learning and agnostic PAC learning.</p></details><details class="static-flash" open><summary>19. What is empirical Rademacher complexity?</summary><p>Expected maximum signed correlation (1/n)Σ σ_i f(z_i) over the function class on a fixed sample, averaging independent fair signs.</p></details><details class="static-flash" open><summary>20. What is the linear score norm bound?</summary><p>For ||w||₂≤B and ||x_i||₂≤R, empirical Rademacher complexity ≤(B/n)√Σ||x_i||²≤BR/√n.</p></details><details class="static-flash" open><summary>21. What is structural risk minimization?</summary><p>Select a rule/class by balancing empirical loss and a valid complexity penalty, with simultaneous control over the class selection.</p></details><details class="static-flash" open><summary>22. How does PAC-Bayes differ from a posterior credible interval?</summary><p>PAC-Bayes bounds population risk of a learned distribution of predictors over random training sets, with KL complexity relative to a reference prior; credible intervals describe conditional parameter uncertainty.</p></details><details class="static-flash" open><summary>23. Why can low average risk hide rare-regime failure?</summary><p>Average risk weights subgroup errors by prevalence, so a rare subgroup can have high error despite good aggregate performance.</p></details><details class="static-flash" open><summary>24. Why is a held-out test different from training risk?</summary><p>For a rule chosen independently of an iid test set, fixed-rule concentration applies conditionally; adaptively tuning on the test destroys that argument.</p></details></div>
 </section>
 <section id="summary" class="level1">
-<h1>16. Summary and next lesson</h1>
-<p>The central theorem of this lesson is not a particular numerical
+<h1>16. Summary and next chapter</h1>
+<p>The central theorem of this chapter is not a particular numerical
 constant. It is the conceptual path from data-dependent rule selection
 to reliable population risk:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">hypothesis class</mtext><mspace width="0.222em"></mspace><mo>→</mo><mspace width="0.222em"></mspace><mtext mathvariant="normal">capacity</mtext><mspace width="0.222em"></mspace><mo>→</mo><mspace width="0.222em"></mspace><mtext mathvariant="normal">uniform risk deviation</mtext><mspace width="0.222em"></mspace><mo>→</mo><mspace width="0.222em"></mspace><mtext mathvariant="normal">ERM excess risk</mtext><mi>.</mi></mrow><annotation encoding="application/x-tex">\text{hypothesis class}\ \longrightarrow\ \text{capacity}\ 
@@ -2350,7 +2350,7 @@ posterior still requires predictive and calibration validation.</li>
 Average risk can conceal rare regime failures, and correlated telemetry
 calls for appropriate evaluation units.</li>
 </ul>
-<p><strong>Next: Lesson 12 — Aleatory and Epistemic Uncertainty,
+<p><strong>Next: Chapter 12 — Aleatory and Epistemic Uncertainty,
 Calibration and Validation.</strong> We will distinguish different
 meanings of uncertainty, derive decompositions and scoring criteria,
 explore reliability diagrams and predictive/interval calibration,
@@ -2358,7 +2358,7 @@ introduce conformal prediction, and examine which forms of epistemic
 uncertainty are identifiable and useful in second-order BN and decision
 systems.</p>
 </section>
-<footer class="footer"><span>Statistics, Inference &amp; Statistical Learning · Standalone lesson</span><a href="#lesson-top">Back to top ↑</a></footer></main></div><script>"use strict";
+<footer class="footer"><span>Statistical Foundations of Intelligent Systems · Chapter 11</span><a href="#lesson-top">Back to top ↑</a></footer></main></div><script>"use strict";
 const byId = id => document.getElementById(id);
 const key = "statistics-course.lesson-11.v1";
 const defaults = () => ({problems:Array(6).fill(false),mastered:[],flashIndex:0,theme:null});
@@ -2637,7 +2637,7 @@ byId("flash-prev").addEventListener("click",()=>stepFlash(-1));byId("flash-next"
 byId("flash-review").addEventListener("click",()=>{state.mastered=state.mastered.filter(i=>i!==state.flashIndex);stepFlash(1);byId("flash-card").focus();});
 byId("flash-known").addEventListener("click",()=>{if(!state.mastered.includes(state.flashIndex))state.mastered.push(state.flashIndex);stepFlash(1);byId("flash-card").focus();});
 document.querySelectorAll(".problem-check").forEach(box=>box.addEventListener("change",()=>{state.problems[Number(box.dataset.index)]=box.checked;save();syncProgress();}));
-document.querySelectorAll(".reset-progress").forEach(b=>b.addEventListener("click",()=>{if(confirm("Reset all problem completion and flashcard mastery for Lesson 11?")){state.problems=Array(6).fill(false);state.mastered=[];state.flashIndex=0;flipped=false;save();renderFlash();}}));
+document.querySelectorAll(".reset-progress").forEach(b=>b.addEventListener("click",()=>{if(confirm("Reset all problem completion and flashcard mastery for Chapter 11?")){state.problems=Array(6).fill(false);state.mastered=[];state.flashIndex=0;flipped=false;save();renderFlash();}}));
 renderFlash();
 
 document.querySelectorAll(".mobile-nav .toc a").forEach(a=>a.addEventListener("click",()=>{document.querySelector(".mobile-nav details").open=false;}));

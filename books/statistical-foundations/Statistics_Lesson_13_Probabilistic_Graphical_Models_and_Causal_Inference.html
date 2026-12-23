@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Graduate probabilistic graphical models: Bayesian networks, d-separation, factor graphs, variable elimination, belief propagation, loopy inference, causal interventions, identification and decision-making."><title>Lesson 13 — Probabilistic Graphical Models and Causal Inference</title><style>:root {
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Graduate probabilistic graphical models: Bayesian networks, d-separation, factor graphs, variable elimination, belief propagation, loopy inference, causal interventions, identification and decision-making."><title>Chapter 13 — Probabilistic Graphical Models and Causal Inference</title><style>:root {
   color-scheme: light;
   --bg:#f5f6f8;--paper:#fff;--ink:#15212c;--muted:#526575;--line:#dce3e9;--soft:#edf2f4;
   --accent:#12645f;--accent-soft:#e7f4f1;--blue:#2963ad;--blue-soft:#edf4fd;
@@ -173,11 +173,11 @@ html:not([data-interactive="ready"]) .lab-controls input{pointer-events:none;opa
 @media(max-width:650px){.metrics.three{grid-template-columns:1fr}.metrics.three strong{font-size:22px}}
 @media(max-width:460px){.partition-part strong{font-size:12px}.partition-part{padding:9px 5px}.metrics.three strong{font-size:16px}}
 
-</style></head><body><div class="shell"><aside class="sidebar"><div class="brand"><span class="mark" aria-hidden="true">Σ</span><div><strong>Statistics, Inference &amp; Learning</strong><small>Module 4 · Lesson 13 of 21</small></div></div>
-<div class="side-progress"><div class="control"><span>Problems</span><output id="side-problem-count">0 / 6</output></div><progress id="side-problem-progress" max="6" value="0"></progress><div class="control"><span>Flashcards</span><output id="side-flash-count">0 / 24</output></div><progress id="side-flash-progress" max="24" value="0"></progress><p class="muted storage-status">Progress tracking requires JavaScript.</p></div><span class="toc-label">Contents</span><nav class="toc" aria-label="Lesson sections"><a href="#resources"><span>01</span>Objectives &amp; resources</a><a href="#worldview"><span>02</span>Graphical modeling worldview</a><a href="#bn"><span>03</span>Bayesian networks &amp; CPTs</a><a href="#dsep"><span>04</span>D-separation &amp; independence</a><a href="#factors"><span>05</span>MRFs &amp; factor graphs</a><a href="#elimination"><span>06</span>Variable elimination &amp; width</a><a href="#bp"><span>07</span>Tree belief propagation</a><a href="#loopy"><span>08</span>Loopy BP &amp; stability</a><a href="#causal"><span>09</span>Causal models &amp; interventions</a><a href="#adjustment"><span>10</span>Confounding &amp; adjustment</a><a href="#counterfactual"><span>11</span>Identification &amp; counterfactuals</a><a href="#application"><span>12</span>Uncertain causal decisions</a><a href="#workflow"><span>13</span>Practical workflow</a><a href="#problems"><span>14</span>Problem set</a><a href="#flashcards"><span>15</span>Flashcards</a><a href="#summary"><span>16</span>Summary &amp; next lesson</a></nav><div class="side-actions"><button class="secondary theme-toggle">Dark mode</button><button class="secondary reset-progress">Reset progress</button></div></aside>
-<div class="mobile-nav"><div class="mobile-bar"><details><summary>Lesson 13 · Contents</summary><nav class="toc" aria-label="Lesson sections"><a href="#resources"><span>01</span>Objectives &amp; resources</a><a href="#worldview"><span>02</span>Graphical modeling worldview</a><a href="#bn"><span>03</span>Bayesian networks &amp; CPTs</a><a href="#dsep"><span>04</span>D-separation &amp; independence</a><a href="#factors"><span>05</span>MRFs &amp; factor graphs</a><a href="#elimination"><span>06</span>Variable elimination &amp; width</a><a href="#bp"><span>07</span>Tree belief propagation</a><a href="#loopy"><span>08</span>Loopy BP &amp; stability</a><a href="#causal"><span>09</span>Causal models &amp; interventions</a><a href="#adjustment"><span>10</span>Confounding &amp; adjustment</a><a href="#counterfactual"><span>11</span>Identification &amp; counterfactuals</a><a href="#application"><span>12</span>Uncertain causal decisions</a><a href="#workflow"><span>13</span>Practical workflow</a><a href="#problems"><span>14</span>Problem set</a><a href="#flashcards"><span>15</span>Flashcards</a><a href="#summary"><span>16</span>Summary &amp; next lesson</a></nav><div class="side-actions"><button class="secondary reset-progress">Reset progress</button></div><p class="muted storage-status">Progress tracking requires JavaScript.</p></details><button class="secondary theme-toggle">Dark mode</button></div></div><main id="lesson-top"><header class="hero"><div class="eyebrow">Module 4 · Structured and temporal models</div><h1>Probabilistic Graphical Models and Causal Inference</h1><div class="meta"><span>Lesson 13 of 21</span><span>Graduate level</span><span>130–160 min lesson</span><span>120–150 min exercises</span></div><p>Derive the algebra of Bayesian networks, conditional independence, factor graphs and exact or approximate message passing.</p><p>Connect graphical structure to causal interventions, identification, and the uncertainty-aware decision systems that will motivate second-order Bayesian networks.</p></header><p id="static-preview-notice" class="no-script">Static preview: the text, equations, and plots show their default values. If sliders and progress tracking do not respond, use a JavaScript-capable browser or HTML viewer. Flashcards have a text-only fallback.</p><section id="resources" class="level1">
+</style></head><body><div class="shell"><aside class="sidebar"><div class="brand"><span class="mark" aria-hidden="true">Σ</span><div><strong>Statistical Foundations of Intelligent Systems</strong><small>Part 4 · Chapter 13 of 21</small></div></div>
+<div class="side-progress"><div class="control"><span>Problems</span><output id="side-problem-count">0 / 6</output></div><progress id="side-problem-progress" max="6" value="0"></progress><div class="control"><span>Flashcards</span><output id="side-flash-count">0 / 24</output></div><progress id="side-flash-progress" max="24" value="0"></progress><p class="muted storage-status">Progress tracking requires JavaScript.</p></div><span class="toc-label">Contents</span><nav class="toc" aria-label="Chapter sections"><a href="#resources"><span>01</span>Objectives &amp; resources</a><a href="#worldview"><span>02</span>Graphical modeling worldview</a><a href="#bn"><span>03</span>Bayesian networks &amp; CPTs</a><a href="#dsep"><span>04</span>D-separation &amp; independence</a><a href="#factors"><span>05</span>MRFs &amp; factor graphs</a><a href="#elimination"><span>06</span>Variable elimination &amp; width</a><a href="#bp"><span>07</span>Tree belief propagation</a><a href="#loopy"><span>08</span>Loopy BP &amp; stability</a><a href="#causal"><span>09</span>Causal models &amp; interventions</a><a href="#adjustment"><span>10</span>Confounding &amp; adjustment</a><a href="#counterfactual"><span>11</span>Identification &amp; counterfactuals</a><a href="#application"><span>12</span>Uncertain causal decisions</a><a href="#workflow"><span>13</span>Practical workflow</a><a href="#problems"><span>14</span>Problem set</a><a href="#flashcards"><span>15</span>Flashcards</a><a href="#summary"><span>16</span>Summary &amp; next chapter</a></nav><div class="side-actions"><button class="secondary theme-toggle">Dark mode</button><button class="secondary reset-progress">Reset progress</button></div></aside>
+<div class="mobile-nav"><div class="mobile-bar"><details><summary>Chapter 13 · Contents</summary><nav class="toc" aria-label="Chapter sections"><a href="#resources"><span>01</span>Objectives &amp; resources</a><a href="#worldview"><span>02</span>Graphical modeling worldview</a><a href="#bn"><span>03</span>Bayesian networks &amp; CPTs</a><a href="#dsep"><span>04</span>D-separation &amp; independence</a><a href="#factors"><span>05</span>MRFs &amp; factor graphs</a><a href="#elimination"><span>06</span>Variable elimination &amp; width</a><a href="#bp"><span>07</span>Tree belief propagation</a><a href="#loopy"><span>08</span>Loopy BP &amp; stability</a><a href="#causal"><span>09</span>Causal models &amp; interventions</a><a href="#adjustment"><span>10</span>Confounding &amp; adjustment</a><a href="#counterfactual"><span>11</span>Identification &amp; counterfactuals</a><a href="#application"><span>12</span>Uncertain causal decisions</a><a href="#workflow"><span>13</span>Practical workflow</a><a href="#problems"><span>14</span>Problem set</a><a href="#flashcards"><span>15</span>Flashcards</a><a href="#summary"><span>16</span>Summary &amp; next chapter</a></nav><div class="side-actions"><button class="secondary reset-progress">Reset progress</button></div><p class="muted storage-status">Progress tracking requires JavaScript.</p></details><button class="secondary theme-toggle">Dark mode</button></div></div><main id="lesson-top"><header class="hero"><div class="eyebrow">Part 4 · Structured and temporal models</div><h1>Probabilistic Graphical Models and Causal Inference</h1><div class="meta"><span>Chapter 13 of 21</span><span>Graduate level</span><span>130–160 min reading</span><span>120–150 min exercises</span></div><p>Derive the algebra of Bayesian networks, conditional independence, factor graphs and exact or approximate message passing.</p><p>Connect graphical structure to causal interventions, identification, and the uncertainty-aware decision systems that will motivate second-order Bayesian networks.</p></header><p id="static-preview-notice" class="no-script">Static preview: the text, equations, and plots show their default values. If sliders and progress tracking do not respond, use a JavaScript-capable browser or HTML viewer. Flashcards have a text-only fallback.</p><section id="resources" class="level1">
 <h1>1. Learning objectives and resources</h1>
-<p>In Lesson 12, we established that a calibrated marginal probability
+<p>In Chapter 12, we established that a calibrated marginal probability
 is not sufficient to identify shared uncertainty or joint risk. The next
 question is how we even represent the joint law of many interacting
 variables without constructing a huge probability table. Then comes a
@@ -189,7 +189,7 @@ through structured representations and algorithms. Causal graphical
 models address the second by making additional assumptions about
 mechanisms and interventions. A graph used for inference is not
 automatically a graph of causes.</p>
-<p>By the end of this lesson you should be able to:</p>
+<p>By the end of this chapter you should be able to:</p>
 <ul>
 <li>Derive Bayesian network (BN) factorization from the chain rule and
 local conditional independence; distinguish graphical structure,
@@ -218,11 +218,11 @@ POMDPs.</li>
 <div class="resources">
 <article class="resource"><span class="type">Representation and exact inference · Stanford CS228</span><h3>Probabilistic graphical models lecture notes</h3><p>Use the sections on directed and undirected representation, conditional independence, variable elimination and belief propagation. A strong mathematical reference for Sections 2–7.</p><div class="actions"><a class="primary-link" href="https://web.stanford.edu/~lindrew/cs228.pdf" target="_blank" rel="noopener noreferrer">Read lecture notes ↗</a></div></article>
 <article class="resource"><span class="type">Video · NUS CS5340, Gim Hee Lee</span><h3>Variable elimination and belief propagation</h3><p>Follow the algorithmic reasoning with concrete graphical models. Watch while working through Sections 5–7.</p><div class="actions"><a class="primary-link" href="https://www.youtube.com/watch?v=PzXjOnx9Dlg" target="_blank" rel="noopener noreferrer">▶ Watch Lecture 4, part 2</a><a href="https://www.youtube.com/watch?v=kh3I_UTtUOo" target="_blank" rel="noopener noreferrer">▶ Stanford CS224W: BP</a></div></article>
-<article class="resource"><span class="type">Signal processing classic · Kschischang, Frey &amp; Loeliger (2001)</span><h3>Factor graphs and the sum-product algorithm</h3><p>The unifying engineering perspective on factor graphs, sum-product, decoding and filtering. Read the core message derivation, then revisit it in Lesson 15.</p><div class="actions"><a class="primary-link" href="https://cba.mit.edu/events/03.11.ASE/docs/Loeliger.pdf" target="_blank" rel="noopener noreferrer">Read IEEE tutorial ↗</a><a href="https://ocw.mit.edu/courses/6-438-algorithms-for-inference-fall-2014/resources/mit6_438f14_lec10/" target="_blank" rel="noopener noreferrer">MIT 6.438 Lecture 10 ↗</a></div></article>
+<article class="resource"><span class="type">Signal processing classic · Kschischang, Frey &amp; Loeliger (2001)</span><h3>Factor graphs and the sum-product algorithm</h3><p>The unifying engineering perspective on factor graphs, sum-product, decoding and filtering. Read the core message derivation, then revisit it in Chapter 15.</p><div class="actions"><a class="primary-link" href="https://cba.mit.edu/events/03.11.ASE/docs/Loeliger.pdf" target="_blank" rel="noopener noreferrer">Read IEEE tutorial ↗</a><a href="https://ocw.mit.edu/courses/6-438-algorithms-for-inference-fall-2014/resources/mit6_438f14_lec10/" target="_blank" rel="noopener noreferrer">MIT 6.438 Lecture 10 ↗</a></div></article>
 <article class="resource"><span class="type">Approximate inference · Yedidia, Freeman &amp; Weiss</span><h3>Understanding Belief Propagation and its Generalizations</h3><p>Read the tree versus loopy distinction and Bethe free-energy interpretation. Useful context for SOLBP and convergence research.</p><div class="actions"><a class="primary-link" href="https://people.csail.mit.edu/billf/publications/Understanding_Belief_Propogation.pdf" target="_blank" rel="noopener noreferrer">Read tutorial ↗</a></div></article>
 <article class="resource"><span class="type">Causal graphical reasoning · Brady Neal</span><h3>Blocked paths and d-separation; backdoor adjustment</h3><p>Two concise lectures on why conditioning can close or open paths, and how to convert a causal question into a statistical functional.</p><div class="actions"><a class="primary-link" href="https://www.youtube.com/watch?v=yIwTzdwVz0Q" target="_blank" rel="noopener noreferrer">▶ D-separation</a><a href="https://www.youtube.com/watch?v=U1S8Rq8IcrY" target="_blank" rel="noopener noreferrer">▶ Backdoor adjustment</a></div></article>
 <article class="resource"><span class="type">Primary causal reference · Judea Pearl (2009)</span><h3>Causal inference in statistics: an overview</h3><p>Formalizes causal assumptions, structural models, intervention calculus, identification, and counterfactual reasoning. Read the foundational sections for Sections 9–11.</p><div class="actions"><a class="primary-link" href="https://escholarship.org/uc/item/1kd1m111" target="_blank" rel="noopener noreferrer">Read paper ↗</a></div></article>
-<article class="resource"><span class="type">Potential outcomes and statistical identification · Hernán &amp; Robins</span><h3>Causal Inference: What If</h3><p>Complement Pearl with exchangeability, consistency, positivity, standardization and weighting. Focus on Part I and visit longitudinal treatments before Lesson 17.</p><div class="actions"><a class="primary-link" href="https://www.hsph.harvard.edu/miguel-hernan/wp-content/uploads/sites/1268/2024/04/hernanrobins_WhatIf_26apr24.pdf" target="_blank" rel="noopener noreferrer">Read free textbook ↗</a></div></article>
+<article class="resource"><span class="type">Potential outcomes and statistical identification · Hernán &amp; Robins</span><h3>Causal Inference: What If</h3><p>Complement Pearl with exchangeability, consistency, positivity, standardization and weighting. Focus on Part I and visit longitudinal treatments before Chapter 17.</p><div class="actions"><a class="primary-link" href="https://www.hsph.harvard.edu/miguel-hernan/wp-content/uploads/sites/1268/2024/04/hernanrobins_WhatIf_26apr24.pdf" target="_blank" rel="noopener noreferrer">Read free textbook ↗</a></div></article>
 </div>
 <p>The seven laboratories run offline using the embedded algorithms;
 their default diagrams and numeric results are present even if the local
@@ -317,7 +317,7 @@ directed graphical representation of joint probability models. You can
 learn its CPTs by frequentist MLE, Bayesian posterior inference, or a
 hybrid approximation. You can use its conditional probabilities with a
 frequentist-calibrated decision criterion or Bayesian expected loss.
-Lesson 14 makes the parameters random explicitly.</p>
+Chapter 14 makes the parameters random explicitly.</p>
 </section>
 <section id="representations-inference-learning-and-decisions"
 class="level2">
@@ -657,7 +657,7 @@ p(x_i\mid x_{\mathrm{pa}(i)})
 <p>All other factors do not depend on
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>i</mi></msub><annotation encoding="application/x-tex">x_i</annotation></semantics></math>
 and cancel in normalization. This is exactly why a single-site Gibbs
-update (Lesson 9) needs only blanket values in a known discrete BN. It
+update (Chapter 9) needs only blanket values in a known discrete BN. It
 also explains why distributed algorithms can use localized computations.
 Local conditional sampling does not mean global inference is easy:
 long-range correlations can cause slow mixing.</p>
@@ -1046,7 +1046,7 @@ tables reinterpreted as normalized reverse conditionals.</p>
 backward messages produce exact smoothing at every state. Vary the
 number of synchronous sweeps to see evidence propagate one pairwise edge
 per step; beyond the longest dependency path, the tree’s messages have
-reached their final values from the neutral initialization. In Lesson 15
+reached their final values from the neutral initialization. In Chapter 15
 these recursions become forward filtering and backward smoothing.</p>
 </section>
 </section>
@@ -1181,7 +1181,7 @@ validation are separate axes.</p>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∝</mo><msub><mo>∏</mo><mi>i</mi></msub><msub><mi>ϕ</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><msub><mo>∏</mo><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>ψ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>,</mo><msub><mi>x</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p(x)\propto\prod_i\phi_i(x_i)\prod_{ij}\psi_{ij}(x_i,x_j)</annotation></semantics></math>,
 the exact log partition function is a variational optimum over joint
 distributions, using entropy plus expected log unnormalized density (the
-same KL/ELBO relationship from Lesson 8). Bethe approximates the joint
+same KL/ELBO relationship from Chapter 8). Bethe approximates the joint
 entropy from normalized pairwise and single-node beliefs satisfying
 local marginal-consistency constraints:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi mathvariant="normal">B</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>∑</mo><mrow><mi>i</mi><mi>j</mi><mo>∈</mo><mi>E</mi></mrow></munder><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>b</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><munder><mo>∑</mo><mi>i</mi></munder><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>d</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">H_{\mathrm B}(b)=\sum_{ij\in E}H(b_{ij})+\sum_i(1-d_i)H(b_i).</annotation></semantics></math></p>
@@ -1201,7 +1201,7 @@ Compare alternatives: exact VE/junction tree when feasible; Gibbs/HMC or
 other appropriate samplers with ESS/MC error; variational inference with
 a declared approximation family; or instance-specific hybrid
 methods.</p>
-<p>The next lesson will distinguish ordinary message-passing error at
+<p>The next chapter will distinguish ordinary message-passing error at
 fixed CPTs from uncertainty propagation through random CPTs. Exactness
 on a tree for scalar probabilities does not automatically imply an
 arbitrary second-order moment-propagation approximation is exact.</p>
@@ -1319,7 +1319,7 @@ where
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>
 contains only information available prior to that decision. Propagate
 the new factorization with that policy in place of the logging policy.
-This is foundational to sequential decisions in Lessons 17–20.</p>
+This is foundational to sequential decisions in Chapters 17–20.</p>
 </section>
 </section>
 <section id="adjustment" class="level1">
@@ -1563,7 +1563,7 @@ with the true propensity shows that the first term has mean
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mn>1</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mu_1(S)</annotation></semantics></math>
 and the second
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mu_0(S)</annotation></semantics></math>.
-IPW resembles importance sampling (Lesson 9): reweight the logged
+IPW resembles importance sampling (Chapter 9): reweight the logged
 distribution to match a target intervention. Small propensity values
 create large, high-variance weights; clipping trades bias and variance
 and may alter the effective estimand.</p>
@@ -1719,7 +1719,7 @@ individual’s counterfactual difference.</p>
 valid insertion/deletion of observations or interventions and exchange
 of actions for observations under graphical separation in suitably
 modified graphs. They provide a systematic tool for more complex
-identification; the adjustment/surgery cases in this lesson are the
+identification; the adjustment/surgery cases in this chapter are the
 foundation. Consult Pearl’s resource for formal rules rather than
 treating the do operator as a conditioning abbreviation.</p>
 </section>
@@ -1782,8 +1782,8 @@ can produce very precise but misleading decision confidence.</p>
 <p>For a known causal graph with incomplete training data, one may:</p>
 <ol type="1">
 <li>Learn CPT point estimates using EM and estimate uncertainty via
-inverse observed information (in valid free coordinates, Lesson 5), or
-obtain approximate posterior samples using MCMC/SGLD (Lesson 9).</li>
+inverse observed information (in valid free coordinates, Chapter 5), or
+obtain approximate posterior samples using MCMC/SGLD (Chapter 9).</li>
 <li>Compute ordinary observational and interventional query maps on each
 sample, using a common sample set across actions. For small networks,
 use exact VE/enumeration. Compute sample means, joint covariance and
@@ -1795,7 +1795,7 @@ second-order sum-product circuit and compare outputs to the exact
 reference. Separately quantify approximation error of the first-order
 loopy algorithm.</li>
 <li>Check posterior moments/coverage and operational predictive or
-causal validity separately (Lesson 12). For causal validation, use
+causal validity separately (Chapter 12). For causal validation, use
 randomized or otherwise identified interventions when possible;
 observations from one policy cannot generally validate effects under
 arbitrary alternatives.</li>
@@ -1812,7 +1812,7 @@ shift.</li>
 <p>The covariance between two action queries can be crucial, because
 both use the same uncertain mechanisms. Simulate them using shared
 posterior draws. Independent posterior draws for each action remove the
-covariance and change the uncertainty target. Lesson 14 will show the
+covariance and change the uncertainty target. Chapter 14 will show the
 analogous covariance propagation inside uncertain messages.</p>
 </section>
 <section id="pgm-inference-vs-distributed-optimization" class="level2">
@@ -1880,7 +1880,7 @@ agents know the same observation, their information is not independent
 merely because it arrived through distinct communication edges. Careful
 factor ownership, consistent evidence and a clear target distribution
 are necessary. Communication constraints and time coupling will be
-treated more deeply in Lessons 17 and 20.</p>
+treated more deeply in Chapters 17 and 20.</p>
 </section>
 </section>
 <section id="workflow" class="level1">
@@ -2165,7 +2165,7 @@ answer aloud before revealing it.</p>
 <div class="panel flash-panel"><div class="control"><span id="flash-index">Card 1 of 24</span><output id="flash-mastered">0 mastered</output></div><progress id="flash-progress" value="0" max="24"></progress><button id="flash-card" class="flash-card" aria-label="Reveal flashcard answer"><span id="flash-side" class="type">Question</span><span id="flash-content">Is a Bayesian network necessarily estimated using Bayesian inference?</span><span id="flash-hint">Click or press Enter to flip</span></button><div class="flash-grade" id="flash-grade" hidden><button id="flash-review" class="secondary">Needs review</button><button id="flash-known">Mastered</button></div><div class="actions between"><button id="flash-prev" class="secondary">← Previous</button><button id="flash-next" class="secondary">Next →</button></div></div><div class="panel" id="static-flashcards"><h3>Review flashcards without JavaScript</h3><p class="muted">Questions and answers are shown below. Collapse individual answers if your viewer supports disclosure controls.</p><details class="static-flash" open><summary>1. Is a Bayesian network necessarily estimated using Bayesian inference?</summary><p>No. A BN is a DAG-based representation of a joint law. Learn CPTs using ML, MAP, posterior inference, or another method.</p></details><details class="static-flash" open><summary>2. State BN factorization.</summary><p>p(x)=∏ᵢ p(xᵢ | parentsᵢ), in a DAG. Reverse topological summation proves normalization.</p></details><details class="static-flash" open><summary>3. How many free CPT parameters for K states and r parent configurations?</summary><p>r(K−1), before restrictions or parameter sharing.</p></details><details class="static-flash" open><summary>4. What is the local Markov property?</summary><p>A node is independent of its nonparent nondescendants given its parents.</p></details><details class="static-flash" open><summary>5. Chain and fork paths: what happens when the middle node is observed?</summary><p>The noncollider is blocked by conditioning; without it the path may transmit dependence.</p></details><details class="static-flash" open><summary>6. When is a collider path active?</summary><p>When the collider itself or a descendant is conditioned on, provided all other path conditions hold.</p></details><details class="static-flash" open><summary>7. What does d-separation imply?</summary><p>Conditional independence for distributions Markov to the DAG. D-connection does not require a specific distribution to exhibit dependence.</p></details><details class="static-flash" open><summary>8. State the BN Markov blanket.</summary><p>Parents, children, and other parents of children; all other factors cancel from the full conditional.</p></details><details class="static-flash" open><summary>9. What is Markov equivalence of DAGs?</summary><p>Same skeleton and unshielded colliders, hence same d-separation relations. Causal intervention effects can differ.</p></details><details class="static-flash" open><summary>10. How does a factor graph differ from a BN?</summary><p>Factor graphs are bipartite undirected decompositions of a global function. Factors need not normalize and edges are not causal arrows.</p></details><details class="static-flash" open><summary>11. What is a partition function?</summary><p>Z = sum/integral over the product of factors. It normalizes the unnormalized global function.</p></details><details class="static-flash" open><summary>12. What does soft evidence contribute?</summary><p>An observation likelihood factor, not an arbitrary posterior probability vector. Reusing the same evidence can double count it.</p></details><details class="static-flash" open><summary>13. State variable elimination.</summary><p>Multiply factors containing the variable, sum it out, and replace them with the resulting factor. Keep query variables until normalization.</p></details><details class="static-flash" open><summary>14. What is induced width?</summary><p>Maximum number of remaining neighbors encountered during full elimination, including fill-in. Treewidth minimizes it across full orders.</p></details><details class="static-flash" open><summary>15. Why is tree BP exact?</summary><p>Each edge removal separates disjoint branches; messages are exact marginalized subtree functions. Distributivity proves recursion.</p></details><details class="static-flash" open><summary>16. Give the variable-to-factor update.</summary><p>Multiply incoming messages from all other neighboring factors; exclude the recipient.</p></details><details class="static-flash" open><summary>17. Give the factor-to-variable update.</summary><p>Multiply the factor by incoming messages from all other variables and sum over those variables.</p></details><details class="static-flash" open><summary>18. Does LBP convergence guarantee accurate marginals?</summary><p>No. A small residual implies an approximate fixed point, not exactness. Benchmark against exact inference.</p></details><details class="static-flash" open><summary>19. What does spectral radius &lt; 1 at a differentiable fixed point imply?</summary><p>Local asymptotic stability in the specified gauge-fixed update coordinates; not global convergence or correctness.</p></details><details class="static-flash" open><summary>20. Conditioning vs do(A=a)?</summary><p>Conditioning retains and uses the action-selection likelihood. Intervention replaces the causal action mechanism with a fixed assignment.</p></details><details class="static-flash" open><summary>21. State backdoor adjustment.</summary><p>p(y|do(a))=Σₛ p(y|a,s)p(s) for a valid adjustment set, identified with the causal assumptions and overlap.</p></details><details class="static-flash" open><summary>22. What is positivity?</summary><p>Every needed action has positive probability at each target covariate stratum; unsupported action/regime combinations need extra assumptions or data.</p></details><details class="static-flash" open><summary>23. Identification vs estimation?</summary><p>Identification asks if a causal quantity is uniquely determined by the observed law and assumptions. Estimation uses a finite sample to approximate an identified quantity.</p></details><details class="static-flash" open><summary>24. Why share parameter draws across causal action queries?</summary><p>Action-specific risks use the same uncertain mechanisms. Shared posterior draws preserve cross-query covariance and uncertainty of comparisons.</p></details></div>
 </section>
 <section id="summary" class="level1">
-<h1>16. Lesson synthesis and what comes next</h1>
+<h1>16. Chapter synthesis and what comes next</h1>
 <ul>
 <li>A BN factorizes a normalized joint according to a DAG and local
 conditional laws. The name does not imply Bayesian parameter
@@ -2190,7 +2190,7 @@ of correctly defined query maps. Common uncertain CPTs can couple
 outcomes and action-specific risks, even if first-order marginals are
 simple.</li>
 </ul>
-<p><strong>Next: Lesson 14 — Second-Order Bayesian Networks and
+<p><strong>Next: Chapter 14 — Second-Order Bayesian Networks and
 Uncertainty Propagation.</strong> We will bring together CPT learning
 from complete and incomplete data, EM and observed information,
 Dirichlet moments, posterior sampling with SGLD, second-order belief
@@ -2199,7 +2199,7 @@ small-graph posterior benchmarks to moment propagation and distinguish
 the covariance of learned probabilities from predictive outcome
 covariance.</p>
 </section>
-<footer class="footer"><span>Statistics, Inference &amp; Statistical Learning · Standalone lesson</span><a href="#lesson-top">Back to top ↑</a></footer></main></div><script>"use strict";
+<footer class="footer"><span>Statistical Foundations of Intelligent Systems · Chapter 13</span><a href="#lesson-top">Back to top ↑</a></footer></main></div><script>"use strict";
 const byId = id => document.getElementById(id);
 const key = "statistics-course.lesson-13.v1";
 const defaults = () => ({problems:Array(6).fill(false),mastered:[],flashIndex:0,theme:null});
@@ -2440,7 +2440,7 @@ byId("flash-prev").addEventListener("click",()=>stepFlash(-1));byId("flash-next"
 byId("flash-review").addEventListener("click",()=>{state.mastered=state.mastered.filter(i=>i!==state.flashIndex);stepFlash(1);byId("flash-card").focus();});
 byId("flash-known").addEventListener("click",()=>{if(!state.mastered.includes(state.flashIndex))state.mastered.push(state.flashIndex);stepFlash(1);byId("flash-card").focus();});
 document.querySelectorAll(".problem-check").forEach(box=>box.addEventListener("change",()=>{state.problems[Number(box.dataset.index)]=box.checked;save();syncProgress();}));
-document.querySelectorAll(".reset-progress").forEach(b=>b.addEventListener("click",()=>{if(confirm("Reset all problem completion and flashcard mastery for Lesson 13?")){state.problems=Array(6).fill(false);state.mastered=[];state.flashIndex=0;flipped=false;save();renderFlash();}}));
+document.querySelectorAll(".reset-progress").forEach(b=>b.addEventListener("click",()=>{if(confirm("Reset all problem completion and flashcard mastery for Chapter 13?")){state.problems=Array(6).fill(false);state.mastered=[];state.flashIndex=0;flipped=false;save();renderFlash();}}));
 renderFlash();
 
 document.querySelectorAll(".mobile-nav .toc a").forEach(a=>a.addEventListener("click",()=>{document.querySelector(".mobile-nav details").open=false;}));
