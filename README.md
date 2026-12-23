@@ -1,171 +1,31 @@
-# Conrad Hougen - Professional Website
+# conradhougen.github.io
 
-A modern, professional website built with Next.js and Material UI, featuring a full blog, project portfolio, and contact information.
+Source for **https://conradhougen.github.io**, the personal site, blog and library of interactive technical books of Conrad D. Hougen.
 
-## Tech Stack
+Built with Next.js 15 (static export) and Material UI, deployed to GitHub Pages by GitHub Actions on every push to `main`.
 
-- **Framework:** Next.js 14 (App Router)
-- **UI Library:** Material UI (MUI) v5
-- **Language:** TypeScript
-- **Styling:** Emotion (CSS-in-JS)
-- **Blog:** Markdown with gray-matter and remark
-- **Deployment:** GitHub Pages via GitHub Actions
+## Run locally
 
-## Features
-
-- ✨ Modern, responsive Material Design interface
-- 📱 Mobile-friendly navigation with drawer
-- 📝 Markdown-based blog with syntax highlighting
-- 🎨 Customizable Material UI theme
-- 🚀 Static site generation for optimal performance
-- 📊 SEO-optimized with meta tags
-- ♿ Accessible components
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 18+ and npm
-
-### Installation
-
-1. Clone the repository:
-```bash
-git clone https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
-cd YOUR_REPO_NAME
-```
-
-2. Install dependencies:
 ```bash
 npm install
+npm run dev     # http://localhost:3000
+npm run build   # static site in ./out
 ```
 
-3. Run the development server:
-```bash
-npm run dev
-```
+## Books
 
-4. Open [http://localhost:3000](http://localhost:3000) in your browser.
+Interactive books live in [`books/`](books/), one folder per book: the HTML chapters plus a `book.json` describing its parts and chapters. At build time, [`scripts/build-library.mjs`](scripts/build-library.mjs) publishes each book so readers can:
 
-## Development Commands
+- read it in the browser at `/read/<slug>/`
+- browse its contents at `/books/<slug>`
+- download single chapters, or the whole book as a `.zip` that works offline
 
-```bash
-# Start development server
-npm run dev
+See [CLAUDE.md](CLAUDE.md#adding-a-new-book) for how to add a book.
 
-# Build for production
-npm run build
+## Blog
 
-# Start production server
-npm start
-
-# Export static site
-npm run export
-
-# Lint code
-npm run lint
-```
-
-## Project Structure
-
-```
-├── src/
-│   ├── app/                 # Next.js app router pages
-│   │   ├── about/          # About page
-│   │   ├── blog/           # Blog listing and individual posts
-│   │   ├── career/         # Career page
-│   │   ├── contact/        # Contact page
-│   │   ├── projects/       # Projects page
-│   │   ├── layout.tsx      # Root layout with MUI theme
-│   │   └── page.tsx        # Home page
-│   ├── components/         # Reusable React components
-│   │   ├── Navigation.tsx  # Top navigation bar
-│   │   └── Footer.tsx      # Footer component
-│   ├── content/
-│   │   └── posts/          # Markdown blog posts
-│   ├── lib/
-│   │   └── blog.ts         # Blog utilities
-│   └── theme/
-│       └── theme.ts        # Material UI theme configuration
-├── public/                 # Static assets
-├── .github/
-│   └── workflows/
-│       └── deploy.yml      # GitHub Pages deployment
-├── next.config.mjs         # Next.js configuration
-├── tsconfig.json           # TypeScript configuration
-└── package.json            # Dependencies
-```
-
-## Adding Blog Posts
-
-Create a new Markdown file in `src/content/posts/` with the following format:
-
-```markdown
----
-title: "Your Post Title"
-date: "2026-01-15"
-categories: ["category1", "category2"]
-tags: ["tag1", "tag2"]
-excerpt: "A brief description of your post"
----
-
-Your post content here...
-```
-
-The filename should follow the pattern: `YYYY-MM-DD-post-slug.md`
-
-## Customization
-
-### Update Personal Information
-
-Replace all placeholder values (YOUR_EMAIL, YOUR_LINKEDIN_URL, etc.) in:
-- `src/app/contact/page.tsx`
-- `src/components/Footer.tsx`
-- `next.config.mjs` (basePath is only needed if deploying to a subdirectory path)
-
-### Modify Theme Colors
-
-Edit `src/theme/theme.ts` to customize:
-- Primary and secondary colors
-- Typography
-- Component styles
-
-### Configure for GitHub Pages
-
-This repo is named `conradhougen.github.io`, making it a root user pages site. The `basePath` and `assetPrefix` in `next.config.mjs` should remain **commented out**.
-
-If you ever move this to a subdirectory repo (e.g., `username.github.io/repo-name`), uncomment and set them in `next.config.mjs`:
-```javascript
-basePath: '/your-repo-name',
-assetPrefix: '/your-repo-name',
-```
-
-1. Enable GitHub Pages in your repository settings:
-   - Go to Settings > Pages
-   - Source: GitHub Actions
-
-3. Push to main branch - the site will automatically build and deploy
-
-## Deployment
-
-The site automatically deploys to GitHub Pages when you push to the `main` branch via GitHub Actions.
-
-### Manual Deployment
-
-```bash
-# Build and export
-npm run build
-
-# The static files are in the 'out' directory
-```
+Markdown posts go in [`src/content/posts/`](src/content/posts/) as `YYYY-MM-DD-slug.md` with front matter (`title`, `date`, `tags`, `excerpt`).
 
 ## License
 
-This project is open source and available under the MIT License.
-
-## Contact
-
-Conrad D. Hougen
-- Email: YOUR_EMAIL
-- LinkedIn: YOUR_LINKEDIN_URL
-- GitHub: YOUR_GITHUB_URL
+See [LICENSE](LICENSE).

@@ -1,0 +1,175 @@
+{
+  "title": "Statistical Foundations of Intelligent Systems",
+  "subtitle": "Inference, Learning, and Decision-Making Under Uncertainty",
+  "volume": 1,
+  "published": "2026-12-22",
+  "coverColor": "#0f4f4b",
+  "description": "A graduate-level, interactive text that treats estimation, inference, learning and decision-making as successive parts of one mathematical problem. Each chapter pairs derivations and intuition with worked examples, interactive experiments, further reading and graduate-level problems.",
+  "audience": "Readers with a background in signal processing, machine learning, applied mathematics or a related engineering discipline. Assumes linear algebra, calculus, probability and optimization.",
+  "downloadName": "Statistical-Foundations-of-Intelligent-Systems",
+  "frontMatter": "Statistical_Foundations_of_Intelligent_Systems_Front_Matter.html",
+  "parts": [
+    {
+      "title": "Statistical foundations",
+      "summary": "Define the mathematical objects: distributions, estimators, sampling uncertainty and information.",
+      "chapters": [
+        {
+          "number": 1,
+          "title": "The Statistical Worldview",
+          "summary": "Models, estimands and the two statistical worldviews; where estimation, learning, inference and decision fit.",
+          "file": "Statistics_Lesson_01_The_Statistical_Worldview.html"
+        },
+        {
+          "number": 2,
+          "title": "Essential Probability Distributions",
+          "summary": "Key discrete and continuous laws, conjugacy and the exponential family.",
+          "file": "Statistics_Lesson_02_Essential_Probability_Distributions.html"
+        },
+        {
+          "number": 3,
+          "title": "Chi-Squared, Student’s t and F Distributions",
+          "summary": "Gaussian energy, degrees of freedom, pivots, t-tests, F-tests and noise-power intervals.",
+          "file": "Statistics_Lesson_03_Chi_Squared_Student_t_and_F_Distributions.html"
+        },
+        {
+          "number": 4,
+          "title": "Estimation Theory and Essential Asymptotics",
+          "summary": "MLE, MAP, MMSE, sufficiency and the essential limit results behind estimator uncertainty.",
+          "file": "Statistics_Lesson_04_Estimation_Theory_and_Essential_Asymptotics.html"
+        },
+        {
+          "number": 5,
+          "title": "Fisher Information and Estimation Uncertainty",
+          "summary": "Score functions, Cramér–Rao bounds, observed and expected curvature, missing information.",
+          "file": "Statistics_Lesson_05_Fisher_Information_and_Estimation_Uncertainty.html"
+        }
+      ]
+    },
+    {
+      "title": "Statistical inference and computation",
+      "summary": "Interpret evidence, derive posteriors, learn latent-variable models and compute difficult integrals.",
+      "chapters": [
+        {
+          "number": 6,
+          "title": "Statistical Evidence and Hypothesis Testing",
+          "summary": "Null and alternative hypotheses, p-values, power, likelihood-ratio tests, Bayesian evidence.",
+          "file": "Statistics_Lesson_06_Statistical_Evidence_and_Hypothesis_Testing.html"
+        },
+        {
+          "number": 7,
+          "title": "Bayesian Inference and Posterior Prediction",
+          "summary": "Posterior distributions, prediction, credible regions, hierarchical models and checks.",
+          "file": "Statistics_Lesson_07_Bayesian_Inference_and_Posterior_Prediction.html"
+        },
+        {
+          "number": 8,
+          "title": "EM, Latent Variables and Variational Inference",
+          "summary": "Incomplete data, E/M updates, Gaussian mixtures, observed information and variational approximations.",
+          "file": "Statistics_Lesson_08_EM_Latent_Variables_and_Variational_Inference.html"
+        },
+        {
+          "number": 9,
+          "title": "Monte Carlo Inference",
+          "summary": "Integration, MCMC, Gibbs, Metropolis–Hastings, Langevin, SGLD and HMC.",
+          "file": "Statistics_Lesson_09_Monte_Carlo_Inference.html"
+        }
+      ]
+    },
+    {
+      "title": "Statistical learning and decision theory",
+      "summary": "Connect losses, predictors and generalization to calibrated uncertainty and validated decisions.",
+      "chapters": [
+        {
+          "number": 10,
+          "title": "Statistical Decision Theory",
+          "summary": "Loss, risk, Bayes rules, minimax, signal detection and value of information.",
+          "file": "Statistics_Lesson_10_Statistical_Decision_Theory.html"
+        },
+        {
+          "number": 11,
+          "title": "Statistical Learning Theory and VC Dimension",
+          "summary": "Empirical risk, concentration, PAC learning, VC dimension, Rademacher complexity and generalization.",
+          "file": "Statistics_Lesson_11_Statistical_Learning_Theory_and_VC_Dimension.html"
+        },
+        {
+          "number": 12,
+          "title": "Aleatory and Epistemic Uncertainty, Calibration and Validation",
+          "summary": "Uncertainty decomposition, reliability, proper scores, calibration, conformal prediction and model validation.",
+          "file": "Statistics_Lesson_12_Aleatory_and_Epistemic_Uncertainty_Calibration_and_Validation.html"
+        }
+      ]
+    },
+    {
+      "title": "Structured and temporal models",
+      "summary": "Reason with graphs and dynamics, propagate uncertain parameters and estimate hidden states.",
+      "chapters": [
+        {
+          "number": 13,
+          "title": "Probabilistic Graphical Models and Causal Inference",
+          "summary": "Bayesian and factor graphs, message passing, interventions, confounding and causal identification.",
+          "file": "Statistics_Lesson_13_Probabilistic_Graphical_Models_and_Causal_Inference.html"
+        },
+        {
+          "number": 14,
+          "title": "Second-Order Bayesian Networks and Uncertainty Propagation",
+          "summary": "CPT posteriors, inverse information, joint parameter sampling, SOLBP and second-order sum-product inference.",
+          "file": "Statistics_Lesson_14_Second_Order_Bayesian_Networks_and_Uncertainty_Propagation.html"
+        },
+        {
+          "number": 15,
+          "title": "Autoregressive Models, State-Space Models and Filtering",
+          "summary": "AR/ARMA, hidden Markov and state-space models, Kalman and particle filtering.",
+          "file": "Statistics_Lesson_15_Autoregressive_Models_State_Space_Models_and_Filtering.html"
+        }
+      ]
+    },
+    {
+      "title": "Advanced decision-making",
+      "summary": "Act under risk, learn through exploration, plan over time and coordinate among agents.",
+      "chapters": [
+        {
+          "number": 16,
+          "title": "Risk-Aware and Robust Decision-Making",
+          "summary": "Expected utility, CVaR, chance constraints, robust and distributionally robust optimization.",
+          "file": "Statistics_Lesson_16_Risk_Aware_and_Robust_Decision_Making.html"
+        },
+        {
+          "number": 17,
+          "title": "Sequential Decision Theory: MDPs and POMDPs",
+          "summary": "Bellman equations, policies, receding horizons, belief states and Bayes-adaptive planning.",
+          "file": "Statistics_Lesson_17_Sequential_Decision_Theory_MDPs_and_POMDPs.html"
+        },
+        {
+          "number": 18,
+          "title": "Multi-Armed Bandits",
+          "summary": "Exploration and exploitation, regret, UCB, Thompson sampling and contextual decisions.",
+          "file": "Statistics_Lesson_18_Multi_Armed_Bandits.html"
+        },
+        {
+          "number": 19,
+          "title": "Monte Carlo Tree Search",
+          "summary": "Selection, expansion, rollout, UCT, POMCP, root sampling and planning with uncertainty.",
+          "file": "Statistics_Lesson_19_Monte_Carlo_Tree_Search.html"
+        },
+        {
+          "number": 20,
+          "title": "Distributed and Multi-Agent Decision-Making",
+          "summary": "Information fusion, consensus, decentralized decisions, max-sum, dual prices and ADMM.",
+          "file": "Statistics_Lesson_20_Distributed_and_Multi_Agent_Decision_Making.html"
+        }
+      ]
+    },
+    {
+      "title": "Synthesis",
+      "summary": "Integrate all the preceding tools in a single end-to-end learning and decision system.",
+      "chapters": [
+        {
+          "number": 21,
+          "title": "Designing and Validating an Intelligent Decision System",
+          "summary": "A system-design capstone: learn, infer, calibrate, plan, coordinate and validate.",
+          "file": "Statistics_Lesson_21_Designing_and_Validating_an_Intelligent_Decision_System.html"
+        }
+      ]
+    }
+  ]
+}

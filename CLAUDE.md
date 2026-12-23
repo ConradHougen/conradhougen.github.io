@@ -4,80 +4,77 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a professional personal website and blog built with Next.js 14 (App Router) and Material UI v5. The site features a multi-page layout with Home, About, Career, Projects, Blog, and Contact pages. It's designed to be deployed to GitHub Pages as a static site.
+Personal website, blog and library of interactive technical books for Conrad D. Hougen, built with Next.js 15 (App Router, static export) and Material UI v5. Deployed to GitHub Pages at **https://conradhougen.github.io** from the repo `ConradHougen/conradhougen.github.io` (the repo was formerly named `ConradHougenWebsite`; GitHub redirects the old name).
 
-## Architecture
-
-### Tech Stack
-
-- **Framework:** Next.js 14 with App Router and TypeScript
-- **UI Library:** Material UI (MUI) v5 with Emotion for styling
-- **Blog System:** Markdown files processed with gray-matter and remark
-- **Deployment:** Static site generation (SSG) for GitHub Pages
-- **CI/CD:** GitHub Actions for automatic deployment
-
-### Project Structure
+## Project Structure
 
 ```
+books/                      # Interactive HTML books — SOURCE OF TRUTH
+└── <slug>/
+    ├── book.json           # Metadata: title, parts, chapters → files
+    └── *.html              # Self-contained chapter files (cross-link by filename)
+scripts/
+└── build-library.mjs       # Publishes /books → public/read + public/downloads (zip)
 src/
-├── app/                    # Next.js App Router pages
-│   ├── layout.tsx         # Root layout with MUI ThemeProvider
-│   ├── page.tsx           # Home page
-│   ├── about/page.tsx     # About page
-│   ├── career/page.tsx    # Career page (Work + Education)
-│   ├── projects/page.tsx  # Projects portfolio
-│   ├── blog/
-│   │   ├── page.tsx       # Blog listing page
-│   │   └── [slug]/page.tsx # Individual blog post (dynamic route)
-│   └── contact/page.tsx   # Contact page
-├── components/
-│   ├── Navigation.tsx     # Responsive navigation bar with mobile drawer
-│   └── Footer.tsx         # Footer with social links
-├── content/
-│   └── posts/             # Markdown blog posts (YYYY-MM-DD-slug.md)
+├── app/
+│   ├── layout.tsx          # Fonts (next/font), metadata, Providers, nav/footer
+│   ├── globals.css         # Site tokens (--site-*) for light/dark
+│   ├── page.tsx            # Home
+│   ├── about/ career/ contact/
+│   ├── books/page.tsx      # Library index
+│   ├── books/[slug]/       # Book page: contents, read online, downloads
+│   ├── blog/ and blog/[slug]/
+│   └── projects/page.tsx   # Currently redirects to /
+├── components/             # Navigation, Footer, PageHeader, SectionHeading,
+│                           # BookCover (generated SVG cover), ThemeToggle, ...
+├── content/posts/          # Markdown blog posts (YYYY-MM-DD-slug.md)
 ├── lib/
-│   └── blog.ts            # Blog utilities (read/parse markdown)
+│   ├── blog.ts             # Read/parse markdown posts
+│   ├── books.ts            # Read books/<slug>/book.json + file sizes
+│   └── profile.ts          # Email + profile links (single source)
 └── theme/
-    └── theme.ts           # Material UI theme configuration
+    ├── theme.ts            # MUI extendTheme with light + dark color schemes
+    └── fonts.ts            # Font stacks (importable from server components)
 ```
 
-### Key Architectural Decisions
-
-1. **Static Site Generation (SSG):** All pages are pre-rendered at build time for optimal performance and GitHub Pages compatibility
-2. **Material UI Theme:** Centralized theme configuration in `src/theme/theme.ts` with custom colors, typography, and component overrides
-3. **Markdown Blog:** Blog posts are plain Markdown files in `src/content/posts/` with frontmatter metadata
-4. **Responsive Design:** Mobile-first approach with MUI's responsive utilities and breakpoints
-5. **TypeScript:** Strict typing throughout for better DX and fewer runtime errors
-
-## Development Commands
-
-### Local Development
+## Commands
 
 ```bash
-# Install dependencies (first time only)
 npm install
-
-# Run development server (with hot reload)
-npm run dev
-# Opens at http://localhost:3000
-
-# Build for production
-npm run build
-
-# Test production build locally
-npm start
-
-# Lint code
-npm run lint
+npm run dev       # runs build-library first, then next dev at http://localhost:3000
+npm run build     # runs build-library first, then static export to ./out
+npm run library   # just republish books to public/ (after editing a book)
 ```
 
-### Adding Blog Posts
+`public/read/` and `public/downloads/` are generated and git-ignored — never edit them.
 
-Create new Markdown files in `src/content/posts/` following this pattern:
+## Books
 
-**Filename:** `YYYY-MM-DD-post-slug.md`
+Each book is a folder of standalone HTML files in `books/<slug>/`. Chapters link to each other by bare filename, so **never rename a chapter file without updating every link to it** (and `book.json`). `build-library.mjs` fails the build if `book.json` names a missing file.
 
-**Format:**
+Published URLs:
+- `/books` and `/books/<slug>` — site pages (Next.js)
+- `/read/<slug>/<file>.html` — the raw book files; `/read/<slug>/` serves the front matter
+- `/downloads/<downloadName>.zip` — whole book in one folder, for offline use
+
+### Adding a new book
+
+1. Create `books/<slug>/` and drop in the HTML files (front matter + chapters).
+2. Add `books/<slug>/book.json` (copy `books/statistical-foundations/book.json` as a template): set `title`, `subtitle`, `volume` (controls order and the cover numeral), `coverColor`, `description`, `audience`, `downloadName`, `frontMatter`, and `parts[].chapters[]` with `number`, `title`, `summary`, `file`.
+3. `npm run dev` and check `/books/<slug>`. The cover is generated — no artwork needed.
+
+## Design System
+
+- Editorial look shared with the books: Newsreader (serif headings), Inter (body), JetBrains Mono (labels/eyebrows); ink `#15212c`, teal accent `#12645f`, warm paper background.
+- Light/dark via MUI `Experimental_CssVarsProvider` (`src/components/Providers.tsx`) with `InitColorSchemeScript` in the layout to avoid a flash. Use palette keys in `sx` (`'text.secondary'`, `'divider'`, `'primary.main'`) or the `--site-*` tokens from `globals.css`; avoid hard-coded colors so both schemes work.
+- `src/theme/theme.ts` is a client module. Server components must import fonts from `@/theme/fonts`, not from `theme.ts`.
+- Pages are server components by default; only interactive pieces (Navigation, ThemeToggle, CopyEmailButton, Footer) are client components.
+- Reuse `PageHeader` for page tops and `SectionHeading` for numbered sections.
+
+## Blog Posts
+
+Create `src/content/posts/YYYY-MM-DD-post-slug.md`:
+
 ```markdown
 ---
 title: "Post Title"
@@ -86,118 +83,14 @@ categories: ["category1"]
 tags: ["tag1", "tag2"]
 excerpt: "Brief description for listing pages"
 ---
-
-Post content in Markdown...
 ```
 
-Blog posts are automatically discovered and rendered by the blog system.
+Quote the `date` so gray-matter keeps it a string.
 
-## GitHub Pages Deployment
+## Deployment
 
-### Automatic Deployment
+Push to `main` → `.github/workflows/deploy.yml` builds and deploys `./out`. In repo Settings → Pages, Source must be **GitHub Actions**. Because this is a root user site, `basePath`/`assetPrefix` in `next.config.mjs` must stay commented out.
 
-The site deploys automatically to GitHub Pages when you push to the `main` branch via GitHub Actions (`.github/workflows/deploy.yml`).
+## Navigation
 
-**Required GitHub Settings:**
-1. Go to repository Settings > Pages
-2. Set Source to "GitHub Actions"
-3. The workflow will handle the rest
-
-### Configuration for GitHub Pages
-
-This repo is named `conradhougen.github.io` (a root user pages site), so `basePath` and `assetPrefix` in `next.config.mjs` must remain **commented out**. The site is served at `https://conradhougen.github.io` with no path prefix.
-
-If you ever move to a subdirectory repo (`username.github.io/repo-name`), uncomment and set in `next.config.mjs`:
-
-```javascript
-basePath: '/your-repo-name',
-assetPrefix: '/your-repo-name',
-```
-
-The `output: 'export'` setting in `next.config.mjs` enables static HTML export for GitHub Pages.
-
-## Important Notes
-
-### Placeholder Values to Replace
-
-The codebase contains several placeholder values that need to be replaced with actual information:
-
-- `YOUR_EMAIL` - Personal email address
-- `YOUR_LINKEDIN_URL` - LinkedIn profile URL
-- `YOUR_GITHUB_URL` - GitHub profile URL
-- `YOUR_ORCID_URL` - ORCID profile URL
-- `YOUR_GOOGLE_SCHOLAR_URL` - Google Scholar profile URL
-- `YOUR_DEEPBLUE_DISSERTATION_URL` - Dissertation repository URL
-- `YOUR_LOCATION` - Physical location
-- `YOUR_UNDERGRADUATE_INSTITUTION` - Undergraduate university name
-
-These appear in:
-- `src/app/contact/page.tsx`
-- `src/components/Footer.tsx`
-- `src/app/about/page.tsx`
-- `src/app/career/page.tsx`
-
-### Material UI Theme Customization
-
-The theme is defined in `src/theme/theme.ts`. To customize:
-
-- **Colors:** Modify `palette.primary` and `palette.secondary`
-- **Typography:** Update `typography.fontFamily` and size definitions
-- **Component defaults:** Add/modify entries in `components` object
-
-Changes automatically apply across the entire site.
-
-### Navigation Structure
-
-The main navigation is defined in `src/components/Navigation.tsx` in the `navItems` array. To add/remove pages, update this array and create corresponding page components.
-
-### Static Assets
-
-Place images and other static files in the `public/` directory. They can be referenced in code as `/filename.ext`.
-
-## Common Tasks
-
-### Add a New Page
-
-1. Create `src/app/newpage/page.tsx`
-2. Add entry to `navItems` in `src/components/Navigation.tsx`
-3. The page will automatically be included in the build
-
-### Modify Theme Colors
-
-Edit `src/theme/theme.ts` and change the `palette.primary.main` and `palette.secondary.main` values.
-
-### Update Footer Links
-
-Edit `src/components/Footer.tsx` to modify social links and contact information.
-
-## Dependencies
-
-Key dependencies:
-- `next` - React framework with SSG capabilities
-- `react` & `react-dom` - React library
-- `@mui/material` - Material UI components
-- `@emotion/react` & `@emotion/styled` - CSS-in-JS for MUI
-- `@mui/icons-material` - Material Design icons
-- `gray-matter` - Parse frontmatter from Markdown
-- `remark` & `remark-html` - Convert Markdown to HTML
-- `typescript` - Type safety
-
-## Troubleshooting
-
-**Build fails with module not found:**
-- Run `npm install` to ensure all dependencies are installed
-- Check that import paths use `@/` alias (maps to `src/`)
-
-**Pages don't update after changes:**
-- Restart dev server (`npm run dev`)
-- Clear `.next` directory and rebuild
-
-**GitHub Pages shows 404:**
-- Confirm `basePath` in `next.config.mjs` is commented out (required for root user pages `conradhougen.github.io`)
-- Check that GitHub Pages source is set to "GitHub Actions"
-- Review workflow run logs in GitHub Actions tab
-
-**Styling doesn't match Material UI:**
-- Ensure MUI ThemeProvider wraps the app in `src/app/layout.tsx`
-- Verify `CssBaseline` component is included
+Nav items live in `navItems` in `src/components/Navigation.tsx` (the footer reuses them). Contact details and profile links live in `src/lib/profile.ts`.

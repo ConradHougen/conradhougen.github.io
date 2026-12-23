@@ -1,0 +1,43 @@
+/* Site-specific tokens that sit alongside MUI's generated --mui-* variables. */
+:root {
+  --site-soft: #efede6;
+  --site-accent-soft: #e2efeb;
+  --site-rule-strong: #cfccc1;
+  --site-header-bg: rgba(247, 246, 242, 0.82);
+}
+
+[data-mui-color-scheme='dark'] {
+  --site-soft: #18222a;
+  --site-accent-soft: #19302e;
+  --site-rule-strong: #34424d;
+  --site-header-bg: rgba(15, 22, 27, 0.8);
+}
+
+html {
+  scroll-padding-top: 88px;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--site-accent-soft);
+  color: var(--mui-palette-text-primary);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--mui-palette-primary-main);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

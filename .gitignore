@@ -39,3 +39,7 @@ _site/
 .jekyll-cache/
 .sass-cache/
 Gemfile.lock
+
+# Generated from /books by scripts/build-library.mjs
+/public/read/
+/public/downloads/
