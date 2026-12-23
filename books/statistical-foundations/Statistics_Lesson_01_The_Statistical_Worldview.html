@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Graduate statistics refresher: Lesson 1, statistical foundations, Bayesian and frequentist inference, with interactive visualizations and exercises."><title>Lesson 1 — The Statistical Worldview</title><style>:root {
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Graduate statistics refresher: Lesson 1, statistical foundations, Bayesian and frequentist inference, with interactive visualizations and exercises."><title>Chapter 1 — The Statistical Worldview</title><style>:root {
   color-scheme: light;
   --bg:#f5f6f8;--paper:#fff;--ink:#15212c;--muted:#526575;--line:#dce3e9;--soft:#edf2f4;
   --accent:#12645f;--accent-soft:#e7f4f1;--blue:#2963ad;--blue-soft:#edf4fd;
@@ -149,11 +149,11 @@ html[data-interactive="ready"] #static-flashcards,html[data-interactive="ready"]
 html:not([data-interactive="ready"]) .flash-panel{display:none}
 @media(max-width:410px){.metrics.three{gap:6px}.metrics.three>div{padding:8px 6px}.metrics.three strong{font-size:18px}}
 @media print{#static-preview-notice{display:none}html[data-interactive="ready"] #static-flashcards{display:block} .flash-panel{display:none!important}}
-</style></head><body><div class="shell"><aside class="sidebar"><div class="brand"><span class="mark" aria-hidden="true">Σ</span><div><strong>Statistics, Inference &amp; Learning</strong><small>Module 1 · Lesson 1 of 32</small></div></div>
-<div class="side-progress"><div class="control"><span>Problems</span><output id="side-problem-count">0 / 6</output></div><progress id="side-problem-progress" max="6" value="0"></progress><div class="control"><span>Flashcards</span><output id="side-flash-count">0 / 12</output></div><progress id="side-flash-progress" max="12" value="0"></progress><p class="muted storage-status">Progress tracking requires JavaScript.</p></div><span class="toc-label">Contents</span><nav class="toc" aria-label="Lesson sections"><a href="#resources"><span>01</span>Objectives &amp; resources</a><a href="#probability-statistics"><span>02</span>Probability vs. statistics</a><a href="#vocabulary"><span>03</span>Statistical vocabulary</a><a href="#likelihood"><span>04</span>Probability vs. likelihood</a><a href="#paradigms"><span>05</span>Frequentist vs. Bayesian</a><a href="#worked-example"><span>06</span>Worked example</a><a href="#estimators"><span>07</span>Statistical estimators</a><a href="#tasks"><span>08</span>Inference &amp; prediction</a><a href="#model-types"><span>09</span>Generative vs. discriminative</a><a href="#learning-theory"><span>10</span>Statistical learning theory</a><a href="#concept-map"><span>11</span>Concept map</a><a href="#misconceptions"><span>12</span>Common misconceptions</a><a href="#problems"><span>13</span>Problem set</a><a href="#flashcards"><span>14</span>Flashcards</a><a href="#summary"><span>15</span>Summary &amp; next steps</a><a href="#course-motivation"><span>16</span>Course motivation: uncertain BNs</a></nav><div class="side-actions"><button class="secondary theme-toggle">Dark mode</button><button class="secondary reset-progress">Reset progress</button></div></aside>
-<div class="mobile-nav"><div class="mobile-bar"><details><summary>Lesson 1 · Contents</summary><nav class="toc" aria-label="Lesson sections"><a href="#resources"><span>01</span>Objectives &amp; resources</a><a href="#probability-statistics"><span>02</span>Probability vs. statistics</a><a href="#vocabulary"><span>03</span>Statistical vocabulary</a><a href="#likelihood"><span>04</span>Probability vs. likelihood</a><a href="#paradigms"><span>05</span>Frequentist vs. Bayesian</a><a href="#worked-example"><span>06</span>Worked example</a><a href="#estimators"><span>07</span>Statistical estimators</a><a href="#tasks"><span>08</span>Inference &amp; prediction</a><a href="#model-types"><span>09</span>Generative vs. discriminative</a><a href="#learning-theory"><span>10</span>Statistical learning theory</a><a href="#concept-map"><span>11</span>Concept map</a><a href="#misconceptions"><span>12</span>Common misconceptions</a><a href="#problems"><span>13</span>Problem set</a><a href="#flashcards"><span>14</span>Flashcards</a><a href="#summary"><span>15</span>Summary &amp; next steps</a><a href="#course-motivation"><span>16</span>Course motivation: uncertain BNs</a></nav><div class="side-actions"><button class="secondary reset-progress">Reset progress</button></div><p class="muted storage-status">Progress tracking requires JavaScript.</p></details><button class="secondary theme-toggle">Dark mode</button></div></div><main id="lesson-top"><header class="hero"><div class="eyebrow">Module 1 · Foundations of statistical inference</div><h1>The Statistical Worldview</h1><div class="meta"><span>Lesson 1 of 32</span><span>Graduate level</span><span>60–90 min lesson</span><span>45–75 min exercises</span></div><p>The purpose of this lesson is to establish a unified mental model of statistics. By the end, you should be able to place virtually any statistical technique within a broader conceptual framework, even if you don't remember its specifics.</p><p>We will focus on understanding the relationships between concepts rather than memorizing definitions.</p></header><p id="static-preview-notice" class="no-script">Static preview: the text, equations, and plots show their default values. If sliders and progress tracking do not respond, use a JavaScript-capable browser or HTML viewer. The flashcards also have a text-only fallback.</p><section id="resources" class="level1">
+</style></head><body><div class="shell"><aside class="sidebar"><div class="brand"><span class="mark" aria-hidden="true">Σ</span><div><strong>Statistical Foundations of Intelligent Systems</strong><small>Part 1 · Chapter 1 of 21</small></div></div>
+<div class="side-progress"><div class="control"><span>Problems</span><output id="side-problem-count">0 / 6</output></div><progress id="side-problem-progress" max="6" value="0"></progress><div class="control"><span>Flashcards</span><output id="side-flash-count">0 / 12</output></div><progress id="side-flash-progress" max="12" value="0"></progress><p class="muted storage-status">Progress tracking requires JavaScript.</p></div><span class="toc-label">Contents</span><nav class="toc" aria-label="Chapter sections"><a href="#resources"><span>01</span>Objectives &amp; resources</a><a href="#probability-statistics"><span>02</span>Probability vs. statistics</a><a href="#vocabulary"><span>03</span>Statistical vocabulary</a><a href="#likelihood"><span>04</span>Probability vs. likelihood</a><a href="#paradigms"><span>05</span>Frequentist vs. Bayesian</a><a href="#worked-example"><span>06</span>Worked example</a><a href="#estimators"><span>07</span>Statistical estimators</a><a href="#tasks"><span>08</span>Inference &amp; prediction</a><a href="#model-types"><span>09</span>Generative vs. discriminative</a><a href="#learning-theory"><span>10</span>Statistical learning theory</a><a href="#concept-map"><span>11</span>Concept map</a><a href="#misconceptions"><span>12</span>Common misconceptions</a><a href="#problems"><span>13</span>Problem set</a><a href="#flashcards"><span>14</span>Flashcards</a><a href="#summary"><span>15</span>Summary &amp; next steps</a><a href="#course-motivation"><span>16</span>Motivating application: uncertain BNs</a></nav><div class="side-actions"><button class="secondary theme-toggle">Dark mode</button><button class="secondary reset-progress">Reset progress</button></div></aside>
+<div class="mobile-nav"><div class="mobile-bar"><details><summary>Chapter 1 · Contents</summary><nav class="toc" aria-label="Chapter sections"><a href="#resources"><span>01</span>Objectives &amp; resources</a><a href="#probability-statistics"><span>02</span>Probability vs. statistics</a><a href="#vocabulary"><span>03</span>Statistical vocabulary</a><a href="#likelihood"><span>04</span>Probability vs. likelihood</a><a href="#paradigms"><span>05</span>Frequentist vs. Bayesian</a><a href="#worked-example"><span>06</span>Worked example</a><a href="#estimators"><span>07</span>Statistical estimators</a><a href="#tasks"><span>08</span>Inference &amp; prediction</a><a href="#model-types"><span>09</span>Generative vs. discriminative</a><a href="#learning-theory"><span>10</span>Statistical learning theory</a><a href="#concept-map"><span>11</span>Concept map</a><a href="#misconceptions"><span>12</span>Common misconceptions</a><a href="#problems"><span>13</span>Problem set</a><a href="#flashcards"><span>14</span>Flashcards</a><a href="#summary"><span>15</span>Summary &amp; next steps</a><a href="#course-motivation"><span>16</span>Motivating application: uncertain BNs</a></nav><div class="side-actions"><button class="secondary reset-progress">Reset progress</button></div><p class="muted storage-status">Progress tracking requires JavaScript.</p></details><button class="secondary theme-toggle">Dark mode</button></div></div><main id="lesson-top"><header class="hero"><div class="eyebrow">Part 1 · Statistical foundations</div><h1>The Statistical Worldview</h1><div class="meta"><span>Chapter 1 of 21</span><span>Graduate level</span><span>60–90 min reading</span><span>45–75 min exercises</span></div><p>The purpose of this chapter is to establish a unified mental model of statistics. By the end, you should be able to place virtually any statistical technique within a broader conceptual framework, even if you don't remember its specifics.</p><p>We will focus on understanding the relationships between concepts rather than memorizing definitions.</p></header><p id="static-preview-notice" class="no-script">Static preview: the text, equations, and plots show their default values. If sliders and progress tracking do not respond, use a JavaScript-capable browser or HTML viewer. The flashcards also have a text-only fallback.</p><section id="resources" class="level1">
 <h1>1. Learning objectives and resources</h1>
-<p>By the end of this lesson, you should be able to:</p>
+<p>By the end of this chapter, you should be able to:</p>
 <ul>
 <li>Explain the fundamental difference between probability and statistics.</li>
 <li>Distinguish a statistical model, parameter, estimand, statistic, estimator and estimate.</li>
@@ -215,7 +215,7 @@ Focus on the notes on discriminative models, generative models and learning theo
 </article>
 </div>
 <p><strong>Textbook reading:</strong> Larry Wasserman, <a href="https://link.springer.com/book/10.1007/978-0-387-21736-9"><em>All of Statistics</em></a>, Chapters 6 and 9, for statistical models, inference and parametric estimation.</p>
-<p>The MIT lecture is the primary supplementary resource. The others are available for exploring particular concepts; you don’t need to watch everything before continuing. External videos and reading links require internet access. Everything else in this lesson runs offline.</p>
+<p>The MIT lecture is the primary supplementary resource. The others are available for exploring particular concepts; you don’t need to watch everything before continuing. External videos and reading links require internet access. Everything else in this chapter runs offline.</p>
 </section>
 </section>
 <section id="probability-statistics" class="level1">
@@ -416,7 +416,7 @@ Assume individual observations follow N(0, 1). Change the sample size.
 <li>Estimator efficiency.</li>
 <li>Asymptotic statistical theory.</li>
 </ul>
-<p>We will revisit it extensively in Lesson 4.</p>
+<p>We will revisit it extensively in Chapter 4.</p>
 </section>
 </section>
 <section id="likelihood" class="level1">
@@ -483,7 +483,7 @@ Vary θ while holding the observed data fixed.
 </section>
 <section id="paradigms" class="level1">
 <h1>5. Frequentist versus Bayesian statistics</h1>
-<p>This is arguably the most important conceptual distinction in the entire course.</p>
+<p>This is arguably the most important conceptual distinction in the entire book.</p>
 <section id="frequentist-inference" class="level2">
 <h2>5.1 Frequentist inference</h2>
 <p>The frequentist assumes that there exists some true parameter <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mn>0</mn></msub><annotation encoding="application/x-tex">\theta_0</annotation></semantics></math>, which is fixed but unknown.</p>
@@ -883,7 +883,7 @@ Set observation variance σ² = 4 and sample size n = 4. All expectations are ov
 The biased estimator achieves a 50.0% reduction in MSE at this true mean.
 </p>
 </div>
-<p>With a zero-mean Gaussian prior, our Bayesian posterior mean from Section 6 is exactly a shrinkage estimator, since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>n</mi><msubsup><mi>σ</mi><mn>0</mn><mn>2</mn></msubsup><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><msubsup><mi>σ</mi><mn>0</mn><mn>2</mn></msubsup><mo>+</mo><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\alpha=n\sigma_0^2/(n\sigma_0^2+\sigma^2)</annotation></semantics></math>. We can evaluate this Bayesian estimator using its frequentist sampling risk at a fixed true mean. Unbiasedness is not the same as optimality: bias can be worthwhile if the variance reduction is large enough. We’ll study estimator properties more deeply in Lesson 5.</p>
+<p>With a zero-mean Gaussian prior, our Bayesian posterior mean from Section 6 is exactly a shrinkage estimator, since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>n</mi><msubsup><mi>σ</mi><mn>0</mn><mn>2</mn></msubsup><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><msubsup><mi>σ</mi><mn>0</mn><mn>2</mn></msubsup><mo>+</mo><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\alpha=n\sigma_0^2/(n\sigma_0^2+\sigma^2)</annotation></semantics></math>. We can evaluate this Bayesian estimator using its frequentist sampling risk at a fixed true mean. Unbiasedness is not the same as optimality: bias can be worthwhile if the variance reduction is large enough. We’ll study estimator properties more deeply in Chapter 4.</p>
 </section>
 </section>
 <section id="bayesian-decision-theory" class="level2">
@@ -961,7 +961,7 @@ The biased estimator achieves a 50.0% reduction in MSE at this true mean.
 <li><strong>MVUE</strong> specifies an optimality property within a class of estimators.</li>
 </ul>
 <p>An MLE can also be an MVUE in some problems. These labels are not mutually exclusive.</p>
-<p>We’ll study these relationships rigorously in Lessons 5–8.</p>
+<p>We’ll study these relationships rigorously in Chapters 4 and 5.</p>
 </section>
 </section>
 <section id="tasks" class="level1">
@@ -1090,7 +1090,7 @@ Predictive variance decomposition
 \end{aligned}</annotation></semantics></math></p>
 <p>The first term is often associated with <strong>aleatoric uncertainty</strong>, and the second with <strong>epistemic parameter uncertainty</strong>.</p>
 <p>This is a foundational relationship in uncertainty-aware machine learning. It also explains why using a point estimate of the parameters can produce overconfident predictions.</p>
-<p>We’ll develop the posterior predictive much more thoroughly in Lesson 14.</p>
+<p>We’ll develop the posterior predictive much more thoroughly in Chapter 7.</p>
 </section>
 </section>
 </section>
@@ -1286,7 +1286,7 @@ This XOR labeling cannot be separated by a single line. This example illustrates
 <p>Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>∈</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\delta\in(0,1)</annotation></semantics></math> is a failure-probability tolerance for the learning-theoretic guarantee; it is a different use of the symbol from the decision rule <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>D</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\delta(D)</annotation></semantics></math> in Section 7.</p>
 <p>This is one of the central bridges between statistics and machine learning.</p>
 <p>The quantity on the left is a statistical estimation error: how accurately does empirical risk estimate true risk, uniformly over the hypothesis class?</p>
-<p>We will derive learning-theoretic bounds in Lessons 21–23.</p>
+<p>We will derive learning-theoretic bounds in Chapter 11.</p>
 </section>
 </section>
 <section id="concept-map" class="level1">
@@ -1669,7 +1669,7 @@ Conceptual organization, not a strict computational pipeline. Computational tool
 </section>
 <section id="flashcards" class="level1">
 <h1>14. Active recall flashcards</h1>
-<p>Use these after studying the lesson, preferably before attempting the problem set. Click or tap the card to reveal its answer, then mark whether you have mastered the concept or need review.</p>
+<p>Use these after studying the chapter, preferably before attempting the problem set. Click or tap the card to reveal its answer, then mark whether you have mastered the concept or need review.</p>
 <div class="panel flash-panel">
 <div class="control">
 <span id="flash-index">Card 1 of 12</span>
@@ -1825,8 +1825,8 @@ Yes. Any estimator can be evaluated through its sampling distribution, bias, var
 </ol>
 </section>
 <section id="summary" class="level1">
-<h1>15. Lesson summary</h1>
-<p>If you remember only five things from this lesson, remember these:</p>
+<h1>15. Chapter summary</h1>
+<p>If you remember only five things from this chapter, remember these:</p>
 <ol type="1">
 <li><strong>Statistics is an inverse problem.</strong> We observe data and attempt to learn about the underlying data-generating process.</li>
 <li><strong>Bayesian and frequentist statistics differ primarily in how they represent and evaluate uncertainty.</strong> Both use probability theory and can share the same likelihood.</li>
@@ -1834,39 +1834,22 @@ Yes. Any estimator can be evaluated through its sampling distribution, bias, var
 <li><strong>Generative versus discriminative is independent of Bayesian versus frequentist.</strong> One describes model structure; the other describes inference.</li>
 <li><strong>Statistical learning theory connects finite-sample learning to expected performance.</strong> ERM, VC dimension and generalization bounds formalize this connection.</li>
 </ol>
-<p>For this lesson, we’ve intentionally introduced posterior prediction, confidence intervals, VC dimension and decision theory without exhausting their technical details. Each will receive dedicated treatment later. The signal-processing examples are chosen to leverage your existing mathematical background.</p>
+<p>For this chapter, we’ve intentionally introduced posterior prediction, confidence intervals, VC dimension and decision theory without exhausting their technical details. Each will receive dedicated treatment later. The signal-processing examples are chosen to leverage your existing mathematical background.</p>
 <p>The completion and flashcard trackers are study aids; formal mastery should be assessed through problem-set solutions.</p>
 <div class="panel next-panel">
-<span class="type">Up next · Lesson 2</span>
+<span class="type">Up next · Chapter 2</span>
 <h3>
 Essential probability distributions
 </h3>
 <p>
 Gaussian, Bernoulli, binomial, beta, gamma, exponential and Poisson distributions; exponential families and conjugacy. We will focus on how these distributions arise and relate mathematically, rather than memorizing their PDFs.
 </p>
-<hr>
-<h4>
-Continue in ChatGPT
-</h4>
-<p>
-Copy a prompt into our Learning conversation to discuss your answers or request a quiz.
-</p>
-<div class="actions">
-<button class="secondary copy-prompt" data-prompt="Let&#39;s work through Lesson 1, Problem 1. Restate the problem and let me attempt each part before providing feedback or solutions.">
-Copy problem-set prompt
-</button>
-<button class="secondary copy-prompt" data-prompt="Give me a challenging conceptual quiz on Lesson 1 of our statistics course, focusing on distinctions between statistical concepts.">
-Copy quiz prompt
-</button>
-</div>
-<p id="copy-status" class="muted" aria-live="polite">
-</p>
 </div>
 </section>
 <section id="course-motivation" class="level1">
-<h1>16. Motivation for the course: uncertainty-aware causal decisions</h1>
+<h1>16. Motivating application: uncertainty-aware causal decisions</h1>
 <p>Consider a second-order Bayesian network for tuning a simulation or engineering system. Historical data describe operating contexts, choices of tunable settings, and resulting performance. We want not only to predict the consequences of each possible choice, but also to quantify our confidence in those predictions.</p>
-<p>This is a useful running application for the remainder of the course: it connects parameter learning, uncertainty quantification, causal prediction, decision theory and generalization in one mathematical system.</p>
+<p>This is a useful running application for the remainder of the book: it connects parameter learning, uncertainty quantification, causal prediction, decision theory and generalization in one mathematical system.</p>
 <div class="panel diagram" id="second-order-pipeline">
   <div class="node neutral"><strong>Historical observations</strong><span>Context, decisions, tunable settings, outcomes; possibly incomplete data</span></div>
   <div class="down">↓</div>
@@ -1940,7 +1923,7 @@ Copy quiz prompt
 <p>Choice A has the higher expected success probability; choice B ranks higher under the illustrated uncertainty penalty. The decision rule is distinct from the predictor and the CPT estimator, just as in Sections 7 and 10.</p>
 </section>
 <section id="how-the-remaining-course-builds-toward-this-application" class="level2">
-<h2>16.4 How the remaining course builds toward this application</h2>
+<h2>16.4 How the remaining chapters build toward this application</h2>
 <table>
 <colgroup>
 <col style="width: 50%" />
@@ -1948,42 +1931,34 @@ Copy quiz prompt
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;">Lessons</th>
+<th style="text-align: left;">Chapters</th>
 <th style="text-align: left;">Question the theory helps us answer</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">2–4: Distributions and asymptotics</td>
-<td style="text-align: left;">Where do Dirichlet, Gaussian and chi-squared distributions arise, and when are asymptotic approximations justified?</td>
+<td style="text-align: left;">2–5: Statistical foundations</td>
+<td style="text-align: left;">Where do Dirichlet, Gaussian and chi-squared distributions arise? How accurate are CPT estimates, and what do Fisher information and inverse curvature say about their uncertainty?</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">5–8: Estimation and decision theory</td>
-<td style="text-align: left;">How accurate are CPT estimates? What do Fisher information, inverse curvature, Bayes risk and optimal actions mean?</td>
+<td style="text-align: left;">6–9: Statistical inference and computation</td>
+<td style="text-align: left;">Can we validate uncertain estimates with tests, intervals and power? How do priors and posterior prediction represent uncertainty, and how do EM, variational inference and MCMC handle missing data and intractable posteriors?</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">9–12: Frequentist inference</td>
-<td style="text-align: left;">Can we validate uncertain estimates using intervals, hypothesis tests, coverage and statistical power?</td>
+<td style="text-align: left;">10–12: Statistical learning and decision theory</td>
+<td style="text-align: left;">What makes an action optimal under a given loss? Does the learned predictor or decision rule generalize to unseen contexts, and are its uncertainty estimates calibrated?</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">13–16: Bayesian inference</td>
-<td style="text-align: left;">How do priors, posterior distributions, posterior prediction and credible intervals represent model uncertainty?</td>
+<td style="text-align: left;">13–15: Structured and temporal models</td>
+<td style="text-align: left;">When do graphical structure and causal assumptions identify the effect of a choice? How does parameter uncertainty propagate through a second-order BN, and how do we track contexts that change over time?</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">17–20: Computational statistics</td>
-<td style="text-align: left;">How can MCMC benchmark approximate posterior inference, and how do we assess approximation quality and convergence?</td>
+<td style="text-align: left;">16–20: Advanced decision-making</td>
+<td style="text-align: left;">How should decisions account for tail risk and model ambiguity, unfold over time, balance exploration against exploitation, plan by simulation and coordinate across agents?</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">21–24: Learning theory</td>
-<td style="text-align: left;">Does the learned predictor or decision rule generalize on unseen contexts? How do hypothesis complexity and model selection matter?</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">25–28: Regression and time series</td>
-<td style="text-align: left;">How can we extend the system to changing contexts, sequential observations and dynamical state?</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">29–32: Advanced synthesis</td>
-<td style="text-align: left;">How do covariance structure, EM with missing data, misspecification, calibration and realistic validation affect the complete system?</td>
+<td style="text-align: left;">21: Synthesis</td>
+<td style="text-align: left;">How do we design, validate and test the complete system end to end?</td>
 </tr>
 </tbody>
 </table>
@@ -1991,7 +1966,7 @@ Copy quiz prompt
 <p><strong>Optional research connections:</strong> <a href="https://arxiv.org/abs/2208.04221">Uncertain Bayesian Networks: Learning from Incomplete Data</a>, <a href="https://arxiv.org/abs/2208.07368">SOLBP: Second-Order Loopy Belief Propagation for Inference in Uncertain Bayesian Networks</a>, and <a href="https://doi.org/10.1111/j.2517-6161.1982.tb01203.x">Louis (1982), Finding the Observed Information Matrix When Using the EM Algorithm</a>.</p>
 </section>
 </section>
-<footer class="footer"><span>Statistics, Inference &amp; Statistical Learning · Standalone lesson</span><a href="#lesson-top">Back to top ↑</a></footer></main></div><script>"use strict";
+<footer class="footer"><span>Statistical Foundations of Intelligent Systems · Chapter 1</span><a href="#lesson-top">Back to top ↑</a></footer></main></div><script>"use strict";
 const byId = id => document.getElementById(id);
 const key = "statistics-course.lesson-01.v1";
 const defaults = () => ({problems:Array(6).fill(false),mastered:[],flashIndex:0,theme:null});
@@ -2190,13 +2165,8 @@ byId("flash-prev").addEventListener("click",()=>stepFlash(-1));byId("flash-next"
 byId("flash-review").addEventListener("click",()=>{state.mastered=state.mastered.filter(i=>i!==state.flashIndex);stepFlash(1);byId("flash-card").focus();});
 byId("flash-known").addEventListener("click",()=>{if(!state.mastered.includes(state.flashIndex))state.mastered.push(state.flashIndex);stepFlash(1);byId("flash-card").focus();});
 document.querySelectorAll(".problem-check").forEach(box=>box.addEventListener("change",()=>{state.problems[Number(box.dataset.index)]=box.checked;save();syncProgress();}));
-document.querySelectorAll(".reset-progress").forEach(b=>b.addEventListener("click",()=>{if(confirm("Reset all problem completion and flashcard mastery for Lesson 1?")){state.problems=Array(6).fill(false);state.mastered=[];state.flashIndex=0;flipped=false;save();renderFlash();}}));
+document.querySelectorAll(".reset-progress").forEach(b=>b.addEventListener("click",()=>{if(confirm("Reset all problem completion and flashcard mastery for Chapter 1?")){state.problems=Array(6).fill(false);state.mastered=[];state.flashIndex=0;flipped=false;save();renderFlash();}}));
 renderFlash();
-async function copyPrompt(text){
-  try{await navigator.clipboard.writeText(text);byId("copy-status").textContent="Copied. Paste the prompt into ChatGPT.";}
-  catch(e){const field=document.createElement("textarea");field.value=text;field.style.cssText="position:absolute;left:-9999px";document.body.append(field);field.select();let ok=false;try{ok=document.execCommand("copy");}catch(_e){}field.remove();byId("copy-status").textContent=ok?"Copied. Paste the prompt into ChatGPT.":"Copy this prompt manually: "+text;}
-}
-document.querySelectorAll(".copy-prompt").forEach(b=>b.addEventListener("click",()=>copyPrompt(b.dataset.prompt)));
 document.querySelectorAll(".mobile-nav .toc a").forEach(a=>a.addEventListener("click",()=>{document.querySelector(".mobile-nav details").open=false;}));
 const sections=[...document.querySelectorAll("main > section")];
 function highlight(){

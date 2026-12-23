@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Graduate sequential decision theory: MDPs, dynamic programming, POMDPs, value of information, Bayes-adaptive planning and distributed policies."><title>Lesson 17 — Sequential Decision Theory: MDPs and POMDPs</title><style>:root {
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Graduate sequential decision theory: MDPs, dynamic programming, POMDPs, value of information, Bayes-adaptive planning and distributed policies."><title>Chapter 17 — Sequential Decision Theory: MDPs and POMDPs</title><style>:root {
   color-scheme: light;
   --bg:#f5f6f8;--paper:#fff;--ink:#15212c;--muted:#526575;--line:#dce3e9;--soft:#edf2f4;
   --accent:#12645f;--accent-soft:#e7f4f1;--blue:#2963ad;--blue-soft:#edf4fd;
@@ -173,9 +173,9 @@ html:not([data-interactive="ready"]) .lab-controls input{pointer-events:none;opa
 @media(max-width:650px){.metrics.three{grid-template-columns:1fr}.metrics.three strong{font-size:22px}}
 @media(max-width:460px){.partition-part strong{font-size:12px}.partition-part{padding:9px 5px}.metrics.three strong{font-size:16px}}
 
-</style></head><body><div class="shell"><aside class="sidebar"><div class="brand"><span class="mark" aria-hidden="true">Σ</span><div><strong>Statistics, Inference &amp; Learning</strong><small>Module 5 · Lesson 17 of 21</small></div></div>
-<div class="side-progress"><div class="control"><span>Problems</span><output id="side-problem-count">0 / 6</output></div><progress id="side-problem-progress" max="6" value="0"></progress><div class="control"><span>Flashcards</span><output id="side-flash-count">0 / 24</output></div><progress id="side-flash-progress" max="24" value="0"></progress><p class="muted storage-status">Progress tracking requires JavaScript.</p></div><span class="toc-label">Contents</span><nav class="toc" aria-label="Lesson sections"><a href="#resources"><span>01</span>Objectives &amp; resources</a><a href="#worldview"><span>02</span>Sequential worldview</a><a href="#mdp"><span>03</span>MDP definitions</a><a href="#bellman"><span>04</span>Bellman &amp; finite horizon</a><a href="#iteration"><span>05</span>Value &amp; policy iteration</a><a href="#planning"><span>06</span>Planning &amp; RL</a><a href="#feedback"><span>07</span>Open-loop, feedback &amp; MPC</a><a href="#pomdp"><span>08</span>POMDP belief updates</a><a href="#voi"><span>09</span>Value of information</a><a href="#alpha"><span>10</span>Alpha-vector planning</a><a href="#adaptive"><span>11</span>Bayes-adaptive decisions</a><a href="#risk-distributed"><span>12</span>Risk &amp; distributed policies</a><a href="#workflow"><span>13</span>Mental map</a><a href="#problems"><span>14</span>Problem set</a><a href="#flashcards"><span>15</span>Flashcards</a><a href="#summary"><span>16</span>Summary &amp; next lesson</a></nav><div class="side-actions"><button class="secondary theme-toggle">Dark mode</button><button class="secondary reset-progress">Reset progress</button></div></aside>
-<div class="mobile-nav"><div class="mobile-bar"><details><summary>Lesson 17 · Contents</summary><nav class="toc" aria-label="Lesson sections"><a href="#resources"><span>01</span>Objectives &amp; resources</a><a href="#worldview"><span>02</span>Sequential worldview</a><a href="#mdp"><span>03</span>MDP definitions</a><a href="#bellman"><span>04</span>Bellman &amp; finite horizon</a><a href="#iteration"><span>05</span>Value &amp; policy iteration</a><a href="#planning"><span>06</span>Planning &amp; RL</a><a href="#feedback"><span>07</span>Open-loop, feedback &amp; MPC</a><a href="#pomdp"><span>08</span>POMDP belief updates</a><a href="#voi"><span>09</span>Value of information</a><a href="#alpha"><span>10</span>Alpha-vector planning</a><a href="#adaptive"><span>11</span>Bayes-adaptive decisions</a><a href="#risk-distributed"><span>12</span>Risk &amp; distributed policies</a><a href="#workflow"><span>13</span>Mental map</a><a href="#problems"><span>14</span>Problem set</a><a href="#flashcards"><span>15</span>Flashcards</a><a href="#summary"><span>16</span>Summary &amp; next lesson</a></nav><div class="side-actions"><button class="secondary reset-progress">Reset progress</button></div><p class="muted storage-status">Progress tracking requires JavaScript.</p></details><button class="secondary theme-toggle">Dark mode</button></div></div><main id="lesson-top"><header class="hero"><div class="eyebrow">Module 5 · Advanced decision-making</div><h1>Sequential Decision Theory: MDPs and POMDPs</h1><div class="meta"><span>Lesson 17 of 21</span><span>Graduate level</span><span>150–190 min lesson</span><span>150–180 min exercises</span></div><p>From Bayesian beliefs and statistical decisions to nonanticipative policies under controlled stochastic dynamics.</p><p>Derive Bellman equations, feedback planning, exact belief-space alpha vectors and Bayes-adaptive learning; connect them to multi-agent allocation.</p></header><p id="static-preview-notice" class="no-script">Static preview: the text, equations, and plots show their default values. If sliders and progress tracking do not respond, use a JavaScript-capable browser or HTML viewer. Flashcards have a text-only fallback.</p><section id="resources" class="level1">
+</style></head><body><div class="shell"><aside class="sidebar"><div class="brand"><span class="mark" aria-hidden="true">Σ</span><div><strong>Statistical Foundations of Intelligent Systems</strong><small>Part 5 · Chapter 17 of 21</small></div></div>
+<div class="side-progress"><div class="control"><span>Problems</span><output id="side-problem-count">0 / 6</output></div><progress id="side-problem-progress" max="6" value="0"></progress><div class="control"><span>Flashcards</span><output id="side-flash-count">0 / 24</output></div><progress id="side-flash-progress" max="24" value="0"></progress><p class="muted storage-status">Progress tracking requires JavaScript.</p></div><span class="toc-label">Contents</span><nav class="toc" aria-label="Chapter sections"><a href="#resources"><span>01</span>Objectives &amp; resources</a><a href="#worldview"><span>02</span>Sequential worldview</a><a href="#mdp"><span>03</span>MDP definitions</a><a href="#bellman"><span>04</span>Bellman &amp; finite horizon</a><a href="#iteration"><span>05</span>Value &amp; policy iteration</a><a href="#planning"><span>06</span>Planning &amp; RL</a><a href="#feedback"><span>07</span>Open-loop, feedback &amp; MPC</a><a href="#pomdp"><span>08</span>POMDP belief updates</a><a href="#voi"><span>09</span>Value of information</a><a href="#alpha"><span>10</span>Alpha-vector planning</a><a href="#adaptive"><span>11</span>Bayes-adaptive decisions</a><a href="#risk-distributed"><span>12</span>Risk &amp; distributed policies</a><a href="#workflow"><span>13</span>Mental map</a><a href="#problems"><span>14</span>Problem set</a><a href="#flashcards"><span>15</span>Flashcards</a><a href="#summary"><span>16</span>Summary &amp; next chapter</a></nav><div class="side-actions"><button class="secondary theme-toggle">Dark mode</button><button class="secondary reset-progress">Reset progress</button></div></aside>
+<div class="mobile-nav"><div class="mobile-bar"><details><summary>Chapter 17 · Contents</summary><nav class="toc" aria-label="Chapter sections"><a href="#resources"><span>01</span>Objectives &amp; resources</a><a href="#worldview"><span>02</span>Sequential worldview</a><a href="#mdp"><span>03</span>MDP definitions</a><a href="#bellman"><span>04</span>Bellman &amp; finite horizon</a><a href="#iteration"><span>05</span>Value &amp; policy iteration</a><a href="#planning"><span>06</span>Planning &amp; RL</a><a href="#feedback"><span>07</span>Open-loop, feedback &amp; MPC</a><a href="#pomdp"><span>08</span>POMDP belief updates</a><a href="#voi"><span>09</span>Value of information</a><a href="#alpha"><span>10</span>Alpha-vector planning</a><a href="#adaptive"><span>11</span>Bayes-adaptive decisions</a><a href="#risk-distributed"><span>12</span>Risk &amp; distributed policies</a><a href="#workflow"><span>13</span>Mental map</a><a href="#problems"><span>14</span>Problem set</a><a href="#flashcards"><span>15</span>Flashcards</a><a href="#summary"><span>16</span>Summary &amp; next chapter</a></nav><div class="side-actions"><button class="secondary reset-progress">Reset progress</button></div><p class="muted storage-status">Progress tracking requires JavaScript.</p></details><button class="secondary theme-toggle">Dark mode</button></div></div><main id="lesson-top"><header class="hero"><div class="eyebrow">Part 5 · Advanced decision-making</div><h1>Sequential Decision Theory: MDPs and POMDPs</h1><div class="meta"><span>Chapter 17 of 21</span><span>Graduate level</span><span>150–190 min reading</span><span>150–180 min exercises</span></div><p>From Bayesian beliefs and statistical decisions to nonanticipative policies under controlled stochastic dynamics.</p><p>Derive Bellman equations, feedback planning, exact belief-space alpha vectors and Bayes-adaptive learning; connect them to multi-agent allocation.</p></header><p id="static-preview-notice" class="no-script">Static preview: the text, equations, and plots show their default values. If sliders and progress tracking do not respond, use a JavaScript-capable browser or HTML viewer. Flashcards have a text-only fallback.</p><section id="resources" class="level1">
 <h1>1. Objectives and recommended resources</h1>
 <p>Suppose you allocate computing capacity to a queue of requests at
 time
@@ -186,10 +186,10 @@ allocation can respond to tomorrow’s observations. The problem is no
 longer to choose one action against a fixed predictive distribution; it
 is to choose a <strong>policy</strong>, a rule for actions as
 information becomes available.</p>
-<p>Lesson 10 gave us the action/loss/Bayes-risk framework. Lesson 13
-gave us causal graphical models; Lesson 15 gave us recursive state
-estimation; Lesson 16 gave us risk preferences and constraints. This
-lesson brings them together into a sequential decision model. The key is
+<p>Chapter 10 gave us the action/loss/Bayes-risk framework. Chapter 13
+gave us causal graphical models; Chapter 15 gave us recursive state
+estimation; Chapter 16 gave us risk preferences and constraints. This
+chapter brings them together into a sequential decision model. The key is
 to compress the relevant history into a state (or belief state), then
 reason recursively about the consequences of current actions.</p>
 <p>By the end you should be able to:</p>
@@ -209,7 +209,7 @@ observable MDP (POMDP); interpret finite-horizon alpha vectors.</li>
 learned model, and connect Bayes-adaptive planning to second-order
 Bayesian networks.</li>
 <li>Incorporate risk and distributed information responsibly, preparing
-for the bandit, MCTS, and multi-agent lessons.</li>
+for the bandit, MCTS, and multi-agent chapters.</li>
 </ul>
 <section id="recommended-readings-and-videos" class="level2">
 <h2>Recommended readings and videos</h2>
@@ -220,10 +220,10 @@ for the bandit, MCTS, and multi-agent lessons.</li>
 <article class="resource"><span class="type">Video lectures · Stanford &amp; Google DeepMind</span><h3>The Markov Decision Process and dynamic programming</h3><p>Emma Brunskill's CS234 lecture connects Markov reward processes, matrix evaluation and policy iteration. David Silver's lecture is a second concise formulation of the mathematical objects.</p><div class="actions"><a class="primary-link" href="https://www.youtube.com/watch?v=E3f2Camj0Is" target="_blank" rel="noopener noreferrer">▶ Brunskill: Given a Model of the World</a><a href="https://www.youtube.com/watch?v=lfHX2hHRMVQ" target="_blank" rel="noopener noreferrer">▶ Silver: MDPs</a></div></article>
 <article class="resource"><span class="type">Control theory · Russ Tedrake, MIT</span><h3>Underactuated Robotics: Dynamic Programming and Trajectory Optimization</h3><p>Read stochastic/deterministic DP, then the MPC section. See how optimization over trajectories can be used as a feedback policy by executing only the first control and replanning.</p><div class="actions"><a class="primary-link" href="https://underactuated.mit.edu/dp.html" target="_blank" rel="noopener noreferrer">Dynamic programming ↗</a><a href="https://underactuated.mit.edu/trajopt.html?chapter=drake" target="_blank" rel="noopener noreferrer">Trajectory optimization &amp; MPC ↗</a><a href="https://underactuated.mit.edu/output_feedback.html" target="_blank" rel="noopener noreferrer">Output feedback ↗</a></div></article>
 <article class="resource"><span class="type">Primary POMDP reference · Kaelbling, Littman &amp; Cassandra (1998)</span><h3>Planning and acting in partially observable stochastic domains</h3><p>The classic belief-space and exact finite-horizon planning treatment. Pair it with the POMDPs.jl lecture, which covers belief updating and alpha vectors, and the implementation in Section 10.</p><div class="actions"><a class="primary-link" href="https://people.smp.uq.edu.au/YoniNazarathy/Control4406_2014/resources/KaelblingLittmanCassandra1998.pdf" target="_blank" rel="noopener noreferrer">Paper PDF ↗</a><a href="https://www.youtube.com/watch?v=KDFzObtE6cs" target="_blank" rel="noopener noreferrer">▶ POMDPs.jl lecture</a><a href="https://github.com/JuliaAcademy/Decision-Making-Under-Uncertainty" target="_blank" rel="noopener noreferrer">Course code ↗</a></div></article>
-<article class="resource"><span class="type">Bayes-adaptive planning · Guez, Silver &amp; Dayan (2012)</span><h3>Efficient Bayes-Adaptive Reinforcement Learning using Sample-Based Search</h3><p>Read the model-uncertainty setup and root/model sampling idea. It is the natural connection between a posterior over transition CPTs and MCTS, which we will study in Lesson 19.</p><div class="actions"><a class="primary-link" href="https://arxiv.org/abs/1205.3109" target="_blank" rel="noopener noreferrer">Paper ↗</a></div></article>
+<article class="resource"><span class="type">Bayes-adaptive planning · Guez, Silver &amp; Dayan (2012)</span><h3>Efficient Bayes-Adaptive Reinforcement Learning using Sample-Based Search</h3><p>Read the model-uncertainty setup and root/model sampling idea. It is the natural connection between a posterior over transition CPTs and MCTS, which we will study in Chapter 19.</p><div class="actions"><a class="primary-link" href="https://arxiv.org/abs/1205.3109" target="_blank" rel="noopener noreferrer">Paper ↗</a></div></article>
 </div>
 <p>The seven interactive labs illustrate exact small problems (or finite
-approximations expressly identified). The lesson, default visualizations
+approximations expressly identified). The chapter, default visualizations
 and code work offline; external references require an internet
 connection.</p>
 </section>
@@ -322,7 +322,7 @@ variables that determine how the system evolves.</p>
 <p>The property is conditional independence, not stationarity and not a
 causal claim automatically established from observational data. In a
 controlled model the transition kernel should describe the mechanism
-under the action, potentially using intervention assumptions from Lesson
+under the action, potentially using intervention assumptions from Chapter
 13. Logged data with unobserved confounding or inadequate action
 coverage may not identify this kernel.</p>
 <p>If a state is changing randomly but fully observed, it can be used
@@ -331,7 +331,7 @@ about the latent state. If unknown persistent parameters affect
 dynamics, the posterior over those parameters can also be part of the
 information state. A Markov chain in physical state alone at fixed
 parameters may not remain Markov after marginalizing the parameters
-(Lessons 14–15).</p>
+(Chapters 14–15).</p>
 </section>
 </section>
 <section id="mdp" class="level1">
@@ -775,7 +775,7 @@ function.</p>
 value functions from interaction or logged trajectories. Model-based RL
 learns a dynamics/cost model and plans using it. Model-free RL learns
 value estimates or policies without explicitly learning the full
-transition kernel. Both can be statistical learning problems (Lesson 11)
+transition kernel. Both can be statistical learning problems (Chapter 11)
 with non-IID data, distribution shift, generalization and
 policy-dependent sampling.</p>
 <p>Given transition
@@ -799,7 +799,7 @@ appropriate diminishing step sizes; function approximation and
 off-policy learning can introduce instability. SARSA instead uses the
 actually selected next action in its target, learning the behavior
 policy’s continuation. This is a short context bridge, not a full RL
-course.</p>
+book.</p>
 <p><strong>Connections to earlier inference.</strong> A value estimator
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>V</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat V</annotation></semantics></math>
 is a statistical function of sampled transitions, whereas
@@ -821,7 +821,7 @@ generates Bellman targets at visited/sample states and regresses onto
 the function class. Policy search optimizes a parameterized policy
 directly. Rollout evaluates a candidate action followed by a base
 policy, approximating its continuation value. Simulation, tree search
-and Monte Carlo backups avoid enumerating every state; Lesson 19 covers
+and Monte Carlo backups avoid enumerating every state; Chapter 19 covers
 MCTS.</p>
 <p>Approximate Bellman operators may fail to retain an exact contraction
 after projection or optimization over function classes, especially in
@@ -975,7 +975,7 @@ observation history, not a hidden state the controller cannot see. For
 one controlled observation sequence, conditioned on intervention inputs,
 the factorization includes
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>s</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><msub><mo>∏</mo><mi>t</mi></msub><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>s</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>∣</mo><msub><mi>s</mi><mi>t</mi></msub><mo>,</mo><msub><mi>a</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>Z</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>o</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>∣</mo><msub><mi>s</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>a</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p(s_0)\prod_t T(s_{t+1}\mid s_t,a_t)Z(o_{t+1}\mid s_{t+1},a_t)</annotation></semantics></math>.
-This is exactly a controlled dynamic BN. Lesson 15 already developed
+This is exactly a controlled dynamic BN. Chapter 15 already developed
 HMM/Kalman/particle-filter recursions for such factorizations.</p>
 <p>Model partial observability when current measurements omit real
 information: queue telemetry may be stale, a latent demand regime may
@@ -1002,7 +1002,7 @@ under this policy semantics. Then predict:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>τ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>b</mi><mi>t</mi></msub><mo>,</mo><msub><mi>a</mi><mi>t</mi></msub><mo>,</mo><msub><mi>o</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>Z</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>o</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>∣</mo><mi>s</mi><mi>′</mi><mo>,</mo><msub><mi>a</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><munder><mo>∑</mo><mi>s</mi></munder><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mi>′</mi><mo>∣</mo><mi>s</mi><mo>,</mo><msub><mi>a</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>b</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>o</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>∣</mo><msub><mi>b</mi><mi>t</mi></msub><mo>,</mo><msub><mi>a</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">b_{t+1}(s&#39;)=\tau(b_t,a_t,o_{t+1})(s&#39;)=\frac{Z(o_{t+1}\mid s&#39;,a_t)\sum_sT(s&#39;\mid s,a_t)b_t(s)}{p(o_{t+1}\mid b_t,a_t)}.</annotation></semantics></math></p>
 <p>The function
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>
-is the Bayes filter from Lesson 15. When observation probability is
+is the Bayes filter from Chapter 15. When observation probability is
 zero, that observation has no contribution to a Bellman expectation
 under the model; it cannot be normalized. An observed zero-likelihood
 event in deployment means checking model, numerical issues or
@@ -1352,7 +1352,7 @@ or
 If you choose the proven route, no new information about the
 experimental route arrives.</p>
 <p>This is a very special sequential model without other physical state
-evolution (a preview of the multi-armed bandit problem in Lesson 18).
+evolution (a preview of the multi-armed bandit problem in Chapter 18).
 For this subsection use <strong>reward maximization explicitly</strong>,
 because success is rewarded. Zero terminal reward, undiscounted finite
 horizon
@@ -1387,7 +1387,7 @@ class="level2">
 represents uncertain transition or emission CPTs and possibly latent
 mechanism parameters. An inverse observed Fisher/Hessian approximation
 from EM, or posterior samples generated using MCMC/SGLD, can describe
-joint parameter uncertainty (Lessons 5, 8, 9 and 14). SOLBP or
+joint parameter uncertainty (Chapters 5, 8, 9 and 14). SOLBP or
 second-order SPN propagation can approximate query moments conditional
 on evidence. These are inference pieces. To plan, define how action
 changes transitions, future evidence, loss, and feasible policy;
@@ -1413,14 +1413,14 @@ constraints, rather than averaging under a posterior.</li>
 <p>When sampling a hypothetical trajectory from a persistent model, draw
 the joint
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Θ</mi><annotation encoding="application/x-tex">\Theta</annotation></semantics></math>
-once per world, not once per state transition (Lesson 15). Correct root
+once per world, not once per state transition (Chapter 15). Correct root
 sampling in Bayes-adaptive tree search can avoid explicitly updating a
 parameter distribution at each simulated node by letting samples that
 reach each observation history induce the appropriate conditional law,
 under the correct simulation and branching semantics. Simply freezing
 one sample for all rollouts, reusing a parameter independently across
 agents, or giving the simulated agent direct knowledge of the sampled
-hidden parameter breaks the intended information structure. Lesson 19
+hidden parameter breaks the intended information structure. Chapter 19
 develops this distinction when introducing Monte Carlo tree search.</p>
 </section>
 </section>
@@ -1433,7 +1433,7 @@ class="level2">
 and the tower property. A static risk functional of total trajectory
 cost (e.g. CVaR at time zero) is not generally decomposable as</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>CVaR</mo><mi>α</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>c</mi><mi>t</mi></msub><mo>+</mo><mi>γ</mi><msub><mi>L</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>c</mi><mi>t</mi></msub><mo>+</mo><mi>γ</mi><mi>E</mi><mrow><mo stretchy="true" form="prefix">[</mo><msub><mo>CVaR</mo><mi>α</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>L</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>∣</mo><msub><mi>H</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\operatorname{CVaR}_\alpha(c_t+\gamma L_{\mathrm{future}})=c_t+\gamma E[\operatorname{CVaR}_\alpha(L_{\mathrm{future}}\mid H_{t+1})].</annotation></semantics></math></p>
-<p>We saw this time-consistency issue in Lesson 16. To optimize a static
+<p>We saw this time-consistency issue in Chapter 16. To optimize a static
 total-cost risk measure, it may be necessary to introduce an auxiliary
 threshold, augment the state with accumulated cost, or use risk-budget
 variables and suitable policy classes. For example, an event that any
@@ -1479,7 +1479,7 @@ have local policies
 action policies cannot depend on other agents’ uncommunicated
 measurements. This defines the information restrictions behind a
 decentralized POMDP (Dec-POMDP), to be addressed in the distributed
-lesson.</p>
+chapter.</p>
 <p>Suppose neighboring compute nodes schedule work that can use either
 resource. Queue sizes, availability and capacity are coupled. If they
 use the same posterior over demand and capacity models, their predicted
@@ -1800,7 +1800,7 @@ answers are also available in the static fallback.</p>
 <div class="panel flash-panel"><div class="control"><span id="flash-index">Card 1 of 24</span><output id="flash-mastered">0 mastered</output></div><progress id="flash-progress" value="0" max="24"></progress><button id="flash-card" class="flash-card" aria-label="Reveal flashcard answer"><span id="flash-side" class="type">Question</span><span id="flash-content">What is a policy?</span><span id="flash-hint">Click or press Enter to flip</span></button><div class="flash-grade" id="flash-grade" hidden><button id="flash-review" class="secondary">Needs review</button><button id="flash-known">Mastered</button></div><div class="actions between"><button id="flash-prev" class="secondary">← Previous</button><button id="flash-next" class="secondary">Next →</button></div></div><div class="panel" id="static-flashcards"><h3>Review flashcards without JavaScript</h3><p class="muted">Questions and answers are shown below. Collapse individual answers if your viewer supports disclosure controls.</p><details class="static-flash" open><summary>1. What is a policy?</summary><p>A nonanticipative action-selection rule, deterministic or randomized, conditional on the information available at decision time.</p></details><details class="static-flash" open><summary>2. What is the controlled Markov property?</summary><p>The conditional next-state law depends on the present state and action, not the rest of the history, given the assumed model.</p></details><details class="static-flash" open><summary>3. MDP transition kernel versus policy?</summary><p>T(s&#x27;|s,a) describes environment dynamics given an action; π(a|s) specifies the choice of action.</p></details><details class="static-flash" open><summary>4. What is a value function?</summary><p>Expected cumulative cost-to-go from a state under a policy; the optimal value minimizes that cost over feasible policies.</p></details><details class="static-flash" open><summary>5. What is the optimal Q function?</summary><p>Expected cost of a specified first action then optimal continuation: immediate expected cost plus discounted expected next value.</p></details><details class="static-flash" open><summary>6. State the finite-horizon Bellman recursion.</summary><p>Vₜ(s)=minₐ[c̄(s,a)+γ Σₛ′ T(s′|s,a)Vₜ₊₁(s′)], with terminal condition V_H=c_T.</p></details><details class="static-flash" open><summary>7. Why can finite expected-cost MDPs use deterministic Markov policies?</summary><p>After conditioning on state/time, randomization forms convex combinations of action values; the minimum action attains the optimal backup, inductively.</p></details><details class="static-flash" open><summary>8. What is policy evaluation in matrix form?</summary><p>For a fixed stationary policy, solve (I−γTᵖ)Vᵖ=cᵖ for discounted expected cost.</p></details><details class="static-flash" open><summary>9. Why is discounted Bellman backup a sup-norm contraction?</summary><p>The min difference is bounded by the largest action difference, and probability rows are nonnegative and sum to one; contraction factor γ&lt;1.</p></details><details class="static-flash" open><summary>10. How does the Bellman residual bound value error?</summary><p>||V−V*||∞ ≤ ||TV−V||∞/(1−γ) for the exact discounted model.</p></details><details class="static-flash" open><summary>11. Value iteration vs policy iteration?</summary><p>VI repeatedly backs up optimal values; PI evaluates a fixed policy and then changes it using greedy improvement.</p></details><details class="static-flash" open><summary>12. What is a TD update?</summary><p>A stochastic approximation with one-step sample target c+γV(s′), rather than exact expectation over transitions.</p></details><details class="static-flash" open><summary>13. Why does clairvoyant optimization have a lower cost than feasible feedback?</summary><p>It observes future disturbances before deciding; it relaxes nonanticipativity and includes all implementable policies.</p></details><details class="static-flash" open><summary>14. What makes receding-horizon optimization a feedback policy?</summary><p>Only the first action/prefix is executed; subsequent plans are recomputed using new observations and current feasibility.</p></details><details class="static-flash" open><summary>15. What is POMDP belief state?</summary><p>The posterior distribution over hidden state given the available history, a sufficient information state under the model.</p></details><details class="static-flash" open><summary>16. How does a POMDP belief update work?</summary><p>Predict via T(s′|s,a), multiply by Z(o|s′,a), and normalize by observation predictive likelihood.</p></details><details class="static-flash" open><summary>17. What is the belief Bellman equation?</summary><p>Minimize expected immediate cost plus γ times the expected continuation value at the updated belief, summing over possible observations.</p></details><details class="static-flash" open><summary>18. Why is free sample information nonnegative in expected value?</summary><p>The decision-maker can always ignore it and take the original action; equivalently the Bayes loss is concave in belief.</p></details><details class="static-flash" open><summary>19. What is an alpha vector?</summary><p>A vector of expected conditional costs of a fixed observation-contingent policy tree, one component per initial hidden state.</p></details><details class="static-flash" open><summary>20. Shape of a finite-horizon POMDP cost value function?</summary><p>Piecewise linear and concave: the minimum of alpha-vector linear costs on the belief simplex.</p></details><details class="static-flash" open><summary>21. What is a Bayes-adaptive MDP&#x27;s state?</summary><p>Physical state plus parameter posterior or its sufficient statistics; new transitions update the parameter belief.</p></details><details class="static-flash" open><summary>22. Why sample a persistent model once per scenario trajectory?</summary><p>Transitions share that parameter world. Redrawing it each step discards posterior-induced temporal dependence.</p></details><details class="static-flash" open><summary>23. Why doesn&#x27;t static CVaR generally obey ordinary expected-cost Bellman recursion?</summary><p>Unconditional and conditional tails differ, so a static cumulative tail objective generally requires augmentation or a different nested dynamic risk criterion.</p></details><details class="static-flash" open><summary>24. Centralized POMDP versus Dec-POMDP?</summary><p>A centralized policy can access common observations and select the joint action; decentralized local policies must respect private histories and communication constraints.</p></details></div>
 </section>
 <section id="summary" class="level1">
-<h1>16. Synthesis and the next lesson</h1>
+<h1>16. Synthesis and the next chapter</h1>
 <p>An MDP formalizes a sequence of decisions and stochastic state
 transitions. Because the state summarizes relevant information and
 additive expectations satisfy the tower property, the Bellman equation
@@ -1823,14 +1823,14 @@ future is not a feasible policy under uncertainty, why receding-horizon
 optimization is a feedback strategy but not automatically globally
 optimal, and why distributed policies must respect the information
 actually available.</p>
-<p><strong>Next: Lesson 18 — Multi-Armed Bandits.</strong> We will
+<p><strong>Next: Chapter 18 — Multi-Armed Bandits.</strong> We will
 isolate the exploration–exploitation problem in a simpler setting, study
 regret, UCB, Thompson sampling and contextual bandits, and connect
 posterior sampling for inference to posterior sampling as an
-action-selection policy. Lesson 19 uses those ideas within MCTS to
+action-selection policy. Chapter 19 uses those ideas within MCTS to
 search large sequential decision trees.</p>
 </section>
-<footer class="footer"><span>Statistics, Inference &amp; Statistical Learning · Standalone lesson</span><a href="#lesson-top">Back to top ↑</a></footer></main></div><script>"use strict";
+<footer class="footer"><span>Statistical Foundations of Intelligent Systems · Chapter 17</span><a href="#lesson-top">Back to top ↑</a></footer></main></div><script>"use strict";
 const byId = id => document.getElementById(id);
 const key = "statistics-course.lesson-17.v1";
 const defaults = () => ({problems:Array(6).fill(false),mastered:[],flashIndex:0,theme:null});
@@ -2155,7 +2155,7 @@ byId("flash-prev").addEventListener("click",()=>stepFlash(-1));byId("flash-next"
 byId("flash-review").addEventListener("click",()=>{state.mastered=state.mastered.filter(i=>i!==state.flashIndex);stepFlash(1);byId("flash-card").focus();});
 byId("flash-known").addEventListener("click",()=>{if(!state.mastered.includes(state.flashIndex))state.mastered.push(state.flashIndex);stepFlash(1);byId("flash-card").focus();});
 document.querySelectorAll(".problem-check").forEach(box=>box.addEventListener("change",()=>{state.problems[Number(box.dataset.index)]=box.checked;save();syncProgress();}));
-document.querySelectorAll(".reset-progress").forEach(b=>b.addEventListener("click",()=>{if(confirm("Reset all problem completion and flashcard mastery for Lesson 14?")){state.problems=Array(6).fill(false);state.mastered=[];state.flashIndex=0;flipped=false;save();renderFlash();}}));
+document.querySelectorAll(".reset-progress").forEach(b=>b.addEventListener("click",()=>{if(confirm("Reset all problem completion and flashcard mastery for Chapter 17?")){state.problems=Array(6).fill(false);state.mastered=[];state.flashIndex=0;flipped=false;save();renderFlash();}}));
 renderFlash();
 
 document.querySelectorAll(".mobile-nav .toc a").forEach(a=>a.addEventListener("click",()=>{document.querySelector(".mobile-nav details").open=false;}));

@@ -50,7 +50,7 @@ npm run library   # just republish books to public/ (after editing a book)
 
 ## Books
 
-Each book is a folder of standalone HTML files in `books/<slug>/`. Chapters link to each other by bare filename, so **never rename a chapter file without updating every link to it** (and `book.json`). `build-library.mjs` fails the build if `book.json` names a missing file.
+Each book is a folder of standalone HTML files in `books/<slug>/`. Previous/next chapter navigation is injected by `build-library.mjs` at publish time from the chapter order in `book.json` — don't hand-add it to the source HTML. Chapters link to each other by bare filename, so **never rename a chapter file without updating every link to it** (and `book.json`). `build-library.mjs` fails the build if `book.json` names a missing file.
 
 Published URLs:
 - `/books` and `/books/<slug>` — site pages (Next.js)

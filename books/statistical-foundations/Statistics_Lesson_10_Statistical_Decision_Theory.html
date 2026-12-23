@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Graduate statistical decision theory: Bayes actions, loss, risk, estimators, predictors, minimax, empirical risk, value of information and second-order Bayesian networks."><title>Lesson 10 — Statistical Decision Theory</title><style>:root {
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Graduate statistical decision theory: Bayes actions, loss, risk, estimators, predictors, minimax, empirical risk, value of information and second-order Bayesian networks."><title>Chapter 10 — Statistical Decision Theory</title><style>:root {
   color-scheme: light;
   --bg:#f5f6f8;--paper:#fff;--ink:#15212c;--muted:#526575;--line:#dce3e9;--soft:#edf2f4;
   --accent:#12645f;--accent-soft:#e7f4f1;--blue:#2963ad;--blue-soft:#edf4fd;
@@ -173,11 +173,11 @@ html:not([data-interactive="ready"]) .lab-controls input{pointer-events:none;opa
 @media(max-width:650px){.metrics.three{grid-template-columns:1fr}.metrics.three strong{font-size:22px}}
 @media(max-width:460px){.partition-part strong{font-size:12px}.partition-part{padding:9px 5px}.metrics.three strong{font-size:16px}}
 
-</style></head><body><div class="shell"><aside class="sidebar"><div class="brand"><span class="mark" aria-hidden="true">Σ</span><div><strong>Statistics, Inference &amp; Learning</strong><small>Module 3 · Lesson 10 of 21</small></div></div>
-<div class="side-progress"><div class="control"><span>Problems</span><output id="side-problem-count">0 / 6</output></div><progress id="side-problem-progress" max="6" value="0"></progress><div class="control"><span>Flashcards</span><output id="side-flash-count">0 / 24</output></div><progress id="side-flash-progress" max="24" value="0"></progress><p class="muted storage-status">Progress tracking requires JavaScript.</p></div><span class="toc-label">Contents</span><nav class="toc" aria-label="Lesson sections"><a href="#resources"><span>01</span>Objectives &amp; resources</a><a href="#framework"><span>02</span>Decision framework</a><a href="#risks"><span>03</span>Loss &amp; risk</a><a href="#bayes"><span>04</span>Bayes decision rule</a><a href="#classification"><span>05</span>Classification &amp; MAP</a><a href="#detection"><span>06</span>Signal detection</a><a href="#gaussian"><span>07</span>Gaussian shrinkage</a><a href="#minimax"><span>08</span>Minimax &amp; risk sets</a><a href="#prediction"><span>09</span>Predictors &amp; estimators</a><a href="#learning"><span>10</span>Expected &amp; empirical risk</a><a href="#voi"><span>11</span>Value of information</a><a href="#cpt"><span>12</span>Second-order BN decisions</a><a href="#workflow"><span>13</span>Engineering workflow</a><a href="#problems"><span>14</span>Problem set</a><a href="#flashcards"><span>15</span>Flashcards</a><a href="#summary"><span>16</span>Summary &amp; next lesson</a></nav><div class="side-actions"><button class="secondary theme-toggle">Dark mode</button><button class="secondary reset-progress">Reset progress</button></div></aside>
-<div class="mobile-nav"><div class="mobile-bar"><details><summary>Lesson 10 · Contents</summary><nav class="toc" aria-label="Lesson sections"><a href="#resources"><span>01</span>Objectives &amp; resources</a><a href="#framework"><span>02</span>Decision framework</a><a href="#risks"><span>03</span>Loss &amp; risk</a><a href="#bayes"><span>04</span>Bayes decision rule</a><a href="#classification"><span>05</span>Classification &amp; MAP</a><a href="#detection"><span>06</span>Signal detection</a><a href="#gaussian"><span>07</span>Gaussian shrinkage</a><a href="#minimax"><span>08</span>Minimax &amp; risk sets</a><a href="#prediction"><span>09</span>Predictors &amp; estimators</a><a href="#learning"><span>10</span>Expected &amp; empirical risk</a><a href="#voi"><span>11</span>Value of information</a><a href="#cpt"><span>12</span>Second-order BN decisions</a><a href="#workflow"><span>13</span>Engineering workflow</a><a href="#problems"><span>14</span>Problem set</a><a href="#flashcards"><span>15</span>Flashcards</a><a href="#summary"><span>16</span>Summary &amp; next lesson</a></nav><div class="side-actions"><button class="secondary reset-progress">Reset progress</button></div><p class="muted storage-status">Progress tracking requires JavaScript.</p></details><button class="secondary theme-toggle">Dark mode</button></div></div><main id="lesson-top"><header class="hero"><div class="eyebrow">Module 3 · Statistical learning and decision theory</div><h1>Statistical Decision Theory</h1><div class="meta"><span>Lesson 10 of 21</span><span>Graduate level</span><span>120–150 min lesson</span><span>110–150 min exercises</span></div><p>Turn statistical beliefs into optimal actions. Derive distinct Bayesian and frequentist risk criteria, connect estimation and prediction to loss, and analyze the value of new information.</p><p>Use a second-order Bayesian network to determine when parameter variance and cross-CPT covariance can change an optimal resource decision.</p></header><p id="static-preview-notice" class="no-script">Static preview: the text, equations, and plots show their default values. If sliders and progress tracking do not respond, use a JavaScript-capable browser or HTML viewer. Flashcards have a text-only fallback.</p><section id="resources" class="level1">
+</style></head><body><div class="shell"><aside class="sidebar"><div class="brand"><span class="mark" aria-hidden="true">Σ</span><div><strong>Statistical Foundations of Intelligent Systems</strong><small>Part 3 · Chapter 10 of 21</small></div></div>
+<div class="side-progress"><div class="control"><span>Problems</span><output id="side-problem-count">0 / 6</output></div><progress id="side-problem-progress" max="6" value="0"></progress><div class="control"><span>Flashcards</span><output id="side-flash-count">0 / 24</output></div><progress id="side-flash-progress" max="24" value="0"></progress><p class="muted storage-status">Progress tracking requires JavaScript.</p></div><span class="toc-label">Contents</span><nav class="toc" aria-label="Chapter sections"><a href="#resources"><span>01</span>Objectives &amp; resources</a><a href="#framework"><span>02</span>Decision framework</a><a href="#risks"><span>03</span>Loss &amp; risk</a><a href="#bayes"><span>04</span>Bayes decision rule</a><a href="#classification"><span>05</span>Classification &amp; MAP</a><a href="#detection"><span>06</span>Signal detection</a><a href="#gaussian"><span>07</span>Gaussian shrinkage</a><a href="#minimax"><span>08</span>Minimax &amp; risk sets</a><a href="#prediction"><span>09</span>Predictors &amp; estimators</a><a href="#learning"><span>10</span>Expected &amp; empirical risk</a><a href="#voi"><span>11</span>Value of information</a><a href="#cpt"><span>12</span>Second-order BN decisions</a><a href="#workflow"><span>13</span>Engineering workflow</a><a href="#problems"><span>14</span>Problem set</a><a href="#flashcards"><span>15</span>Flashcards</a><a href="#summary"><span>16</span>Summary &amp; next chapter</a></nav><div class="side-actions"><button class="secondary theme-toggle">Dark mode</button><button class="secondary reset-progress">Reset progress</button></div></aside>
+<div class="mobile-nav"><div class="mobile-bar"><details><summary>Chapter 10 · Contents</summary><nav class="toc" aria-label="Chapter sections"><a href="#resources"><span>01</span>Objectives &amp; resources</a><a href="#framework"><span>02</span>Decision framework</a><a href="#risks"><span>03</span>Loss &amp; risk</a><a href="#bayes"><span>04</span>Bayes decision rule</a><a href="#classification"><span>05</span>Classification &amp; MAP</a><a href="#detection"><span>06</span>Signal detection</a><a href="#gaussian"><span>07</span>Gaussian shrinkage</a><a href="#minimax"><span>08</span>Minimax &amp; risk sets</a><a href="#prediction"><span>09</span>Predictors &amp; estimators</a><a href="#learning"><span>10</span>Expected &amp; empirical risk</a><a href="#voi"><span>11</span>Value of information</a><a href="#cpt"><span>12</span>Second-order BN decisions</a><a href="#workflow"><span>13</span>Engineering workflow</a><a href="#problems"><span>14</span>Problem set</a><a href="#flashcards"><span>15</span>Flashcards</a><a href="#summary"><span>16</span>Summary &amp; next chapter</a></nav><div class="side-actions"><button class="secondary reset-progress">Reset progress</button></div><p class="muted storage-status">Progress tracking requires JavaScript.</p></details><button class="secondary theme-toggle">Dark mode</button></div></div><main id="lesson-top"><header class="hero"><div class="eyebrow">Part 3 · Statistical learning and decision theory</div><h1>Statistical Decision Theory</h1><div class="meta"><span>Chapter 10 of 21</span><span>Graduate level</span><span>120–150 min reading</span><span>110–150 min exercises</span></div><p>Turn statistical beliefs into optimal actions. Derive distinct Bayesian and frequentist risk criteria, connect estimation and prediction to loss, and analyze the value of new information.</p><p>Use a second-order Bayesian network to determine when parameter variance and cross-CPT covariance can change an optimal resource decision.</p></header><p id="static-preview-notice" class="no-script">Static preview: the text, equations, and plots show their default values. If sliders and progress tracking do not respond, use a JavaScript-capable browser or HTML viewer. Flashcards have a text-only fallback.</p><section id="resources" class="level1">
 <h1>1. Learning objectives and resources</h1>
-<p>The first nine lessons built the machinery of statistical inference:
+<p>The first nine chapters built the machinery of statistical inference:
 models, estimators, tests, posterior distributions and algorithms for
 computing them. We now ask the question that motivates much of that
 machinery: <strong>given what we know, what should we actually
@@ -188,7 +188,7 @@ interval, deciding whether to allocate extra computing capacity, and
 selecting a control input are all instances of the same mathematical
 problem. What distinguishes them is the action space, the information
 available, and the loss assigned to each possible consequence.</p>
-<p>By the end of this lesson, you should be able to:</p>
+<p>By the end of this chapter, you should be able to:</p>
 <ul>
 <li>Formulate a statistical decision problem with a state, observations,
 possible actions, a loss or utility function, and a decision rule.</li>
@@ -198,7 +198,7 @@ risk, integrated (Bayes) risk and worst-case risk.</li>
 discrete classification losses; understand precisely when MAP is
 optimal.</li>
 <li>Derive cost-sensitive likelihood-ratio tests and connect them to
-Neyman–Pearson tests from Lesson 6.</li>
+Neyman–Pearson tests from Chapter 6.</li>
 <li>Derive Bayes, minimax, and admissibility comparisons, including
 randomized rules and least-favorable priors.</li>
 <li>Distinguish a posterior predictive law, a predictor, a probability
@@ -209,21 +209,21 @@ acquisition costs, and how it connects to planning.</li>
 probabilities, identify when their covariance affects the decision, and
 recognize when expected utility alone is insufficient.</li>
 <li>Connect statistical decision theory to expected/empirical risk
-minimization, the subject of statistical learning theory in Lesson
+minimization, the subject of statistical learning theory in Chapter
 11.</li>
 </ul>
 <section id="recommended-videos-and-readings" class="level2">
 <h2>Recommended videos and readings</h2>
 <div class="resources">
-<article class="resource"><span class="type">Start here · Video · Heidelberg University</span><h3>Machine Learning 2019/20 — Lecture 6.1: Bayes Theorem and Statistical Decision Theory</h3><p>Start around 19:44 for decision theory, 29:18 for expected loss, and 42:34 for the Bayes classifier. Good bridge from Lesson 7.</p><div class="actions"><a class="primary-link" href="https://www.youtube.com/watch?v=qtDavJNyta8" target="_blank" rel="noopener noreferrer">▶ Watch lecture</a></div></article>
+<article class="resource"><span class="type">Start here · Video · Heidelberg University</span><h3>Machine Learning 2019/20 — Lecture 6.1: Bayes Theorem and Statistical Decision Theory</h3><p>Start around 19:44 for decision theory, 29:18 for expected loss, and 42:34 for the Bayes classifier. Good bridge from Chapter 7.</p><div class="actions"><a class="primary-link" href="https://www.youtube.com/watch?v=qtDavJNyta8" target="_blank" rel="noopener noreferrer">▶ Watch lecture</a></div></article>
 <article class="resource"><span class="type">Primary reading · MIT 18.655</span><h3>Mathematical Statistics — Lecture 4: Decision Theoretic Framework</h3><p>The formal setup, decision procedures, risk sets, Bayes and minimax criteria. Study alongside Sections 2–8.</p><div class="actions"><a class="primary-link" href="https://ocw.mit.edu/courses/18-655-mathematical-statistics-spring-2016/413f5097d687e26407e4634a374ed375_MIT18_655S16_LecNote4.pdf" target="_blank" rel="noopener noreferrer">Read notes ↗</a></div></article>
 <article class="resource"><span class="type">Signal processing · MIT 6.011</span><h3>Oppenheim &amp; Verghese — Signals, Systems and Inference, Chapter 13</h3><p>Binary hypothesis testing, likelihood ratios, ROC curves, Neyman–Pearson and minimum-risk decisions. Focus on the detection derivations, which connect our statistical framework with classical DSP.</p><div class="actions"><a class="primary-link" href="https://ocw.mit.edu/courses/6-011-introduction-to-communication-control-and-signal-processing-spring-2010/a6bddaee5966f6e73450e6fe79ab0566_MIT6_011S10_notes.pdf#page=222" target="_blank" rel="noopener noreferrer">Read Chapter 13 ↗</a></div></article>
 <article class="resource"><span class="type">Video · Jitkomut Songsiri</span><h3>Bayesian decision theory</h3><p>Expected loss and loss matrices beginning at 0:47; classifier at 11:18; Gaussian decision boundary at 35:17. Useful before the detection laboratory.</p><div class="actions"><a class="primary-link" href="https://www.youtube.com/watch?v=-B_0VRriuIU" target="_blank" rel="noopener noreferrer">▶ Watch lecture</a></div></article>
 <article class="resource"><span class="type">Mathematical exercises · Stanford Statistics 300A</span><h3>Session 1 — The decision theory framework</h3><p>A concise formal summary of Bayes and minimax optimality, with a Bernoulli experiment as the running example. Try after Section 8.</p><div class="actions"><a class="primary-link" href="https://web.stanford.edu/class/stats300a/Sessions/Session1.pdf" target="_blank" rel="noopener noreferrer">Read notes ↗</a></div></article>
-<article class="resource"><span class="type">Beyond the lesson · Polyanskiy &amp; Wu</span><h3>Information Theory: From Coding to Learning — Chapter 28</h3><p>A graduate reference with statistical experiments, Gaussian location models, Bayes/minimax risks and minimax theorems. Especially relevant to signal processing and estimation lower bounds.</p><div class="actions"><a class="primary-link" href="https://people.lids.mit.edu/yp/homepage/data/itbook-export.pdf#page=583" target="_blank" rel="noopener noreferrer">Read chapter ↗</a></div></article>
+<article class="resource"><span class="type">Beyond the chapter · Polyanskiy &amp; Wu</span><h3>Information Theory: From Coding to Learning — Chapter 28</h3><p>A graduate reference with statistical experiments, Gaussian location models, Bayes/minimax risks and minimax theorems. Especially relevant to signal processing and estimation lower bounds.</p><div class="actions"><a class="primary-link" href="https://people.lids.mit.edu/yp/homepage/data/itbook-export.pdf#page=583" target="_blank" rel="noopener noreferrer">Read chapter ↗</a></div></article>
 <article class="resource"><span class="type">Estimation reference · Georgia Tech course companion</span><h3>ISYE 6420 — Estimation and Bayesian decision theory</h3><p>An applied introduction to posterior summaries under loss, bridging inference and Bayes actions. Read before the asymmetric-loss experiment.</p><div class="actions"><a class="primary-link" href="https://areding.github.io/6420-pymc/unit4/Unit4-estimation.html" target="_blank" rel="noopener noreferrer">Read chapter ↗</a></div></article>
 </div>
-<p>The lesson uses seven interactive laboratories. Everything except the
+<p>The chapter uses seven interactive laboratories. Everything except the
 external links works offline in a browser that supports JavaScript and
 MathML; the plots also have static defaults.</p>
 </section>
@@ -357,7 +357,7 @@ becomes
 The conditional action model is an additional modeling requirement; it
 is not a consequence of having fit an observational
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>∣</mo><mi>a</mi><mo>,</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p(y\mid a,x)</annotation></semantics></math>.
-Lesson 13 explains the assumptions behind intervention and causal
+Chapter 13 explains the assumptions behind intervention and causal
 quantities. In Sections 2–9, we mostly use the simpler state-dependent
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo>,</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">L(\theta,a)</annotation></semantics></math>
 framework.</p>
@@ -418,7 +418,7 @@ scalar estimand
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g(\theta)</annotation></semantics></math>,</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo>,</mo><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>𝔼</mi><mi>θ</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><msub><mo>Var</mo><mi>θ</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>𝔼</mi><mi>θ</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mo>−</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">R(\theta,\delta)=\mathbb E_\theta[(\delta(X)-g(\theta))^2]
 =\operatorname{Var}_\theta(\delta(X))+\left(\mathbb E_\theta[\delta(X)]-g(\theta)\right)^2.</annotation></semantics></math></p>
-<p>This is the bias–variance decomposition from Lesson 4, derived by
+<p>This is the bias–variance decomposition from Chapter 4, derived by
 adding and subtracting the expectation of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\delta(X)</annotation></semantics></math>
 and noting that the centered cross term has zero expectation. A biased
@@ -563,7 +563,7 @@ one of the most useful consequences of conditioning.</p>
 parameterized neural-network predictor class), pointwise optimal actions
 may not all be realizable by a single rule. In that case optimize the
 integrated objective over the restricted class; this is a major theme of
-Lesson 11.</p>
+Chapter 11.</p>
 <p>If multiple actions tie, any measurable selection among them is
 optimal. Randomization among tied actions preserves integrated expected
 loss. For posterior expected loss linear in the action distribution,
@@ -752,7 +752,7 @@ Under suitable continuity, compactness or control of tails and
 uniqueness conditions, small-radius maximizers converge to a density
 mode. The metric, coordinates, and reference measure matter. In
 particular transforming a continuous parameter changes its density
-through a Jacobian (Lesson 9) and may change the MAP even though
+through a Jacobian (Chapter 9) and may change the MAP even though
 posterior probabilities of corresponding events agree.</p>
 <p>Thus MLE, MAP, posterior mean, and median optimize different
 objectives. MLE maximizes likelihood, not automatically a
@@ -869,7 +869,7 @@ decision-theoretic reason to care about sufficient information.</p>
 <section id="same-statistic-different-criterion-neymanpearson"
 class="level2">
 <h2>6.3 Same statistic, different criterion: Neyman–Pearson</h2>
-<p>Recall Lesson 6. Neyman–Pearson testing for two simple hypotheses
+<p>Recall Chapter 6. Neyman–Pearson testing for two simple hypotheses
 maximizes power subject to a type I error constraint
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>≤</mo><msub><mi>α</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\alpha\le\alpha_0</annotation></semantics></math>.
 The optimal test thresholds the likelihood ratio, randomizing on its
@@ -906,7 +906,7 @@ and prior
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Θ</mi><mo>∼</mo><mi>𝒩</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>m</mi><mn>0</mn></msub><mo>,</mo><msup><mi>τ</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Theta\sim\mathcal N(m_0,\tau^2)</annotation></semantics></math>.
 Let
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><msup><mi>σ</mi><mn>2</mn></msup><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">v=\sigma^2/n</annotation></semantics></math>.
-By Lesson 7’s conjugate completion of the square,</p>
+By Chapter 7’s conjugate completion of the square,</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Θ</mi><mo>∣</mo><mi>X</mi><mo>∼</mo><mi>𝒩</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>m</mi><mn>0</mn></msub><mo>+</mo><msub><mi>w</mi><mi mathvariant="normal">B</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>X</mi><mo accent="true">¯</mo></mover><mo>−</mo><msub><mi>m</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="0.222em"></mspace><mfrac><mrow><mi>v</mi><msup><mi>τ</mi><mn>2</mn></msup></mrow><mrow><mi>v</mi><mo>+</mo><msup><mi>τ</mi><mn>2</mn></msup></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>w</mi><mi mathvariant="normal">B</mi></msub><mo>=</mo><mfrac><msup><mi>τ</mi><mn>2</mn></msup><mrow><mi>v</mi><mo>+</mo><msup><mi>τ</mi><mn>2</mn></msup></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\Theta\mid X\sim\mathcal N\left(m_0+w_{\mathrm{B}}(\overline X-m_0),\ \frac{v\tau^2}{v+\tau^2}\right),\quad
 w_{\mathrm{B}}=\frac{\tau^2}{v+\tau^2}.</annotation></semantics></math></p>
 <p>The Bayes estimator under squared loss and the MAP coincide here
@@ -1063,7 +1063,7 @@ The positive-part variant further improves it. This is a result for a
 specified normal model and loss, not a claim that every estimator in
 dimension three should be shrunk. The geometry of simultaneous risk is
 why classical signal estimation and regularization theory care about
-such results. We will use the broader lesson—variance reduction can
+such results. We will use the broader chapter—variance reduction can
 improve risk—even without proving the James–Stein theorem here.</p>
 </section>
 <section id="a-complete-finite-risk-set-derivation" class="level2">
@@ -1291,7 +1291,7 @@ The second is approximation or estimation error relative to the ideal
 conditional mean for the given law. In a Bayesian predictive setup,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Var</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>Y</mi><mo>*</mo></msub><mo>∣</mo><msub><mi>x</mi><mo>*</mo></msub><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\operatorname{Var}(Y_*\mid x_*,d)</annotation></semantics></math>
 may itself decompose into expected conditional variance and posterior
-variance of the conditional mean (Lesson 7). Those are different
+variance of the conditional mean (Chapter 7). Those are different
 decompositions: one compares a predictor to the best predictor using
 given information, the other partitions modeled outcome variability
 using a latent parameter.</p>
@@ -1340,7 +1340,7 @@ its excess conditional risk is
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>KL</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>Bern</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">∥</mo><mo>Bern</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\operatorname{KL}(\operatorname{Bern}(p)\|\operatorname{Bern}(q))</annotation></semantics></math>
 (infinite for some boundary reports). These losses reward probability
 accuracy, whereas 0–1 loss only evaluates a hard decision. Such proper
-scoring rules will be developed in Lesson 12.</p>
+scoring rules will be developed in Chapter 12.</p>
 <p>If the probability estimate is good, the same prediction can feed
 different downstream action thresholds. Even calibrated probabilities
 are not sufficient for optimal action if the consequence model or cost
@@ -1403,7 +1403,7 @@ exactly:</p>
 \underbrace{\mathcal R(\widehat h_D)-\mathcal R(h_{\mathcal H}^*)}_{\text{estimation/generalization excess}}
 +\underbrace{\mathcal R(h_{\mathcal H}^*)-\mathcal R(h^*)}_{\text{approximation excess}}.</annotation></semantics></math></p>
 <p>With approximate optimization, also track optimization error in the
-empirical objective. Lesson 11 will use complexity, VC dimension,
+empirical objective. Chapter 11 will use complexity, VC dimension,
 concentration and uniform convergence to bound generalization rather
 than just observe it in hindsight. Regularized ERM adds a penalty to
 empirical risk; a penalty can correspond to a negative log prior in
@@ -1540,7 +1540,7 @@ both misclassification costs vanish, so EVPI is 0.65.</p>
 costs are extreme enough that both posterior actions remain unchanged.
 The laboratory explicitly uses Bayes actions after each possible
 measurement rather than comparing posterior variance alone.</p>
-<p>This is a one-step lookahead problem. Lesson 17 generalizes the same
+<p>This is a one-step lookahead problem. Chapter 17 generalizes the same
 logic to information states, transition kernels, actions today that
 alter information tomorrow, and a Bellman recursion. Sequential
 sampling, sensor scheduling, bandit exploration and POMDPs all require
@@ -1692,7 +1692,7 @@ a given cost ratio.</p>
 <section id="cross-cpt-dependencies-and-nonlinear-queries"
 class="level2">
 <h2>12.3 Cross-CPT dependencies and nonlinear queries</h2>
-<p>Lesson 9’s incomplete-data benchmark gives a concrete pair of
+<p>Chapter 9’s incomplete-data benchmark gives a concrete pair of
 uncertain CPT entries
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>p</mi><mn>0</mn></msub><mo>,</mo><msub><mi>p</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(p_0,p_1)</annotation></semantics></math>
 with exact joint posterior means
@@ -1743,7 +1743,7 @@ If
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Σ</mi><mi>Θ</mi></msub><annotation encoding="application/x-tex">\Sigma_\Theta</annotation></semantics></math>
 is inverse observed information at an MLE, that approximates the
 estimator’s repeated-sampling covariance under regular conditions
-(Lesson 5); it is not automatically a posterior covariance. With a prior
+(Chapter 5); it is not automatically a posterior covariance. With a prior
 and valid local Laplace approximation, use the negative Hessian of the
 log posterior instead. With SGLD or other posterior samplers, compute
 moments from retained joint draws while accounting for target bias and
@@ -1757,7 +1757,7 @@ decision criterion.</p>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>ℓ</mo><mi>a</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo>,</mo><mi>e</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>Y</mi><mo>,</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∣</mo><mi>θ</mi><mo>,</mo><mi>e</mi><mo>,</mo><mo>do</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">\ell_a(\theta,e)=\mathbb E[C(a,Y,\theta)\mid\theta,e,\operatorname{do}(a)]</annotation></semantics></math>
 using an appropriate action model. With posterior draws
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>θ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">\theta^{(s)}</annotation></semantics></math>
-from Lessons 7–9,</p>
+from Chapters 7–9,</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>ρ</mi><mo accent="true">̂</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mi>S</mi></mfrac><munderover><mo>∑</mo><mrow><mi>s</mi><mo>=</mo><mn>1</mn></mrow><mi>S</mi></munderover><msub><mo>ℓ</mo><mi>a</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>θ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>,</mo><mi>e</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mover><mi>a</mi><mo accent="true">̂</mo></mover><mo>∈</mo><mo>arg</mo><munder><mo>min</mo><mi>a</mi></munder><mover><mi>ρ</mi><mo accent="true">̂</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\widehat\rho(a)=\frac1S\sum_{s=1}^S\ell_a(\theta^{(s)},e),\qquad
 \widehat a\in\arg\min_a\widehat\rho(a).</annotation></semantics></math></p>
 <p>If the cost depends on a random outcome and we can compute its
@@ -1787,7 +1787,7 @@ necessary for expected-loss optimization.</p>
 <p>Choosing a fresh sampled parameter
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>θ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">\theta^{(s)}</annotation></semantics></math>
 and then selecting its optimal action on every decision epoch is closer
-to the idea of Thompson sampling (Lesson 18). It has an exploration
+to the idea of Thompson sampling (Chapter 18). It has an exploration
 rationale in sequential learning; it is <strong>not</strong> the same as
 approximating expected costs via many MCMC samples and then selecting
 the minimum for a single decision.</p>
@@ -1797,7 +1797,7 @@ the minimum for a single decision.</p>
 <h1>13. What we have and have not optimized</h1>
 <section id="risk-sensitive-and-robust-extensions-preview-of-lesson-16"
 class="level2">
-<h2>13.1 Risk-sensitive and robust extensions (preview of Lesson
+<h2>13.1 Risk-sensitive and robust extensions (preview of Chapter
 16)</h2>
 <p>Expected loss (or expected utility) is one decision criterion. It may
 hide catastrophic tails or rely too strongly on a model that is poorly
@@ -1898,7 +1898,7 @@ constrained by resource exclusivity or capacity; local beliefs may have
 overlapping evidence or common uncertainty. Expected cost may factorize
 into local terms, but minimizing each independently is valid only when
 constraints and costs actually separate and the information structure
-permits it. Lesson 20 returns to information constraints, dependence,
+permits it. Chapter 20 returns to information constraints, dependence,
 team objectives and message passing.</p>
 </section>
 <section id="frequentist-bayesian-or-both" class="level2">
@@ -1911,7 +1911,7 @@ team objectives and message passing.</p>
 <thead>
 <tr class="header">
 <th>Concept</th>
-<th>Interpretation in this lesson</th>
+<th>Interpretation in this chapter</th>
 </tr>
 </thead>
 <tbody>
@@ -2138,8 +2138,8 @@ class="level2">
 <h2>Problem 6. Joint second-order BN decisions and numerical
 validation</h2>
 <div class="problem-meta"><span>SOBN decision synthesis · 20 points</span><label><input type="checkbox" class="problem-check" data-index="5"> Complete</label></div>
-<p>Use the incomplete-data CPT posterior from Lesson 9, or reproduce the
-example using exact quadrature or posterior simulation from that lesson.
+<p>Use the incomplete-data CPT posterior from Chapter 9, or reproduce the
+example using exact quadrature or posterior simulation from that chapter.
 Set
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>p</mi><mn>0</mn></msub><mo>+</mo><msub><mi>p</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">q=(p_0+p_1)/2</annotation></semantics></math>.
 A scheduler chooses reserve or not, incurring deterministic cost ratio
@@ -2187,7 +2187,7 @@ storage is available.</p>
 <div class="panel flash-panel"><div class="control"><span id="flash-index">Card 1 of 24</span><output id="flash-mastered">0 mastered</output></div><progress id="flash-progress" value="0" max="24"></progress><button id="flash-card" class="flash-card" aria-label="Reveal flashcard answer"><span id="flash-side" class="type">Question</span><span id="flash-content">What are the components of a statistical decision problem?</span><span id="flash-hint">Click or press Enter to flip</span></button><div class="flash-grade" id="flash-grade" hidden><button id="flash-review" class="secondary">Needs review</button><button id="flash-known">Mastered</button></div><div class="actions between"><button id="flash-prev" class="secondary">← Previous</button><button id="flash-next" class="secondary">Next →</button></div></div><div class="panel" id="static-flashcards"><h3>Review flashcards without JavaScript</h3><p class="muted">Questions and answers are shown below. Collapse individual answers if your viewer supports disclosure controls.</p><details class="static-flash" open><summary>1. What are the components of a statistical decision problem?</summary><p>State/parameter space, observation model, information available, action space, loss, and a decision rule.</p></details><details class="static-flash" open><summary>2. Statistic versus estimator versus decision rule?</summary><p>A statistic is a function of data; an estimator reports a target quantity. A decision rule maps information to an action, which need not be an estimate.</p></details><details class="static-flash" open><summary>3. What is a randomized decision rule?</summary><p>A conditional action distribution given observed data; a deterministic rule is a point-mass special case.</p></details><details class="static-flash" open><summary>4. Define frequentist risk.</summary><p>R(θ,δ) = Eθ[L(θ,δ(X))]. Fix θ; average over repeated observations and rule randomization.</p></details><details class="static-flash" open><summary>5. Define posterior expected loss.</summary><p>ρ(a|x) = E[L(Θ,a)|X=x]. Fix observed data and proposed action; average over posterior parameters.</p></details><details class="static-flash" open><summary>6. Define integrated Bayes risk.</summary><p>rπ(δ) = EΘ~π[R(Θ,δ)], equivalently average posterior expected loss of the rule over the prior predictive observations.</p></details><details class="static-flash" open><summary>7. Why is pointwise posterior risk minimization Bayes optimal?</summary><p>The rule minimizes the integrand for each observation. Integrating under the prior predictive law minimizes integrated risk.</p></details><details class="static-flash" open><summary>8. Which Bayes action minimizes squared error?</summary><p>The posterior mean of the estimand; its minimized conditional squared loss equals posterior variance (trace covariance for vectors).</p></details><details class="static-flash" open><summary>9. Which Bayes action minimizes absolute error?</summary><p>A posterior median; use the subgradient condition when the distribution has atoms.</p></details><details class="static-flash" open><summary>10. What is the optimum with undercost cᵤ and overcost cₒ?</summary><p>A quantile at τ=cᵤ/(cᵤ+cₒ) for asymmetric linear loss.</p></details><details class="static-flash" open><summary>11. When is MAP the Bayes decision?</summary><p>Discrete state and unit 0–1 classification loss. For continuous state, exact equality 0–1 loss is uninformative; tolerance balls require additional assumptions and coordinates.</p></details><details class="static-flash" open><summary>12. What is the cost-sensitive probability threshold?</summary><p>Declare state 1 if P(H=1|x)&gt;C_FP/(C_FP+C_FN) when correct-decision costs are zero.</p></details><details class="static-flash" open><summary>13. Bayes versus Neyman–Pearson LR thresholds?</summary><p>Bayes uses costs and prior odds; NP selects a threshold satisfying an explicit conditional false-alarm constraint for simple hypotheses.</p></details><details class="static-flash" open><summary>14. What is frequentist squared-error risk of Gaussian shrinkage?</summary><p>w²v+(1−w)²(θ−m₀)², for δw=m₀+w(X̄−m₀), with Var(X̄)=v.</p></details><details class="static-flash" open><summary>15. What is the Gaussian Bayes shrinkage weight?</summary><p>w=τ²/(τ²+v) for prior variance τ², observation mean noise variance v.</p></details><details class="static-flash" open><summary>16. Define minimax risk.</summary><p>The infimum over rules of supθ R(θ,δ), worst-parameter expected loss.</p></details><details class="static-flash" open><summary>17. Define admissibility.</summary><p>A rule is admissible when no permitted competing rule has no larger risk everywhere and smaller risk somewhere.</p></details><details class="static-flash" open><summary>18. What is a least-favorable prior?</summary><p>A prior maximizing optimal Bayes risk; under minimax equality its Bayes risk supplies a tight lower bound on minimax value.</p></details><details class="static-flash" open><summary>19. Prediction versus estimation risk?</summary><p>Prediction loss compares a report to a future outcome; estimation loss compares a report to a parameter/functional. The predictive law includes future outcome noise.</p></details><details class="static-flash" open><summary>20. Why can ERM overfit?</summary><p>After selection on the training data, empirical risk of the learned hypothesis is not generally unbiased for fresh-draw risk; rich classes can fit sample noise.</p></details><details class="static-flash" open><summary>21. Define EVSI.</summary><p>Current minimal posterior expected loss minus expected minimal posterior loss after an optional observation. Nonnegative before cost when one can ignore information.</p></details><details class="static-flash" open><summary>22. When does posterior mean failure probability suffice?</summary><p>For risk-neutral expected loss depending only on one Bernoulli outcome with specified costs; the marginal predictive law is determined by its mean.</p></details><details class="static-flash" open><summary>23. Why can posterior variance change risk-neutral decisions with two events?</summary><p>If Bernoulli outcomes share Q and are independent given Q, P(both)=E[Q²]=E[Q]²+Var(Q), not the squared mean.</p></details><details class="static-flash" open><summary>24. Why evaluate paired cost differences over joint posterior draws?</summary><p>Preserve shared dependencies; using the same draws for actions often reduces MC noise of cost differences. MCSE is numerical, not epistemic or outcome uncertainty.</p></details></div>
 </section>
 <section id="summary" class="level1">
-<h1>16. Summary and next lesson</h1>
+<h1>16. Summary and next chapter</h1>
 <p>Decision theory gave us a unified map:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">model and data</mtext><mspace width="1.0em"></mspace><mo>→</mo><mspace width="1.0em"></mspace><mtext mathvariant="normal">belief about states/outcomes</mtext><mspace width="1.0em"></mspace><mo>→</mo><mspace width="1.0em"></mspace><mtext mathvariant="normal">expected consequences of actions</mtext><mspace width="1.0em"></mspace><mo>→</mo><mspace width="1.0em"></mspace><mtext mathvariant="normal">optimal feasible rule</mtext><mi>.</mi></mrow><annotation encoding="application/x-tex">\text{model and data}\quad\longrightarrow\quad
 \text{belief about states/outcomes}\quad\longrightarrow\quad
@@ -2225,14 +2225,14 @@ expected loss, not necessarily reduction in entropy or variance.</li>
 finite data. Generalization is the problem of controlling the gap
 between the empirical objective and future risk.</li>
 </ul>
-<p><strong>Coming next: Lesson 11 — Statistical Learning Theory and VC
+<p><strong>Coming next: Chapter 11 — Statistical Learning Theory and VC
 Dimension.</strong> Now that the population risk and decision rules are
 carefully defined, we can ask which hypotheses a finite dataset can
 reliably select, why training performance may mislead, and how capacity,
 shattering, VC dimension, concentration, regularization and sample
 complexity provide guarantees.</p>
 </section>
-<footer class="footer"><span>Statistics, Inference &amp; Statistical Learning · Standalone lesson</span><a href="#lesson-top">Back to top ↑</a></footer></main></div><script>"use strict";
+<footer class="footer"><span>Statistical Foundations of Intelligent Systems · Chapter 10</span><a href="#lesson-top">Back to top ↑</a></footer></main></div><script>"use strict";
 const byId = id => document.getElementById(id);
 const key = "statistics-course.lesson-10.v1";
 const defaults = () => ({problems:Array(6).fill(false),mastered:[],flashIndex:0,theme:null});
@@ -2457,7 +2457,7 @@ byId("flash-prev").addEventListener("click",()=>stepFlash(-1));byId("flash-next"
 byId("flash-review").addEventListener("click",()=>{state.mastered=state.mastered.filter(i=>i!==state.flashIndex);stepFlash(1);byId("flash-card").focus();});
 byId("flash-known").addEventListener("click",()=>{if(!state.mastered.includes(state.flashIndex))state.mastered.push(state.flashIndex);stepFlash(1);byId("flash-card").focus();});
 document.querySelectorAll(".problem-check").forEach(box=>box.addEventListener("change",()=>{state.problems[Number(box.dataset.index)]=box.checked;save();syncProgress();}));
-document.querySelectorAll(".reset-progress").forEach(b=>b.addEventListener("click",()=>{if(confirm("Reset all problem completion and flashcard mastery for Lesson 10?")){state.problems=Array(6).fill(false);state.mastered=[];state.flashIndex=0;flipped=false;save();renderFlash();}}));
+document.querySelectorAll(".reset-progress").forEach(b=>b.addEventListener("click",()=>{if(confirm("Reset all problem completion and flashcard mastery for Chapter 10?")){state.problems=Array(6).fill(false);state.mastered=[];state.flashIndex=0;flipped=false;save();renderFlash();}}));
 renderFlash();
 
 document.querySelectorAll(".mobile-nav .toc a").forEach(a=>a.addEventListener("click",()=>{document.querySelector(".mobile-nav details").open=false;}));

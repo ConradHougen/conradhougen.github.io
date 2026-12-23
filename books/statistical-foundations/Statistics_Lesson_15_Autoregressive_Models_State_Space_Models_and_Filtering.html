@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Graduate time-series inference: ARMA, HMMs, Kalman filters, particle filters, state and parameter uncertainty, and distributed decisions."><title>Lesson 15 — Autoregressive Models, State-Space Models and Filtering</title><style>:root {
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Graduate time-series inference: ARMA, HMMs, Kalman filters, particle filters, state and parameter uncertainty, and distributed decisions."><title>Chapter 15 — Autoregressive Models, State-Space Models and Filtering</title><style>:root {
   color-scheme: light;
   --bg:#f5f6f8;--paper:#fff;--ink:#15212c;--muted:#526575;--line:#dce3e9;--soft:#edf2f4;
   --accent:#12645f;--accent-soft:#e7f4f1;--blue:#2963ad;--blue-soft:#edf4fd;
@@ -173,9 +173,9 @@ html:not([data-interactive="ready"]) .lab-controls input{pointer-events:none;opa
 @media(max-width:650px){.metrics.three{grid-template-columns:1fr}.metrics.three strong{font-size:22px}}
 @media(max-width:460px){.partition-part strong{font-size:12px}.partition-part{padding:9px 5px}.metrics.three strong{font-size:16px}}
 
-</style></head><body><div class="shell"><aside class="sidebar"><div class="brand"><span class="mark" aria-hidden="true">Σ</span><div><strong>Statistics, Inference &amp; Learning</strong><small>Module 4 · Lesson 15 of 21</small></div></div>
-<div class="side-progress"><div class="control"><span>Problems</span><output id="side-problem-count">0 / 6</output></div><progress id="side-problem-progress" max="6" value="0"></progress><div class="control"><span>Flashcards</span><output id="side-flash-count">0 / 24</output></div><progress id="side-flash-progress" max="24" value="0"></progress><p class="muted storage-status">Progress tracking requires JavaScript.</p></div><span class="toc-label">Contents</span><nav class="toc" aria-label="Lesson sections"><a href="#resources"><span>01</span>Objectives &amp; resources</a><a href="#worldview"><span>02</span>Temporal dependence</a><a href="#ar"><span>03</span>Autoregressive models</a><a href="#arma"><span>04</span>MA &amp; ARMA</a><a href="#state-space"><span>05</span>State-space worldview</a><a href="#hmm"><span>06</span>Hidden Markov models</a><a href="#kalman"><span>07</span>Kalman filtering</a><a href="#design"><span>08</span>Filter design &amp; validation</a><a href="#nonlinear"><span>09</span>Nonlinear filters</a><a href="#particle"><span>10</span>Particle filtering</a><a href="#parameters"><span>11</span>Parameter uncertainty</a><a href="#decisions"><span>12</span>Distributed decisions</a><a href="#workflow"><span>13</span>Mental map</a><a href="#problems"><span>14</span>Problem set</a><a href="#flashcards"><span>15</span>Flashcards</a><a href="#summary"><span>16</span>Summary &amp; next lesson</a></nav><div class="side-actions"><button class="secondary theme-toggle">Dark mode</button><button class="secondary reset-progress">Reset progress</button></div></aside>
-<div class="mobile-nav"><div class="mobile-bar"><details><summary>Lesson 15 · Contents</summary><nav class="toc" aria-label="Lesson sections"><a href="#resources"><span>01</span>Objectives &amp; resources</a><a href="#worldview"><span>02</span>Temporal dependence</a><a href="#ar"><span>03</span>Autoregressive models</a><a href="#arma"><span>04</span>MA &amp; ARMA</a><a href="#state-space"><span>05</span>State-space worldview</a><a href="#hmm"><span>06</span>Hidden Markov models</a><a href="#kalman"><span>07</span>Kalman filtering</a><a href="#design"><span>08</span>Filter design &amp; validation</a><a href="#nonlinear"><span>09</span>Nonlinear filters</a><a href="#particle"><span>10</span>Particle filtering</a><a href="#parameters"><span>11</span>Parameter uncertainty</a><a href="#decisions"><span>12</span>Distributed decisions</a><a href="#workflow"><span>13</span>Mental map</a><a href="#problems"><span>14</span>Problem set</a><a href="#flashcards"><span>15</span>Flashcards</a><a href="#summary"><span>16</span>Summary &amp; next lesson</a></nav><div class="side-actions"><button class="secondary reset-progress">Reset progress</button></div><p class="muted storage-status">Progress tracking requires JavaScript.</p></details><button class="secondary theme-toggle">Dark mode</button></div></div><main id="lesson-top"><header class="hero"><div class="eyebrow">Module 4 · Structured and temporal models</div><h1>Autoregressive Models, State-Space Models and Filtering</h1><div class="meta"><span>Lesson 15 of 21</span><span>Graduate level</span><span>150–190 min lesson</span><span>150–180 min exercises</span></div><p>From colored noise and temporal dependence to recursive Bayesian inference and coherent future trajectories.</p><p>Derive HMM, Kalman and particle filters; connect state and persistent parameter uncertainty to multi-agent prediction and decisions.</p></header><p id="static-preview-notice" class="no-script">Static preview: the text, equations, and plots show their default values. If sliders and progress tracking do not respond, use a JavaScript-capable browser or HTML viewer. Flashcards have a text-only fallback.</p><section id="resources" class="level1">
+</style></head><body><div class="shell"><aside class="sidebar"><div class="brand"><span class="mark" aria-hidden="true">Σ</span><div><strong>Statistical Foundations of Intelligent Systems</strong><small>Part 4 · Chapter 15 of 21</small></div></div>
+<div class="side-progress"><div class="control"><span>Problems</span><output id="side-problem-count">0 / 6</output></div><progress id="side-problem-progress" max="6" value="0"></progress><div class="control"><span>Flashcards</span><output id="side-flash-count">0 / 24</output></div><progress id="side-flash-progress" max="24" value="0"></progress><p class="muted storage-status">Progress tracking requires JavaScript.</p></div><span class="toc-label">Contents</span><nav class="toc" aria-label="Chapter sections"><a href="#resources"><span>01</span>Objectives &amp; resources</a><a href="#worldview"><span>02</span>Temporal dependence</a><a href="#ar"><span>03</span>Autoregressive models</a><a href="#arma"><span>04</span>MA &amp; ARMA</a><a href="#state-space"><span>05</span>State-space worldview</a><a href="#hmm"><span>06</span>Hidden Markov models</a><a href="#kalman"><span>07</span>Kalman filtering</a><a href="#design"><span>08</span>Filter design &amp; validation</a><a href="#nonlinear"><span>09</span>Nonlinear filters</a><a href="#particle"><span>10</span>Particle filtering</a><a href="#parameters"><span>11</span>Parameter uncertainty</a><a href="#decisions"><span>12</span>Distributed decisions</a><a href="#workflow"><span>13</span>Mental map</a><a href="#problems"><span>14</span>Problem set</a><a href="#flashcards"><span>15</span>Flashcards</a><a href="#summary"><span>16</span>Summary &amp; next chapter</a></nav><div class="side-actions"><button class="secondary theme-toggle">Dark mode</button><button class="secondary reset-progress">Reset progress</button></div></aside>
+<div class="mobile-nav"><div class="mobile-bar"><details><summary>Chapter 15 · Contents</summary><nav class="toc" aria-label="Chapter sections"><a href="#resources"><span>01</span>Objectives &amp; resources</a><a href="#worldview"><span>02</span>Temporal dependence</a><a href="#ar"><span>03</span>Autoregressive models</a><a href="#arma"><span>04</span>MA &amp; ARMA</a><a href="#state-space"><span>05</span>State-space worldview</a><a href="#hmm"><span>06</span>Hidden Markov models</a><a href="#kalman"><span>07</span>Kalman filtering</a><a href="#design"><span>08</span>Filter design &amp; validation</a><a href="#nonlinear"><span>09</span>Nonlinear filters</a><a href="#particle"><span>10</span>Particle filtering</a><a href="#parameters"><span>11</span>Parameter uncertainty</a><a href="#decisions"><span>12</span>Distributed decisions</a><a href="#workflow"><span>13</span>Mental map</a><a href="#problems"><span>14</span>Problem set</a><a href="#flashcards"><span>15</span>Flashcards</a><a href="#summary"><span>16</span>Summary &amp; next chapter</a></nav><div class="side-actions"><button class="secondary reset-progress">Reset progress</button></div><p class="muted storage-status">Progress tracking requires JavaScript.</p></details><button class="secondary theme-toggle">Dark mode</button></div></div><main id="lesson-top"><header class="hero"><div class="eyebrow">Part 4 · Structured and temporal models</div><h1>Autoregressive Models, State-Space Models and Filtering</h1><div class="meta"><span>Chapter 15 of 21</span><span>Graduate level</span><span>150–190 min reading</span><span>150–180 min exercises</span></div><p>From colored noise and temporal dependence to recursive Bayesian inference and coherent future trajectories.</p><p>Derive HMM, Kalman and particle filters; connect state and persistent parameter uncertainty to multi-agent prediction and decisions.</p></header><p id="static-preview-notice" class="no-script">Static preview: the text, equations, and plots show their default values. If sliders and progress tracking do not respond, use a JavaScript-capable browser or HTML viewer. Flashcards have a text-only fallback.</p><section id="resources" class="level1">
 <h1>1. Objectives and recommended resources</h1>
 <p>Up to now, our statistical model has often described a single
 experiment, an IID dataset, or a static graphical model. But a network
@@ -183,12 +183,12 @@ of computing resources evolves: demand changes, sensors report noisy
 measurements, and the consequences of today’s allocations influence
 tomorrow’s state. A new observation is not just another independent
 training example. It belongs to a <strong>trajectory</strong>.</p>
-<p>This lesson unifies two traditions that are sometimes taught
+<p>This chapter unifies two traditions that are sometimes taught
 separately: time-series analysis (AR and ARMA models) and recursive
 Bayesian estimation (HMMs, Kalman and particle filters). It is also the
-bridge from the probabilistic models of Lessons 13–14 to risk-aware
-sequential decision systems in Lessons 16–20.</p>
-<p>After this lesson, you should be able to:</p>
+bridge from the probabilistic models of Chapters 13–14 to risk-aware
+sequential decision systems in Chapters 16–20.</p>
+<p>After this chapter, you should be able to:</p>
 <ul>
 <li>Distinguish stationarity, temporal dependence, causality in the
 signal-processing sense, and the Markov property; derive autocovariances
@@ -210,7 +210,7 @@ and distributed inference.</li>
 <div class="resources">
 <article class="resource"><span class="type">Time-series foundations · Hyndman &amp; Athanasopoulos</span><h3>Forecasting: Principles and Practice, Chapter 9</h3><p>Start with stationarity and differencing, then AR, MA, ARIMA models and prediction intervals. An accessible complement to the derivations in Sections 2–4.</p><div class="actions"><a class="primary-link" href="https://otexts.com/fpp3/arima.html" target="_blank" rel="noopener noreferrer">Read chapter ↗</a></div></article>
 <article class="resource"><span class="type">Graduate course · Penn State STAT 510</span><h3>Applied Time Series Analysis</h3><p>Lessons 1–3 cover ACF, PACF, estimation and forecasts; Lesson 12 covers spectral analysis. Especially useful for the signal-processing connection.</p><div class="actions"><a class="primary-link" href="https://online.stat.psu.edu/stat510/" target="_blank" rel="noopener noreferrer">Course notes ↗</a><a href="https://online.stat.psu.edu/stat510/Lesson02" target="_blank" rel="noopener noreferrer">ARMA polynomials ↗</a><a href="https://online.stat.psu.edu/stat510/Lesson03" target="_blank" rel="noopener noreferrer">Estimation &amp; prediction ↗</a></div></article>
-<article class="resource"><span class="type">Main graduate reference · Särkkä &amp; Svensson (2023)</span><h3>Bayesian Filtering and Smoothing, second edition</h3><p>The most useful single deeper reference for this lesson. Study the Bayesian filtering and smoothing equations, linear Gaussian models, nonlinear Gaussian approximations and particle filters. The author's page provides the publisher-authorized personal-use PDF.</p><div class="actions"><a class="primary-link" href="https://users.aalto.fi/~ssarkka/" target="_blank" rel="noopener noreferrer">Author's book page &amp; free PDF ↗</a><a href="https://doi.org/10.1017/9781108917407" target="_blank" rel="noopener noreferrer">Published book ↗</a></div></article>
+<article class="resource"><span class="type">Main graduate reference · Särkkä &amp; Svensson (2023)</span><h3>Bayesian Filtering and Smoothing, second edition</h3><p>The most useful single deeper reference for this chapter. Study the Bayesian filtering and smoothing equations, linear Gaussian models, nonlinear Gaussian approximations and particle filters. The author's page provides the publisher-authorized personal-use PDF.</p><div class="actions"><a class="primary-link" href="https://users.aalto.fi/~ssarkka/" target="_blank" rel="noopener noreferrer">Author's book page &amp; free PDF ↗</a><a href="https://doi.org/10.1017/9781108917407" target="_blank" rel="noopener noreferrer">Published book ↗</a></div></article>
 <article class="resource"><span class="type">Finite-state inference · Stanford CS229</span><h3>Hidden Markov Models Fundamentals</h3><p>Review state transitions, emissions, the forward–backward algorithm, Viterbi and learning. Connect them to exact sum-product in Section 6.</p><div class="actions"><a class="primary-link" href="https://cs229.stanford.edu/section/cs229-hmm.pdf" target="_blank" rel="noopener noreferrer">Read notes ↗</a></div></article>
 <article class="resource"><span class="type">Video lecture · Steve Brunton, University of Washington</span><h3>The Kalman Filter (Control Bootcamp)</h3><p>A compact observer/control perspective. Watch the main lecture, then the MATLAB example. In Sections 7–8 we derive the same update using Gaussian conditioning.</p><div class="actions"><a class="primary-link" href="https://www.youtube.com/watch?v=s_9InuQAx-g" target="_blank" rel="noopener noreferrer">▶ Kalman filter</a><a href="https://www.youtube.com/watch?v=Lgq4R-F8SX8" target="_blank" rel="noopener noreferrer">▶ Worked MATLAB example</a></div></article>
 <article class="resource"><span class="type">Classic tutorial · Welch &amp; Bishop (1995)</span><h3>An Introduction to the Kalman Filter</h3><p>Study the discrete predictor–corrector equations, tuning and the extended filter. Keep it next to Section 7 as an engineering reference.</p><div class="actions"><a class="primary-link" href="https://homepages.inf.ed.ac.uk/rbf/CVonline/LOCAL_COPIES/WELCH/kalman.html" target="_blank" rel="noopener noreferrer">Read tutorial ↗</a></div></article>
@@ -317,7 +317,7 @@ size for the <strong>sample mean</strong> by equating this variance to
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msub><mi>n</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\gamma(0)/n_{\mathrm{eff}}</annotation></semantics></math>.
 This is not a universal replacement for sample size: effective size
 depends on the estimand. The same autocorrelation logic appeared in MCMC
-(Lesson 9), but here temporal dependence is usually a property of the
+(Chapter 9), but here temporal dependence is usually a property of the
 data-generating process, not an algorithm for drawing posterior
 samples.</p>
 <p>Do not randomly split overlapping windows across training and
@@ -400,7 +400,7 @@ known parameters, and horizon
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mrow><mi>t</mi><mo>+</mo><mi>h</mi></mrow></msub><mo>=</mo><mi>μ</mi><mo>+</mo><msup><mi>ϕ</mi><mi>h</mi></msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo>−</mo><mi>μ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>h</mi><mo>−</mo><mn>1</mn></mrow></munderover><msup><mi>ϕ</mi><mi>j</mi></msup><msub><mi>W</mi><mrow><mi>t</mi><mo>+</mo><mi>h</mi><mo>−</mo><mi>j</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">X_{t+h}=\mu+\phi^h(x_t-\mu)+\sum_{j=0}^{h-1}\phi^j W_{t+h-j}.</annotation></semantics></math></p>
 <p>Therefore</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mrow><mi>t</mi><mo>+</mo><mi>h</mi></mrow></msub><mo>∣</mo><msub><mi>x</mi><mi>t</mi></msub><mo>,</mo><mi>θ</mi><mo>∼</mo><mi>𝒩</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>μ</mi><mo>+</mo><msup><mi>ϕ</mi><mi>h</mi></msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo>−</mo><mi>μ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="0.167em"></mspace><mi>Q</mi><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>h</mi><mo>−</mo><mn>1</mn></mrow></munderover><msup><mi>ϕ</mi><mrow><mn>2</mn><mi>j</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">X_{t+h}\mid x_t,\theta\sim\mathcal N\left(\mu+\phi^h(x_t-\mu),\,Q\sum_{j=0}^{h-1}\phi^{2j}\right).</annotation></semantics></math></p>
-<p>The mean is the optimal squared-loss predictor (Lesson 10); the
+<p>The mean is the optimal squared-loss predictor (Chapter 10); the
 second term is its conditional prediction-error variance. The variance
 describes unknown future innovations, not uncertainty in
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math>.
@@ -557,7 +557,7 @@ Summing the geometric series,</p>
 <p>Notice that
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϑ</mi><mo>=</mo><mi>−</mi><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">\vartheta=-\phi</annotation></semantics></math>
 cancels the pole and zero, producing white noise even when each factor
-is individually nontrivial. This is a nonidentifiability issue (Lesson
+is individually nontrivial. This is a nonidentifiability issue (Chapter
 5): multiple parameterizations describe exactly the same process. Near
 cancellation leads to weak information about individual
 coefficients.</p>
@@ -584,7 +584,7 @@ nonanticipative. It does <strong>not</strong> establish that changing
 by intervention has the same effect as seeing a different observed
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">X_{t-1}</annotation></semantics></math>.
 A structural causal model needs additional assumptions about mechanisms,
-control variables, and confounding (Lesson 13). Similarly, Granger
+control variables, and confounding (Chapter 13). Similarly, Granger
 predictability is incremental predictive information, not by itself an
 experimental causal claim.</p>
 </section>
@@ -692,7 +692,7 @@ Markov assumption:</p>
 the predictive probability/density of the actual observation. These
 normalizers multiply to give the data likelihood. For discrete states,
 replace integrals with sums.</p>
-<p>This is the temporal analogue of sum-product from Lesson 13. Each
+<p>This is the temporal analogue of sum-product from Chapter 13. Each
 step integrates the previous belief against the transition factor, then
 multiplies by the observation factor. On an ordinary state chain with
 fixed parameters, there is no loop requiring indefinite loopy BP
@@ -705,7 +705,7 @@ repeats the prediction step
 times with specified inputs, no measurement updates. A smoother uses a
 backward message from future measurements. An estimate such as
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>x</mi><mo accent="true">̂</mo></mover><mi>t</mi></msub><mo>=</mo><mi>E</mi><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>X</mi><mi>t</mi></msub><mo>∣</mo><msub><mi>y</mi><mrow><mn>1</mn><mo>:</mo><mi>t</mi></mrow></msub><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">\hat x_t=E[X_t\mid y_{1:t}]</annotation></semantics></math>
-is a statistic and a squared-error Bayes decision rule as in Lessons 1
+is a statistic and a squared-error Bayes decision rule as in Chapters 1
 and 10. The filter is an algorithm to calculate its posterior and
 uncertainty. <strong>Bayesian filtering is a method of reasoning about
 random states; it can have frequentist-estimated parameters, fully
@@ -777,7 +777,7 @@ toward 0.5 when future evidence challenges it.</p>
 <section id="learning-an-hmm" class="level2">
 <h2>6.3 Learning an HMM</h2>
 <p>With observed states, count transitions and emissions to estimate
-their distributions. With hidden states, use EM (Lesson 8), commonly
+their distributions. With hidden states, use EM (Chapter 8), commonly
 called Baum–Welch for an HMM. Two adjacent states have smoothed joint
 probability</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ξ</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><msub><mi>b</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>A</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>L</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>β</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><munder><mo>∑</mo><mrow><mi>k</mi><mo>,</mo><mi>l</mi></mrow></munder><msub><mi>b</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>A</mi><mrow><mi>k</mi><mi>l</mi></mrow></msub><msub><mi>L</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>β</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\xi_t(i,j)=\frac{b_{t-1}(i)A_{ij}L_t(j)\beta_t(j)}{\sum_{k,l}b_{t-1}(k)A_{kl}L_t(l)\beta_t(l)}.</annotation></semantics></math></p>
@@ -787,7 +787,7 @@ Maximizing over each simplex gives</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>A</mi><mrow><mi>i</mi><mi>j</mi></mrow><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi></mrow></msubsup><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mi>t</mi></munder><msub><mi>ξ</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><munder><mo>∑</mo><mi>t</mi></munder><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>ξ</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">A_{ij}^{\mathrm{new}}=\frac{\sum_t\xi_t(i,j)}{\sum_t\sum_k\xi_t(i,k)}.</annotation></semantics></math></p>
 <p>For categorical emissions, use analogous expected counts. Unknown
 transition and emission parameters can also have a posterior law,
-exactly the type of joint CPT uncertainty discussed in Lesson 14.
+exactly the type of joint CPT uncertainty discussed in Chapter 14.
 Forward–backward gives the latent sufficient statistics; a Hessian or
 posterior sampler addresses parameter uncertainty.</p>
 <p><strong>Viterbi is a different task:</strong> replace sum-product by
@@ -874,7 +874,7 @@ and likelihood. For nonsingular
 the posterior precision is
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mi>P</mi><mi>t</mi><mo>−</mo></msubsup><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>+</mo><msubsup><mi>H</mi><mi>t</mi><mi>⊤</mi></msubsup><msubsup><mi>R</mi><mi>t</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><msub><mi>H</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">(P_t^-)^{-1}+H_t^\top R_t^{-1}H_t</annotation></semantics></math>.
 This is the multivariate version of the conjugate Gaussian update you
-derived in Lessons 1 and 7. It also explains information-filter fusion.
+derived in Chapters 1 and 7. It also explains information-filter fusion.
 The ordinary covariance-form filter can accommodate some singular
 prior/process covariances given invertible
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>t</mi></msub><annotation encoding="application/x-tex">S_t</annotation></semantics></math>.</p>
@@ -998,7 +998,7 @@ class="level2">
 Thus, summing log predictive densities,</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>log</mo><msub><mi>p</mi><mi>θ</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>y</mi><mrow><mn>1</mn><mo>:</mo><mi>T</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mfrac><mn>1</mn><mn>2</mn></mfrac><munder><mo>∑</mo><mi>t</mi></munder><mrow><mo stretchy="true" form="prefix">[</mo><mi>m</mi><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>π</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mo>log</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>S</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>+</mo><msubsup><mi>ν</mi><mi>t</mi><mi>⊤</mi></msubsup><msubsup><mi>S</mi><mi>t</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><msub><mi>ν</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\log p_\theta(y_{1:T})=-\frac12\sum_t\left[m\log(2\pi)+\log |S_t|+\nu_t^\top S_t^{-1}\nu_t\right].</annotation></semantics></math></p>
 <p>This is the <strong>observed-data likelihood</strong> in a linear
-Gaussian state-space model. Its gradient and Hessian (Lesson 5) can
+Gaussian state-space model. Its gradient and Hessian (Chapter 5) can
 estimate dynamics, process or measurement noise parameters and quantify
 their information, subject to identifiability/regularity. The model may
 distinguish state and measurement noise through temporal correlation,
@@ -1022,7 +1022,7 @@ sum across a single trajectory as automatically chi-squared with
 degrees of freedom. Across independent, correctly initialized trials at
 one time, sums do have the appropriate chi-square law. Plug-in estimated
 parameters, selective observations or misspecified models can invalidate
-the nominal reference law. This connects Lesson 3 to filter testing.</p>
+the nominal reference law. This connects Chapter 3 to filter testing.</p>
 <p>High NIS may signal underestimated noise, model mismatch or outliers.
 Low NIS may indicate inflated covariance. Inspect whiteness, innovation
 log score, coverage, bias and multiple independent trajectories. A
@@ -1030,7 +1030,7 @@ single average near
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
 is not proof of calibration. For missing measurements, evaluate
 innovations only when actual measurements arrive. Use proper scores on
-held-out sequential data (Lesson 12) and compare predictive
+held-out sequential data (Chapter 12) and compare predictive
 distributions, not just RMSE.</p>
 </section>
 <section id="rauchtungstriebel-rts-smoothing" class="level2">
@@ -1145,7 +1145,7 @@ Use innovation
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>t</mi></msub><mo>−</mo><msub><mi>h</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mi>m</mi><mi>t</mi><mo>−</mo></msubsup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y_t-h_t(m_t^-)</annotation></semantics></math>
 and the same Kalman gain expression based on this linearization. The EKF
 is a local first-order moment approximation, similar in spirit to the
-delta method and uncertainty propagation in Lesson 14. It is not exact
+delta method and uncertainty propagation in Chapter 14. It is not exact
 Bayesian inference.</p>
 <p>Consider
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><msup><mi>X</mi><mn>2</mn></msup><mo>+</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">Y=X^2+V</annotation></semantics></math>
@@ -1179,7 +1179,7 @@ automatic epistemic uncertainty for unknown model parameters.</p>
 <h1>10. Particle filtering: sequential Monte Carlo</h1>
 <section id="weighted-distributions" class="level2">
 <h2>10.1 Weighted distributions</h2>
-<p>Recall importance sampling from Lesson 9. Suppose the filtering
+<p>Recall importance sampling from Chapter 9. Suppose the filtering
 posterior at
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t-1</annotation></semantics></math>
 is approximated by</p>
@@ -1299,11 +1299,11 @@ the ML M-step for process noise is</p>
 <p>This is not the variance of the residuals of posterior mean state
 estimates alone; latent uncertainty and adjacent-state correlation are
 essential. A Laplace posterior using a negative posterior Hessian in
-suitable coordinates or a sampler (Lesson 9) can approximate
+suitable coordinates or a sampler (Chapter 9) can approximate
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo>∣</mo><msub><mi>y</mi><mrow><mn>1</mn><mo>:</mo><mi>T</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p(\theta\mid y_{1:T})</annotation></semantics></math>;
 the inverse observed likelihood information under regular conditions
 approximates parameter-estimator sampling covariance. Those are
-different objects (Lessons 5 and 14).</p>
+different objects (Chapters 5 and 14).</p>
 <p>A full Bayesian filter with fixed but uncertain
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Θ</mi><annotation encoding="application/x-tex">\Theta</annotation></semantics></math>
 targets
@@ -1435,8 +1435,8 @@ Future observations are not known in advance; full contingent plans
 require modeling them.</li>
 </ol>
 <p>This converts the posterior predictive into an input for statistical
-decision theory (Lesson 10), and belief-space control into the MDP/POMDP
-theory of Lesson 17. Risk measures in Lesson 16 will depend on
+decision theory (Chapter 10), and belief-space control into the MDP/POMDP
+theory of Chapter 17. Risk measures in Chapter 16 will depend on
 multi-step distributions, not just point forecasts.</p>
 </section>
 <section id="distributed-filtering-and-common-information"
@@ -1680,7 +1680,7 @@ expected complete-data log likelihood and derive one EM update. Discuss
 the consequences of deleting the third observation when missingness is
 (i) independent, (ii) more likely in regime 1.</p></li>
 <li><p>Propose how you would model and learn a joint posterior over
-transition CPT rows with incomplete data, referencing Lesson
+transition CPT rows with incomplete data, referencing Chapter
 14.</p></li>
 </ol>
 </section>
@@ -1819,8 +1819,8 @@ text-only fallback includes the same 24 prompts.</p>
 <div class="panel flash-panel"><div class="control"><span id="flash-index">Card 1 of 24</span><output id="flash-mastered">0 mastered</output></div><progress id="flash-progress" value="0" max="24"></progress><button id="flash-card" class="flash-card" aria-label="Reveal flashcard answer"><span id="flash-side" class="type">Question</span><span id="flash-content">What is weak stationarity?</span><span id="flash-hint">Click or press Enter to flip</span></button><div class="flash-grade" id="flash-grade" hidden><button id="flash-review" class="secondary">Needs review</button><button id="flash-known">Mastered</button></div><div class="actions between"><button id="flash-prev" class="secondary">← Previous</button><button id="flash-next" class="secondary">Next →</button></div></div><div class="panel" id="static-flashcards"><h3>Review flashcards without JavaScript</h3><p class="muted">Questions and answers are shown below. Collapse individual answers if your viewer supports disclosure controls.</p><details class="static-flash" open><summary>1. What is weak stationarity?</summary><p>Constant finite mean, finite variance, and autocovariance depending only on lag, not absolute time.</p></details><details class="static-flash" open><summary>2. Does white noise imply IID noise?</summary><p>No. White noise is uncorrelated across lags; independence requires additional assumptions, such as joint Gaussianity.</p></details><details class="static-flash" open><summary>3. How does dependence change sample-mean variance?</summary><p>Add all lagged covariance contributions: the IID variance is multiplied by 1 + 2 Σ(1−k/n)ρ(k).</p></details><details class="static-flash" open><summary>4. What does an AR(1) coefficient control?</summary><p>Persistence and sign of serial correlations; for a causal stationary AR(1), |φ| &lt; 1 and ρ(k)=φ^|k|.</p></details><details class="static-flash" open><summary>5. What is the AR(1) h-step forecast error variance?</summary><p>Q times the sum of φ^(2j), j=0,…,h−1, for known parameters and directly observed current state.</p></details><details class="static-flash" open><summary>6. AR versus MA?</summary><p>AR uses lagged values of the process; MA uses lagged innovations, not rolling averages of observations.</p></details><details class="static-flash" open><summary>7. What are AR stability and MA invertibility?</summary><p>AR roots outside the unit circle in backshift notation yield a causal stationary representation. MA roots outside permit stable recovery of innovations.</p></details><details class="static-flash" open><summary>8. What does pole-zero cancellation imply for inference?</summary><p>Different AR/MA parameters can yield the same stochastic process; near cancellation weakens identifiability and information.</p></details><details class="static-flash" open><summary>9. What does the Markov assumption say?</summary><p>Conditional on the present state and known inputs/parameters, the future state does not depend directly on earlier states.</p></details><details class="static-flash" open><summary>10. Filtering versus smoothing?</summary><p>Filtering conditions on observations through the target time; smoothing also uses later observations.</p></details><details class="static-flash" open><summary>11. What two operations define Bayesian filtering?</summary><p>Propagate the previous posterior through the transition law; multiply by measurement likelihood and normalize.</p></details><details class="static-flash" open><summary>12. What is the forward normalization constant?</summary><p>Predictive likelihood of the newly observed measurement given its past; the product across times is the observed-data likelihood.</p></details><details class="static-flash" open><summary>13. What does Viterbi recover?</summary><p>The joint MAP state trajectory, not necessarily the sequence of independently most probable marginal states.</p></details><details class="static-flash" open><summary>14. What is the Kalman filter&#x27;s assumption for exact posterior inference?</summary><p>Linear state and observation equations, Gaussian initial state and independent additive Gaussian noises with known parameters.</p></details><details class="static-flash" open><summary>15. Distinguish Q, R and P.</summary><p>Q is process noise covariance; R is measurement noise covariance; P is conditional state-error covariance.</p></details><details class="static-flash" open><summary>16. What is a Kalman innovation?</summary><p>Observed measurement minus its one-step predicted mean; covariance S = H P⁻ Hᵀ + R.</p></details><details class="static-flash" open><summary>17. What does the Kalman gain do?</summary><p>Maps measurement innovation into state correction using cross-covariance with the measurement and inverse innovation covariance.</p></details><details class="static-flash" open><summary>18. What is NIS?</summary><p>Innovation quadratic form νᵀ S⁻¹ν; under a correct fixed-parameter Gaussian model it is χ² with measurement dimension degrees of freedom.</p></details><details class="static-flash" open><summary>19. What does RTS smoothing do?</summary><p>It runs a backward Gaussian regression recursion after filtering to condition past states on later data.</p></details><details class="static-flash" open><summary>20. Why might an EKF fail with y=x²+noise near x=0?</summary><p>Its measurement derivative vanishes at zero, so the approximate correction can ignore magnitude information and miss two posterior modes.</p></details><details class="static-flash" open><summary>21. What are the bootstrap particle filter steps?</summary><p>Propagate through transition, multiply weights by measurement likelihood, normalize, optionally resample and reset weights.</p></details><details class="static-flash" open><summary>22. Particle ESS versus MCMC ESS?</summary><p>Particle ESS is inverse sum of squared normalized weights; MCMC ESS uses autocorrelation for an estimand. They measure different degeneracy mechanisms.</p></details><details class="static-flash" open><summary>23. Why draw a fixed unknown parameter once per trajectory?</summary><p>It is shared by all future transitions; redrawing each time destroys joint dependence and can underestimate long-horizon risk.</p></details><details class="static-flash" open><summary>24. How combine two independently updated beliefs with the same prior?</summary><p>Multiply posteriors and divide by the common prior, assuming their new evidence is conditionally independent given the full relevant latent variables.</p></details></div>
 </section>
 <section id="summary" class="level1">
-<h1>16. Synthesis and the next lesson</h1>
-<p>The entire lesson can be summarized in a progression:</p>
+<h1>16. Synthesis and the next chapter</h1>
+<p>The entire chapter can be summarized in a progression:</p>
 <ul>
 <li>AR and ARMA specify temporal dependence by filtering innovations;
 their fitted parameters describe a stochastic process and enable
@@ -1839,16 +1839,16 @@ losses and rare events.</li>
 Distributed agents must account for common information before combining
 beliefs.</li>
 </ul>
-<p><strong>Next: Lesson 16 — Risk-Aware and Robust
+<p><strong>Next: Chapter 16 — Risk-Aware and Robust
 Decision-Making.</strong> Now that we can express calibrated predictive
 distributions and joint scenarios, we can ask how to select an action
 when expected utility is not enough: risk aversion, tail loss and CVaR,
 chance constraints, robust optimization and distributionally robust
 optimization. The stochastic-process and second-order-network models
-developed in this lesson will serve as the uncertainty models underlying
+developed in this chapter will serve as the uncertainty models underlying
 these decisions.</p>
 </section>
-<footer class="footer"><span>Statistics, Inference &amp; Statistical Learning · Standalone lesson</span><a href="#lesson-top">Back to top ↑</a></footer></main></div><script>"use strict";
+<footer class="footer"><span>Statistical Foundations of Intelligent Systems · Chapter 15</span><a href="#lesson-top">Back to top ↑</a></footer></main></div><script>"use strict";
 const byId = id => document.getElementById(id);
 const key = "statistics-course.lesson-15.v1";
 const defaults = () => ({problems:Array(6).fill(false),mastered:[],flashIndex:0,theme:null});
@@ -2114,7 +2114,7 @@ byId("flash-prev").addEventListener("click",()=>stepFlash(-1));byId("flash-next"
 byId("flash-review").addEventListener("click",()=>{state.mastered=state.mastered.filter(i=>i!==state.flashIndex);stepFlash(1);byId("flash-card").focus();});
 byId("flash-known").addEventListener("click",()=>{if(!state.mastered.includes(state.flashIndex))state.mastered.push(state.flashIndex);stepFlash(1);byId("flash-card").focus();});
 document.querySelectorAll(".problem-check").forEach(box=>box.addEventListener("change",()=>{state.problems[Number(box.dataset.index)]=box.checked;save();syncProgress();}));
-document.querySelectorAll(".reset-progress").forEach(b=>b.addEventListener("click",()=>{if(confirm("Reset all problem completion and flashcard mastery for Lesson 14?")){state.problems=Array(6).fill(false);state.mastered=[];state.flashIndex=0;flipped=false;save();renderFlash();}}));
+document.querySelectorAll(".reset-progress").forEach(b=>b.addEventListener("click",()=>{if(confirm("Reset all problem completion and flashcard mastery for Chapter 15?")){state.problems=Array(6).fill(false);state.mastered=[];state.flashIndex=0;flipped=false;save();renderFlash();}}));
 renderFlash();
 
 document.querySelectorAll(".mobile-nav .toc a").forEach(a=>a.addEventListener("click",()=>{document.querySelector(".mobile-nav details").open=false;}));

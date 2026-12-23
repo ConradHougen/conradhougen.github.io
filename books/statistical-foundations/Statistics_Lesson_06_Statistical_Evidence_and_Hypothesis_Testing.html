@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Graduate statistics: hypothesis tests, power, confidence sets, likelihood ratios, Wilks, Bayes factors and conditional models."><title>Lesson 6 — Statistical Evidence and Hypothesis Testing</title><style>:root {
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Graduate statistics: hypothesis tests, power, confidence sets, likelihood ratios, Wilks, Bayes factors and conditional models."><title>Chapter 6 — Statistical Evidence and Hypothesis Testing</title><style>:root {
   color-scheme: light;
   --bg:#f5f6f8;--paper:#fff;--ink:#15212c;--muted:#526575;--line:#dce3e9;--soft:#edf2f4;
   --accent:#12645f;--accent-soft:#e7f4f1;--blue:#2963ad;--blue-soft:#edf4fd;
@@ -173,11 +173,11 @@ html:not([data-interactive="ready"]) .lab-controls input{pointer-events:none;opa
 @media(max-width:650px){.metrics.three{grid-template-columns:1fr}.metrics.three strong{font-size:22px}}
 @media(max-width:460px){.partition-part strong{font-size:12px}.partition-part{padding:9px 5px}.metrics.three strong{font-size:16px}}
 
-</style></head><body><div class="shell"><aside class="sidebar"><div class="brand"><span class="mark" aria-hidden="true">Σ</span><div><strong>Statistics, Inference &amp; Learning</strong><small>Module 2 · Lesson 6 of 21</small></div></div>
-<div class="side-progress"><div class="control"><span>Problems</span><output id="side-problem-count">0 / 6</output></div><progress id="side-problem-progress" max="6" value="0"></progress><div class="control"><span>Flashcards</span><output id="side-flash-count">0 / 22</output></div><progress id="side-flash-progress" max="22" value="0"></progress><p class="muted storage-status">Progress tracking requires JavaScript.</p></div><span class="toc-label">Contents</span><nav class="toc" aria-label="Lesson sections"><a href="#resources"><span>01</span>Objectives &amp; resources</a><a href="#worldview"><span>02</span>Statistical hypotheses</a><a href="#testing"><span>03</span>Errors &amp; p-values</a><a href="#power"><span>04</span>Power &amp; ROC</a><a href="#confidence"><span>05</span>Confidence intervals</a><a href="#interpretation"><span>06</span>Significance &amp; equivalence</a><a href="#neyman-pearson"><span>07</span>Likelihood-ratio detection</a><a href="#wilks"><span>08</span>GLRT &amp; Wilks</a><a href="#wald-score"><span>09</span>Wald &amp; score</a><a href="#nonregular"><span>10</span>Exact &amp; nonregular tests</a><a href="#bayesian"><span>11</span>Bayesian evidence</a><a href="#sopn"><span>12</span>Application: uncertain BNs</a><a href="#mental-map"><span>13</span>Which probability?</a><a href="#problems"><span>14</span>Problem set</a><a href="#flashcards"><span>15</span>Flashcards</a><a href="#summary"><span>16</span>Summary &amp; next lesson</a></nav><div class="side-actions"><button class="secondary theme-toggle">Dark mode</button><button class="secondary reset-progress">Reset progress</button></div></aside>
-<div class="mobile-nav"><div class="mobile-bar"><details><summary>Lesson 6 · Contents</summary><nav class="toc" aria-label="Lesson sections"><a href="#resources"><span>01</span>Objectives &amp; resources</a><a href="#worldview"><span>02</span>Statistical hypotheses</a><a href="#testing"><span>03</span>Errors &amp; p-values</a><a href="#power"><span>04</span>Power &amp; ROC</a><a href="#confidence"><span>05</span>Confidence intervals</a><a href="#interpretation"><span>06</span>Significance &amp; equivalence</a><a href="#neyman-pearson"><span>07</span>Likelihood-ratio detection</a><a href="#wilks"><span>08</span>GLRT &amp; Wilks</a><a href="#wald-score"><span>09</span>Wald &amp; score</a><a href="#nonregular"><span>10</span>Exact &amp; nonregular tests</a><a href="#bayesian"><span>11</span>Bayesian evidence</a><a href="#sopn"><span>12</span>Application: uncertain BNs</a><a href="#mental-map"><span>13</span>Which probability?</a><a href="#problems"><span>14</span>Problem set</a><a href="#flashcards"><span>15</span>Flashcards</a><a href="#summary"><span>16</span>Summary &amp; next lesson</a></nav><div class="side-actions"><button class="secondary reset-progress">Reset progress</button></div><p class="muted storage-status">Progress tracking requires JavaScript.</p></details><button class="secondary theme-toggle">Dark mode</button></div></div><main id="lesson-top"><header class="hero"><div class="eyebrow">Module 2 · Statistical inference and computation</div><h1>Statistical Evidence and Hypothesis Testing</h1><div class="meta"><span>Lesson 6 of 21</span><span>Graduate level</span><span>100–130 min lesson</span><span>90–120 min exercises</span></div><p>Learn how to compare statistical explanations of data, calibrate error rates and distinguish evidence from uncertainty and action.</p><p>From p-values and confidence sets to the Neyman–Pearson detector, information geometry, Wilks’ theorem and Bayesian model comparison, with a recurring application to uncertain Bayesian networks.</p></header><p id="static-preview-notice" class="no-script">Static preview: the text, equations, and plots show their default values. If sliders and progress tracking do not respond, use a JavaScript-capable browser or HTML viewer. Flashcards have a text-only fallback.</p><section id="resources" class="level1">
+</style></head><body><div class="shell"><aside class="sidebar"><div class="brand"><span class="mark" aria-hidden="true">Σ</span><div><strong>Statistical Foundations of Intelligent Systems</strong><small>Part 2 · Chapter 6 of 21</small></div></div>
+<div class="side-progress"><div class="control"><span>Problems</span><output id="side-problem-count">0 / 6</output></div><progress id="side-problem-progress" max="6" value="0"></progress><div class="control"><span>Flashcards</span><output id="side-flash-count">0 / 22</output></div><progress id="side-flash-progress" max="22" value="0"></progress><p class="muted storage-status">Progress tracking requires JavaScript.</p></div><span class="toc-label">Contents</span><nav class="toc" aria-label="Chapter sections"><a href="#resources"><span>01</span>Objectives &amp; resources</a><a href="#worldview"><span>02</span>Statistical hypotheses</a><a href="#testing"><span>03</span>Errors &amp; p-values</a><a href="#power"><span>04</span>Power &amp; ROC</a><a href="#confidence"><span>05</span>Confidence intervals</a><a href="#interpretation"><span>06</span>Significance &amp; equivalence</a><a href="#neyman-pearson"><span>07</span>Likelihood-ratio detection</a><a href="#wilks"><span>08</span>GLRT &amp; Wilks</a><a href="#wald-score"><span>09</span>Wald &amp; score</a><a href="#nonregular"><span>10</span>Exact &amp; nonregular tests</a><a href="#bayesian"><span>11</span>Bayesian evidence</a><a href="#sopn"><span>12</span>Application: uncertain BNs</a><a href="#mental-map"><span>13</span>Which probability?</a><a href="#problems"><span>14</span>Problem set</a><a href="#flashcards"><span>15</span>Flashcards</a><a href="#summary"><span>16</span>Summary &amp; next chapter</a></nav><div class="side-actions"><button class="secondary theme-toggle">Dark mode</button><button class="secondary reset-progress">Reset progress</button></div></aside>
+<div class="mobile-nav"><div class="mobile-bar"><details><summary>Chapter 6 · Contents</summary><nav class="toc" aria-label="Chapter sections"><a href="#resources"><span>01</span>Objectives &amp; resources</a><a href="#worldview"><span>02</span>Statistical hypotheses</a><a href="#testing"><span>03</span>Errors &amp; p-values</a><a href="#power"><span>04</span>Power &amp; ROC</a><a href="#confidence"><span>05</span>Confidence intervals</a><a href="#interpretation"><span>06</span>Significance &amp; equivalence</a><a href="#neyman-pearson"><span>07</span>Likelihood-ratio detection</a><a href="#wilks"><span>08</span>GLRT &amp; Wilks</a><a href="#wald-score"><span>09</span>Wald &amp; score</a><a href="#nonregular"><span>10</span>Exact &amp; nonregular tests</a><a href="#bayesian"><span>11</span>Bayesian evidence</a><a href="#sopn"><span>12</span>Application: uncertain BNs</a><a href="#mental-map"><span>13</span>Which probability?</a><a href="#problems"><span>14</span>Problem set</a><a href="#flashcards"><span>15</span>Flashcards</a><a href="#summary"><span>16</span>Summary &amp; next chapter</a></nav><div class="side-actions"><button class="secondary reset-progress">Reset progress</button></div><p class="muted storage-status">Progress tracking requires JavaScript.</p></details><button class="secondary theme-toggle">Dark mode</button></div></div><main id="lesson-top"><header class="hero"><div class="eyebrow">Part 2 · Statistical inference and computation</div><h1>Statistical Evidence and Hypothesis Testing</h1><div class="meta"><span>Chapter 6 of 21</span><span>Graduate level</span><span>100–130 min reading</span><span>90–120 min exercises</span></div><p>Learn how to compare statistical explanations of data, calibrate error rates and distinguish evidence from uncertainty and action.</p><p>From p-values and confidence sets to the Neyman–Pearson detector, information geometry, Wilks’ theorem and Bayesian model comparison, with a recurring application to uncertain Bayesian networks.</p></header><p id="static-preview-notice" class="no-script">Static preview: the text, equations, and plots show their default values. If sliders and progress tracking do not respond, use a JavaScript-capable browser or HTML viewer. Flashcards have a text-only fallback.</p><section id="resources" class="level1">
 <h1>1. Learning objectives and resources</h1>
-<p>This begins Module 2, statistical inference and computation. Lessons
+<p>This begins Part 2, statistical inference and computation. Chapters
 1–5 built the objects we need: probability models, sampling laws,
 estimators, pivots, and likelihood curvature. Now we use them to
 distinguish statistical explanations of data and quantify the strength
@@ -190,7 +190,7 @@ posterior probabilities.</li>
 <li>Compute and interpret p-values, size, power, false alarms and missed
 detections; connect these to ROC curves and sample-size decisions.</li>
 <li>Derive confidence regions by inverting tests, including Student’s t
-intervals (Lesson 3), and distinguish them from Bayesian credible
+intervals (Chapter 3), and distinguish them from Bayesian credible
 regions.</li>
 <li>Prove the Neyman–Pearson lemma and derive a Gaussian
 likelihood-ratio detector.</li>
@@ -216,7 +216,7 @@ calibration claim, or a change to a probabilistic decision system.</li>
 </div>
 <p>For your background, the highest-value readings are Neyman–Pearson,
 Geyer and the Duke slides. The videos provide fast intuition. All
-readings are linked rather than embedded; the lesson, equations, labs
+readings are linked rather than embedded; the chapter, equations, labs
 and exercises are local and need no internet connection.</p>
 </section>
 </section>
@@ -249,7 +249,7 @@ not necessarily a final real-world action. Statistical learning uses the
 word <em>hypothesis</em> for a candidate prediction function
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
 (from a hypothesis class); that is not automatically a null hypothesis.
-In this lesson a hypothesis is a claim about the data-generating
+In this chapter a hypothesis is a claim about the data-generating
 distribution.</p>
 </section>
 <section id="model-assumptions-and-hypotheses" class="level2">
@@ -334,7 +334,7 @@ telemetry.</p>
 <h2>3.1 The test is a rule on random data</h2>
 <p>A test statistic
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>D</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T(D)</annotation></semantics></math>
-is a statistic (Lesson 1) chosen so that high values, or deviations in a
+is a statistic (Chapter 1) chosen so that high values, or deviations in a
 specified direction, suggest incompatibility with
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mn>0</mn></msub><annotation encoding="application/x-tex">H_0</annotation></semantics></math>.
 A randomized test can be expressed by</p>
@@ -435,7 +435,7 @@ has level at most
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>.
 For an exact continuous simple-null statistic with continuous CDF
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mn>0</mn></msub><annotation encoding="application/x-tex">F_0</annotation></semantics></math>,
-the probability-integral transform from Lesson 2 gives
+the probability-integral transform from Chapter 2 gives
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>1</mn><mo>−</mo><msub><mi>F</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p=1-F_0(T)</annotation></semantics></math>,
 uniformly distributed on
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math>.
@@ -504,7 +504,7 @@ observed dataset. This separation may also be written
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msqrt><msub><mi>I</mi><mi>n</mi></msub></msqrt></mrow><annotation encoding="application/x-tex">\Delta\sqrt{I_n}</annotation></semantics></math>,
 where
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>n</mi></msub><mo>=</mo><mi>n</mi><mi>/</mi><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">I_n=n/\sigma^2</annotation></semantics></math>
-is total Fisher information from Lesson 5. If
+is total Fisher information from Chapter 5. If
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Δ</mi><annotation encoding="application/x-tex">\Delta</annotation></semantics></math>
 and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
@@ -666,7 +666,7 @@ is unknown, cannot simply use the exact Gaussian pivot with
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
 replacing
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>.
-Under i.i.d. Gaussian data, Lesson 3 gave the independence of
+Under i.i.d. Gaussian data, Chapter 3 gave the independence of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>X</mi><mo accent="true">¯</mo></mover><annotation encoding="application/x-tex">\overline X</annotation></semantics></math>
 and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>S</mi><mn>2</mn></msup><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo>−</mo><mover><mi>X</mi><mo accent="true">¯</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S^2=\sum_i(X_i-\overline X)^2/(n-1)</annotation></semantics></math>,
@@ -692,7 +692,7 @@ independent pairs, with normally distributed differences for exact
 small-sample inference. Do not treat 32 observations as independent when
 they share matched trials. For independent groups with unequal unknown
 variances, Welch’s t procedure is often useful (its degrees of freedom
-are approximate). The F and chi-squared pivots in Lesson 3 provide other
+are approximate). The F and chi-squared pivots in Chapter 3 provide other
 exact tests in their corresponding assumptions.</p>
 </section>
 <section id="confidence-versus-credible-intervals" class="level2">
@@ -710,7 +710,7 @@ Gaussian mean with known variance and a formal flat prior yields a
 Gaussian posterior with the same center and width as the classical
 confidence interval. The flat prior is improper; the posterior is proper
 here, but improper priors cannot ordinarily define model evidence.
-Lesson 7 develops posterior and posterior-predictive intervals in
+Chapter 7 develops posterior and posterior-predictive intervals in
 detail. Under regular large-sample conditions Bayesian and frequentist
 intervals may approximately agree, without acquiring the same
 interpretation.</p>
@@ -910,7 +910,7 @@ and
 More generally
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
 is twice the KL divergence between the two equal-covariance Gaussian
-models (Lesson 5). This is why information, estimation precision and
+models (Chapter 5). This is why information, estimation precision and
 detection performance are linked.</p>
 <p>When an unknown amplitude, phase, noise covariance or latent state is
 fitted rather than known, the hypotheses are usually composite; the
@@ -944,7 +944,7 @@ has smaller conditional expected loss when</p>
 decision loss and prevalence, not by a user-selected false-alarm rate.
 Conditional error probabilities are still measurable frequentist
 operating characteristics. Both Bayesian and Neyman–Pearson approaches
-are decision theory; they optimize different criteria (Lesson 10). In a
+are decision theory; they optimize different criteria (Chapter 10). In a
 rare-failure monitor with
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0.01</mn></mrow><annotation encoding="application/x-tex">P(H_1)=0.01</annotation></semantics></math>,
 power 0.9 and false-alarm probability 0.05,</p>
@@ -999,7 +999,7 @@ p-value approximately equals
 class="level2">
 <h2>8.2 Why a chi-square? Fisher geometry and projections</h2>
 <p>This is an extension of the Gaussian-projection perspective from
-Lesson 3. At a true null parameter
+Chapter 3. At a true null parameter
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mo>*</mo></msub><annotation encoding="application/x-tex">\theta_*</annotation></semantics></math>,
 define total expected Fisher information
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>n</mi></msub><mo>=</mo><msub><mi>I</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>θ</mi><mo>*</mo></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">I_n=I_n(\theta_*)</annotation></semantics></math>
@@ -1083,7 +1083,7 @@ This illustrates why information orthogonal to the null controls local
 detectability. In the scalar exact Gaussian case with fixed offset, the
 noncentrality is exactly
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><msup><mi>Δ</mi><mn>2</mn></msup><mi>/</mi><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">n\Delta^2/\sigma^2</annotation></semantics></math>.
-No separate CLT lesson is needed to see how these asymptotic
+No separate CLT chapter is needed to see how these asymptotic
 approximations arise.</p>
 </section>
 </section>
@@ -1092,7 +1092,7 @@ approximations arise.</p>
 <p>The three classical tests can be viewed as different calculations of
 the same local information distance from the null. Recall
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mi>n</mi></msub><mo>=</mo><mi>−</mi><msup><mi>∇</mi><mn>2</mn></msup><msub><mo>ℓ</mo><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">J_n=-\nabla^2\ell_n</annotation></semantics></math>
-(observed information) from Lesson 5 and
+(observed information) from Chapter 5 and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mi>n</mi></msub><annotation encoding="application/x-tex">I_n</annotation></semantics></math>
 (expected information). We use total, not average log-likelihood
 information.</p>
@@ -1136,7 +1136,7 @@ vary. With the constrained MLE
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>ν</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>θ</mi><mo accent="true">̃</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">S_\nu(\widetilde\theta)=0</annotation></semantics></math>
 at a regular interior optimum. The effective information is</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>ψ</mi><mo>⋅</mo><mi>ν</mi></mrow></msub><mo>=</mo><msub><mi>I</mi><mrow><mi>ψ</mi><mi>ψ</mi></mrow></msub><mo>−</mo><msub><mi>I</mi><mrow><mi>ψ</mi><mi>ν</mi></mrow></msub><msubsup><mi>I</mi><mrow><mi>ν</mi><mi>ν</mi></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><msub><mi>I</mi><mrow><mi>ν</mi><mi>ψ</mi></mrow></msub><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>W</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>=</mo><msub><mi>S</mi><mi>ψ</mi></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>θ</mi><mo accent="true">̃</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mi>T</mi></msup><msub><mi>I</mi><mrow><mi>ψ</mi><mo>⋅</mo><mi>ν</mi></mrow></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>θ</mi><mo accent="true">̃</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msup><msub><mi>S</mi><mi>ψ</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>θ</mi><mo accent="true">̃</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">I_{\psi\cdot\nu}=I_{\psi\psi}-I_{\psi\nu}I_{\nu\nu}^{-1}I_{\nu\psi},\quad W_{\mathrm{score}}=S_\psi(\widetilde\theta)^T I_{\psi\cdot\nu}(\widetilde\theta)^{-1}S_\psi(\widetilde\theta).</annotation></semantics></math></p>
-<p>This is the Schur complement from Lesson 5. It accounts for the fact
+<p>This is the Schur complement from Chapter 5. It accounts for the fact
 that the nuisance parameters can adjust when the tested parameter
 changes. With suitable regularity, the full inverse information
 quadratic in the score at the constrained fit is equivalent to this
@@ -1283,7 +1283,7 @@ For positive observed
 its tail equals half the usual chi-square tail. This special case does
 not justify using a 50/50 mixture for every boundary problem.</p>
 <p>With a complex SOBN using incomplete data, even a locally reasonable
-observed Hessian from Lesson 5 does not establish Wilks regularity. An
+observed Hessian from Chapter 5 does not establish Wilks regularity. An
 EM output is an approximate stationary point and may be local;
 restricted and full likelihood fits must be comparably well optimized.
 If the full fit has lower likelihood than the restricted fit, the
@@ -1414,7 +1414,7 @@ Taking the ratio of these two Gaussian densities,</p>
 null; the prefactor penalizes spreading prior mass over a broad range of
 possible mean shifts. This is not an ad hoc complexity penalty: it
 follows directly from integrating the likelihood. With a regular
-interior posterior mode, the Laplace approximation from Lesson 5
+interior posterior mode, the Laplace approximation from Chapter 5
 similarly approximates each model evidence as</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><msub><mi>L</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mover><mi>θ</mi><mo accent="true">̂</mo></mover><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">P</mi></mrow><mo>,</mo><mi>j</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>π</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mover><mi>θ</mi><mo accent="true">̂</mo></mover><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">P</mi></mrow><mo>,</mo><mi>j</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>π</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><msub><mi>d</mi><mi>j</mi></msub><mi>/</mi><mn>2</mn></mrow></msup><msup><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>H</mi><mrow><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi></mrow><mo>,</mo><mi>j</mi></mrow></msub><mo stretchy="true" form="postfix">|</mo></mrow><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">m_j(d)\approx L_j(\widehat\theta_{\mathrm{MAP},j})\pi_j(\widehat\theta_{\mathrm{MAP},j})(2\pi)^{d_j/2}|H_{\mathrm{post},j}|^{-1/2},</annotation></semantics></math></p>
 <p>where
@@ -1486,7 +1486,7 @@ to
 across posterior draws. Such posterior-predictive tail areas do not
 generally have the null uniformity property of classical p-values,
 partly because the observed data inform both the posterior and the
-discrepancy. Lesson 7 develops predictive checks; Lesson 12 examines
+discrepancy. Chapter 7 develops predictive checks; Chapter 12 examines
 held-out scoring, calibration, coverage and distribution shift.</p>
 </section>
 </section>
@@ -1562,7 +1562,7 @@ has estimated independent-binomial variance</p>
 <p>Its approximate 95% Wald interval is
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0.044</mn><mo>,</mo><mn>0.396</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0.044,0.396]</annotation></semantics></math>,
 which gives both direction and possible effect magnitude. This
-inverse-information-plus-delta method is exactly Lesson 5 in a test
+inverse-information-plus-delta method is exactly Chapter 5 in a test
 context.</p>
 <p>Now do Bayesian model comparison. Assign
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>∼</mo><mo>Beta</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p\sim\operatorname{Beta}(1,1)</annotation></semantics></math>
@@ -1590,7 +1590,7 @@ class="level2">
 <p>For a partially observed BN, fit using the <strong>observed-data
 likelihood</strong> (sum over missing states), not the EM expected
 complete-data log likelihood as if it were the marginal likelihood. In
-Lesson 5, missingness induced joint CPT covariance, even when
+Chapter 5, missingness induced joint CPT covariance, even when
 complete-data row scores were independent. The gradient of a query or
 contrast must include those covariance terms. If
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>p</mi><mn>1</mn></msub><mo>−</mo><msub><mi>p</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">g(\theta)=p_1-p_0</annotation></semantics></math>,</p>
@@ -1640,12 +1640,12 @@ structural uncertainty as well as parameter uncertainty:</p>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>j</mi></msub><mo>=</mo><mo>Var</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo>∣</mo><mi>d</mi><mo>,</mo><msub><mi>M</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">v_j=\operatorname{Var}(q\mid d,M_j)</annotation></semantics></math>.
 The between-model term is epistemic uncertainty under the chosen model
 universe, distinct from within-model parameter uncertainty and Bernoulli
-outcome noise. This is a law-of-total-variance calculation; Lesson 12
+outcome noise. This is a law-of-total-variance calculation; Chapter 12
 will consider calibration and identifiability limitations.</p>
 <p>These probabilities are observational unless the BN and
 identification assumptions support an interventional interpretation
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo>=</mo><mn>1</mn><mo>∣</mo><mi>x</mi><mo>,</mo><mo>do</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P(Y=1\mid x,\operatorname{do}(a),\theta)</annotation></semantics></math>
-(Lesson 13). A significant regime dependence, or posterior evidence for
+(Chapter 13). A significant regime dependence, or posterior evidence for
 an edge, cannot alone establish causality. Furthermore, a decision
 criterion must be specified: expected loss or a calibrated
 risk-sensitive constraint might favor different actions even with the
@@ -2010,7 +2010,7 @@ you can articulate the assumptions and conditioning.</p>
 <div class="panel flash-panel"><div class="control"><span id="flash-index">Card 1 of 22</span><output id="flash-mastered">0 mastered</output></div><progress id="flash-progress" value="0" max="22"></progress><button id="flash-card" class="flash-card" aria-label="Reveal flashcard answer"><span id="flash-side" class="type">Question</span><span id="flash-content">What is a statistical hypothesis?</span><span id="flash-hint">Click or press Enter to flip</span></button><div class="flash-grade" id="flash-grade" hidden><button id="flash-review" class="secondary">Needs review</button><button id="flash-known">Mastered</button></div><div class="actions between"><button id="flash-prev" class="secondary">← Previous</button><button id="flash-next" class="secondary">Next →</button></div></div><div class="panel" id="static-flashcards"><h3>Review flashcards without JavaScript</h3><p class="muted">Questions and answers are shown below. Collapse individual answers if your viewer supports disclosure controls.</p><details class="static-flash" open><summary>1. What is a statistical hypothesis?</summary><p>A set of data-generating distributions (often specified by a restricted parameter set). A simple hypothesis specifies a single distribution.</p></details><details class="static-flash" open><summary>2. What distinguishes a test statistic from an estimator?</summary><p>Both are statistics. A test statistic orders evidence or discrepancy for a hypothesis; an estimator is designed to estimate an unknown target.</p></details><details class="static-flash" open><summary>3. What is a significance level, and what is size?</summary><p>Level α is the upper bound on the probability of rejection for any null parameter. Size is the supremum of the actual rejection probabilities over the null.</p></details><details class="static-flash" open><summary>4. What is a p-value?</summary><p>The probability under a specified null of a statistic at least as extreme as observed, with the ordering and sampling protocol fixed. It is not P(H₀|data).</p></details><details class="static-flash" open><summary>5. When is a null p-value uniform?</summary><p>For an exact continuous simple-null statistic with continuous CDF, the probability-integral transform makes its tail probability uniform. Valid discrete values are generally super-uniform.</p></details><details class="static-flash" open><summary>6. What is statistical power?</summary><p>The probability of rejection under a specified alternative. It is one minus the type II (miss) probability and depends on effect, noise, sample size and threshold.</p></details><details class="static-flash" open><summary>7. How does Gaussian detection relate to information?</summary><p>For known noise, the standardized mean shift is Δ√Iₙ = Δ√n/σ. More information gives greater discrimination at the same false-alarm rate.</p></details><details class="static-flash" open><summary>8. What does an ROC curve show?</summary><p>Detection probability versus false-alarm probability as the threshold varies. This evaluates discrimination, not posterior-probability calibration.</p></details><details class="static-flash" open><summary>9. What does a 95% confidence interval mean?</summary><p>The random set procedure contains the fixed true parameter in 95% of repeated experiments if exact (at least 95% if conservative). Not 95% conditional parameter probability.</p></details><details class="static-flash" open><summary>10. How are tests and confidence regions dual?</summary><p>Collect all candidate null parameter values not rejected by their level-α tests. This set covers the true value with probability at least 1−α under repeated sampling.</p></details><details class="static-flash" open><summary>11. What is a t statistic for a Gaussian mean with unknown variance?</summary><p>(sample mean − hypothesized mean)/(S/√n); under the null it has tₙ₋₁ law because standardized mean and normalized chi-square sample variance are independent.</p></details><details class="static-flash" open><summary>12. Why is equivalence testing different from failing to reject zero?</summary><p>The null is an effect outside a predefined tolerance. Reject both unacceptable one-sided nulls, giving evidence for a practically small effect rather than relying on low power.</p></details><details class="static-flash" open><summary>13. What is the Neyman–Pearson lemma?</summary><p>For simple hypotheses, threshold the alternative-to-null likelihood ratio (randomize at ties if needed) to maximize detection probability subject to a false-alarm constraint.</p></details><details class="static-flash" open><summary>14. How does the Bayes decision threshold differ?</summary><p>The likelihood ratio threshold is the ratio of false-alarm to miss excess losses multiplied by prior null-to-alternative odds, rather than chosen to attain α.</p></details><details class="static-flash" open><summary>15. What is the generalized likelihood-ratio deviance?</summary><p>Twice the unrestricted maximized log likelihood minus the restricted maximized log likelihood. Larger values indicate more improvement when the constraints are relaxed.</p></details><details class="static-flash" open><summary>16. Why is Wilks&#x27; null law chi-squared?</summary><p>A local log-likelihood quadratic in information-whitened coordinates projects a standard normal score onto the null tangent space. Twice the drop is the squared perpendicular component.</p></details><details class="static-flash" open><summary>17. When can ordinary Wilks calibration fail?</summary><p>Boundaries, singular Fisher information, unidentified nuisance parameters, latent mixtures, model misspecification, high-dimensional asymptotics or data-dependent selection.</p></details><details class="static-flash" open><summary>18. How do the LRT, Wald and score tests differ?</summary><p>LRT compares both fits; Wald measures normalized constraint violation at full fit; score measures normalized gradient at restricted fit. Their regular null limits agree.</p></details><details class="static-flash" open><summary>19. What are marginal likelihood and Bayes factor?</summary><p>Marginal likelihood integrates likelihood over a model&#x27;s proper parameter prior. BF₁₀ is the ratio of evidences and multiplies prior model odds.</p></details><details class="static-flash" open><summary>20. Why might a small p-value coexist with a BF favoring the null?</summary><p>The p-value is a null tail; the BF compares prior-predictive densities. With fixed z as n grows, a broad fixed alternative prior can assign low density near zero.</p></details><details class="static-flash" open><summary>21. Why must an exact Bayesian point-null comparison include prior mass on the null?</summary><p>A continuous prior assigns exact equality zero mass, and updating normally preserves that. Use an explicit model indicator or spike-and-slab prior.</p></details><details class="static-flash" open><summary>22. How should a BN edge or CPT comparison be validated?</summary><p>Use observed-data likelihood, assess regularity and missingness, propagate parameter covariance separately, compare predictive/decision performance on appropriate held-out data, and distinguish association from intervention.</p></details></div>
 </section>
 <section id="summary" class="level1">
-<h1>16. Summary and next lesson</h1>
+<h1>16. Summary and next chapter</h1>
 <ul>
 <li>Statistical hypotheses specify distributions. A test statistic is a
 function of data; its rejection rule is a decision rule calibrated under
@@ -2037,9 +2037,9 @@ inference and decisions. SOBN uncertainty propagation, predictive
 calibration, causal semantics and action loss must each be evaluated
 explicitly.</li>
 </ul>
-<div class="panel next-panel"><span class="type">Next · Lesson 7 of 21</span><h3>Bayesian Inference and Posterior Prediction</h3><p>We will derive priors, likelihoods and posteriors in full; explain the posterior predictive and credible intervals; explore hierarchical models; separate conditional outcome noise from parameter uncertainty; and prepare for EM and Monte Carlo inference.</p></div>
+<div class="panel next-panel"><span class="type">Next · Chapter 7 of 21</span><h3>Bayesian Inference and Posterior Prediction</h3><p>We will derive priors, likelihoods and posteriors in full; explain the posterior predictive and credible intervals; explore hierarchical models; separate conditional outcome noise from parameter uncertainty; and prepare for EM and Monte Carlo inference.</p></div>
 </section>
-<footer class="footer"><span>Statistics, Inference &amp; Statistical Learning · Standalone lesson</span><a href="#lesson-top">Back to top ↑</a></footer></main></div><script>"use strict";
+<footer class="footer"><span>Statistical Foundations of Intelligent Systems · Chapter 6</span><a href="#lesson-top">Back to top ↑</a></footer></main></div><script>"use strict";
 const byId = id => document.getElementById(id);
 const key = "statistics-course.lesson-06.v1";
 const defaults = () => ({problems:Array(6).fill(false),mastered:[],flashIndex:0,theme:null});
@@ -2274,7 +2274,7 @@ byId("flash-prev").addEventListener("click",()=>stepFlash(-1));byId("flash-next"
 byId("flash-review").addEventListener("click",()=>{state.mastered=state.mastered.filter(i=>i!==state.flashIndex);stepFlash(1);byId("flash-card").focus();});
 byId("flash-known").addEventListener("click",()=>{if(!state.mastered.includes(state.flashIndex))state.mastered.push(state.flashIndex);stepFlash(1);byId("flash-card").focus();});
 document.querySelectorAll(".problem-check").forEach(box=>box.addEventListener("change",()=>{state.problems[Number(box.dataset.index)]=box.checked;save();syncProgress();}));
-document.querySelectorAll(".reset-progress").forEach(b=>b.addEventListener("click",()=>{if(confirm("Reset all problem completion and flashcard mastery for Lesson 6?")){state.problems=Array(6).fill(false);state.mastered=[];state.flashIndex=0;flipped=false;save();renderFlash();}}));
+document.querySelectorAll(".reset-progress").forEach(b=>b.addEventListener("click",()=>{if(confirm("Reset all problem completion and flashcard mastery for Chapter 6?")){state.problems=Array(6).fill(false);state.mastered=[];state.flashIndex=0;flipped=false;save();renderFlash();}}));
 renderFlash();
 
 document.querySelectorAll(".mobile-nav .toc a").forEach(a=>a.addEventListener("click",()=>{document.querySelector(".mobile-nav details").open=false;}));
