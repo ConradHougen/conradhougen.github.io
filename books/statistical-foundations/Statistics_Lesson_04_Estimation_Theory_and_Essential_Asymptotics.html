@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Graduate statistics refresher: estimation, bias, variance, likelihood, Bayesian estimators and essential asymptotics."><title>Lesson 4 — Estimation Theory and Essential Asymptotics</title><style>:root {
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Graduate statistics refresher: estimation, bias, variance, likelihood, Bayesian estimators and essential asymptotics."><title>Chapter 4 — Estimation Theory and Essential Asymptotics</title><style>:root {
   color-scheme: light;
   --bg:#f5f6f8;--paper:#fff;--ink:#15212c;--muted:#526575;--line:#dce3e9;--soft:#edf2f4;
   --accent:#12645f;--accent-soft:#e7f4f1;--blue:#2963ad;--blue-soft:#edf4fd;
@@ -172,11 +172,11 @@ html:not([data-interactive="ready"]) .lab-controls input{pointer-events:none;opa
 @media(max-width:650px){.metrics.three{grid-template-columns:1fr}.metrics.three strong{font-size:22px}}
 @media(max-width:460px){.partition-part strong{font-size:12px}.partition-part{padding:9px 5px}.metrics.three strong{font-size:16px}}
 
-</style></head><body><div class="shell"><aside class="sidebar"><div class="brand"><span class="mark" aria-hidden="true">Σ</span><div><strong>Statistics, Inference &amp; Learning</strong><small>Module 1 · Lesson 4 of 21</small></div></div>
-<div class="side-progress"><div class="control"><span>Problems</span><output id="side-problem-count">0 / 6</output></div><progress id="side-problem-progress" max="6" value="0"></progress><div class="control"><span>Flashcards</span><output id="side-flash-count">0 / 17</output></div><progress id="side-flash-progress" max="17" value="0"></progress><p class="muted storage-status">Progress tracking requires JavaScript.</p></div><span class="toc-label">Contents</span><nav class="toc" aria-label="Lesson sections"><a href="#resources"><span>01</span>Objectives &amp; resources</a><a href="#estimation-objects"><span>02</span>Estimation objects</a><a href="#risk"><span>03</span>Bias, variance &amp; risk</a><a href="#mle"><span>04</span>Maximum likelihood</a><a href="#map"><span>05</span>MAP</a><a href="#mmse"><span>06</span>MMSE &amp; LMMSE</a><a href="#moments"><span>07</span>Method of moments</a><a href="#sufficiency"><span>08</span>Sufficiency</a><a href="#consistency"><span>09</span>Consistency &amp; LLN</a><a href="#clt"><span>10</span>CLT &amp; Slutsky</a><a href="#delta-method"><span>11</span>Delta method</a><a href="#mle-asymptotic"><span>12</span>Asymptotics &amp; learning</a><a href="#bn-connection"><span>13</span>Application: uncertain BNs</a><a href="#map-summary"><span>14</span>Mental map</a><a href="#problems"><span>15</span>Problem set</a><a href="#flashcards"><span>16</span>Flashcards</a><a href="#summary"><span>17</span>Summary &amp; next lesson</a></nav><div class="side-actions"><button class="secondary theme-toggle">Dark mode</button><button class="secondary reset-progress">Reset progress</button></div></aside>
-<div class="mobile-nav"><div class="mobile-bar"><details><summary>Lesson 4 · Contents</summary><nav class="toc" aria-label="Lesson sections"><a href="#resources"><span>01</span>Objectives &amp; resources</a><a href="#estimation-objects"><span>02</span>Estimation objects</a><a href="#risk"><span>03</span>Bias, variance &amp; risk</a><a href="#mle"><span>04</span>Maximum likelihood</a><a href="#map"><span>05</span>MAP</a><a href="#mmse"><span>06</span>MMSE &amp; LMMSE</a><a href="#moments"><span>07</span>Method of moments</a><a href="#sufficiency"><span>08</span>Sufficiency</a><a href="#consistency"><span>09</span>Consistency &amp; LLN</a><a href="#clt"><span>10</span>CLT &amp; Slutsky</a><a href="#delta-method"><span>11</span>Delta method</a><a href="#mle-asymptotic"><span>12</span>Asymptotics &amp; learning</a><a href="#bn-connection"><span>13</span>Application: uncertain BNs</a><a href="#map-summary"><span>14</span>Mental map</a><a href="#problems"><span>15</span>Problem set</a><a href="#flashcards"><span>16</span>Flashcards</a><a href="#summary"><span>17</span>Summary &amp; next lesson</a></nav><div class="side-actions"><button class="secondary reset-progress">Reset progress</button></div><p class="muted storage-status">Progress tracking requires JavaScript.</p></details><button class="secondary theme-toggle">Dark mode</button></div></div><main id="lesson-top"><header class="hero"><div class="eyebrow">Module 1 · Foundations of statistical inference</div><h1>Estimation Theory and Essential Asymptotics</h1><div class="meta"><span>Lesson 4 of 21</span><span>Graduate level</span><span>85–110 min lesson</span><span>75–100 min exercises</span></div><p>Learn how to construct, evaluate and compare estimators, and how finite-sample and asymptotic uncertainty affects predictions and decisions.</p><p>We develop MLE, MAP, MMSE, sufficiency, and risk with signal-processing examples and targeted use of limit theorems, finishing with uncertainty-aware CPT learning.</p></header><p id="static-preview-notice" class="no-script">Static preview: the text, equations, and plots show their default values. If sliders and progress tracking do not respond, use a JavaScript-capable browser or HTML viewer. Flashcards have a text-only fallback.</p><section id="resources" class="level1">
+</style></head><body><div class="shell"><aside class="sidebar"><div class="brand"><span class="mark" aria-hidden="true">Σ</span><div><strong>Statistical Foundations of Intelligent Systems</strong><small>Part 1 · Chapter 4 of 21</small></div></div>
+<div class="side-progress"><div class="control"><span>Problems</span><output id="side-problem-count">0 / 6</output></div><progress id="side-problem-progress" max="6" value="0"></progress><div class="control"><span>Flashcards</span><output id="side-flash-count">0 / 17</output></div><progress id="side-flash-progress" max="17" value="0"></progress><p class="muted storage-status">Progress tracking requires JavaScript.</p></div><span class="toc-label">Contents</span><nav class="toc" aria-label="Chapter sections"><a href="#resources"><span>01</span>Objectives &amp; resources</a><a href="#estimation-objects"><span>02</span>Estimation objects</a><a href="#risk"><span>03</span>Bias, variance &amp; risk</a><a href="#mle"><span>04</span>Maximum likelihood</a><a href="#map"><span>05</span>MAP</a><a href="#mmse"><span>06</span>MMSE &amp; LMMSE</a><a href="#moments"><span>07</span>Method of moments</a><a href="#sufficiency"><span>08</span>Sufficiency</a><a href="#consistency"><span>09</span>Consistency &amp; LLN</a><a href="#clt"><span>10</span>CLT &amp; Slutsky</a><a href="#delta-method"><span>11</span>Delta method</a><a href="#mle-asymptotic"><span>12</span>Asymptotics &amp; learning</a><a href="#bn-connection"><span>13</span>Application: uncertain BNs</a><a href="#map-summary"><span>14</span>Mental map</a><a href="#problems"><span>15</span>Problem set</a><a href="#flashcards"><span>16</span>Flashcards</a><a href="#summary"><span>17</span>Summary &amp; next chapter</a></nav><div class="side-actions"><button class="secondary theme-toggle">Dark mode</button><button class="secondary reset-progress">Reset progress</button></div></aside>
+<div class="mobile-nav"><div class="mobile-bar"><details><summary>Chapter 4 · Contents</summary><nav class="toc" aria-label="Chapter sections"><a href="#resources"><span>01</span>Objectives &amp; resources</a><a href="#estimation-objects"><span>02</span>Estimation objects</a><a href="#risk"><span>03</span>Bias, variance &amp; risk</a><a href="#mle"><span>04</span>Maximum likelihood</a><a href="#map"><span>05</span>MAP</a><a href="#mmse"><span>06</span>MMSE &amp; LMMSE</a><a href="#moments"><span>07</span>Method of moments</a><a href="#sufficiency"><span>08</span>Sufficiency</a><a href="#consistency"><span>09</span>Consistency &amp; LLN</a><a href="#clt"><span>10</span>CLT &amp; Slutsky</a><a href="#delta-method"><span>11</span>Delta method</a><a href="#mle-asymptotic"><span>12</span>Asymptotics &amp; learning</a><a href="#bn-connection"><span>13</span>Application: uncertain BNs</a><a href="#map-summary"><span>14</span>Mental map</a><a href="#problems"><span>15</span>Problem set</a><a href="#flashcards"><span>16</span>Flashcards</a><a href="#summary"><span>17</span>Summary &amp; next chapter</a></nav><div class="side-actions"><button class="secondary reset-progress">Reset progress</button></div><p class="muted storage-status">Progress tracking requires JavaScript.</p></details><button class="secondary theme-toggle">Dark mode</button></div></div><main id="lesson-top"><header class="hero"><div class="eyebrow">Part 1 · Statistical foundations</div><h1>Estimation Theory and Essential Asymptotics</h1><div class="meta"><span>Chapter 4 of 21</span><span>Graduate level</span><span>85–110 min reading</span><span>75–100 min exercises</span></div><p>Learn how to construct, evaluate and compare estimators, and how finite-sample and asymptotic uncertainty affects predictions and decisions.</p><p>We develop MLE, MAP, MMSE, sufficiency, and risk with signal-processing examples and targeted use of limit theorems, finishing with uncertainty-aware CPT learning.</p></header><p id="static-preview-notice" class="no-script">Static preview: the text, equations, and plots show their default values. If sliders and progress tracking do not respond, use a JavaScript-capable browser or HTML viewer. Flashcards have a text-only fallback.</p><section id="resources" class="level1">
 <h1>1. Learning objectives and resources</h1>
-<p>By the end of this lesson, you should be able to:</p>
+<p>By the end of this chapter, you should be able to:</p>
 <ul>
 <li>Specify an estimand, choose an estimator, and distinguish its
 realization, sampling distribution, and posterior uncertainty.</li>
@@ -188,7 +188,7 @@ and efficiency.</li>
 interpretation of signal estimation.</li>
 <li>Use the LLN, CLT, Slutsky’s theorem, and delta method as practical
 tools for estimator analysis, without a standalone abstract
-limit-theorem lesson.</li>
+limit-theorem chapter.</li>
 <li>Connect estimation uncertainty to learning CPTs and downstream
 decisions.</li>
 </ul>
@@ -345,7 +345,7 @@ interior optimum satisfies
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∇</mi><mi>θ</mi></msub><msub><mo>ℓ</mo><mi>n</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\nabla_\theta\ell_n=0</annotation></semantics></math>,
 a necessary but not sufficient condition. Boundary optima, multiple
 maxima, nonidentifiability and numerical local optima need separate
-handling. Next lesson develops score and curvature as measures of
+handling. Next chapter develops score and curvature as measures of
 information. Likelihood is not a probability density over
 parameters.</p>
 <section id="bernoulli-frequency" class="level2">
@@ -388,7 +388,7 @@ differentiating with respect to
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
 and solving gives
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>v</mi><mo accent="true">̂</mo></mover><mo>=</mo><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">S</mi></mrow><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">\widehat v=\mathrm{RSS}/n</annotation></semantics></math>
-if RSS is positive. The unbiased variance rule from Lesson 3 divides by
+if RSS is positive. The unbiased variance rule from Chapter 3 divides by
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math>.
 For Gaussian data,</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>v</mi><mo accent="true">̂</mo></mover><mo>=</mo><mfrac><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mi>n</mi></mfrac><msup><mi>S</mi><mn>2</mn></msup><mo>,</mo><mspace width="1.0em"></mspace><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>v</mi><mo accent="true">̂</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><msup><mi>σ</mi><mn>2</mn></msup><mi>/</mi><mi>n</mi><mo>,</mo><mspace width="1.0em"></mspace><mo>MSE</mo><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>v</mi><mo accent="true">̂</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>σ</mi><mn>4</mn></msup></mrow><msup><mi>n</mi><mn>2</mn></msup></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\widehat v=\frac{n-1}{n}S^2,\quad b(\widehat v)=-\sigma^2/n,\quad \operatorname{MSE}(\widehat v)=\frac{(2n-1)\sigma^4}{n^2}.</annotation></semantics></math></p>
@@ -410,7 +410,7 @@ least squares:</p>
 <p>This is unbiased, and linear covariance propagation gives exact
 sampling covariance
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>A</mi><mi>T</mi></msup><msubsup><mi>Σ</mi><mi>w</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">(A^T\Sigma_w^{-1}A)^{-1}</annotation></semantics></math>.
-We will see in Lesson 5 that this also equals inverse Fisher information
+We will see in Chapter 5 that this also equals inverse Fisher information
 for this model. The identity is not true for an arbitrary inverse
 Hessian.</p>
 </section>
@@ -461,7 +461,7 @@ observe
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
 successes and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
-failures. Lesson 2 derived the posterior
+failures. Chapter 2 derived the posterior
 Beta<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(A,B)</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mi>a</mi><mo>+</mo><mi>s</mi><mo>,</mo><mi>B</mi><mo>=</mo><mi>b</mi><mo>+</mo><mi>f</mi></mrow><annotation encoding="application/x-tex">A=a+s,B=b+f</annotation></semantics></math>.
 If
@@ -576,7 +576,7 @@ in the error covariance;
 is assumed invertible. For jointly Gaussian variables the conditional
 mean is affine: MMSE and LMMSE coincide. For non-Gaussian models the
 optimal general rule may be nonlinear. This is a central idea behind
-Kalman filtering (Lesson 15).</p>
+Kalman filtering (Chapter 15).</p>
 </section>
 <section id="gaussian-conjugacy-revisited" class="level2">
 <h2>6.2 Gaussian conjugacy revisited</h2>
@@ -586,7 +586,7 @@ and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>i</mi></msub><mo>∣</mo><mi>Θ</mi><mo>∼</mo><mi>𝒩</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Θ</mi><mo>,</mo><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">X_i\mid\Theta\sim\mathcal N(\Theta,\sigma^2)</annotation></semantics></math>
 independently with known
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>σ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\sigma^2</annotation></semantics></math>,
-Lesson 1 completed the square. The posterior variance is
+Chapter 1 completed the square. The posterior variance is
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>n</mi></msub><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>/</mi><msub><mi>v</mi><mn>0</mn></msub><mo>+</mo><mi>n</mi><mi>/</mi><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">v_n=(1/v_0+n/\sigma^2)^{-1}</annotation></semantics></math>,
 while</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>n</mi></msub><mo>=</mo><msub><mi>v</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><msub><mi>m</mi><mn>0</mn></msub><msub><mi>v</mi><mn>0</mn></msub></mfrac><mo>+</mo><mfrac><mrow><mi>n</mi><mover><mi>X</mi><mo accent="true">‾</mo></mover></mrow><msup><mi>σ</mi><mn>2</mn></msup></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>w</mi><mover><mi>X</mi><mo accent="true">‾</mo></mover><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>m</mi><mn>0</mn></msub><mo>,</mo><mspace width="1.0em"></mspace><mi>w</mi><mo>=</mo><mfrac><mrow><mi>n</mi><msub><mi>v</mi><mn>0</mn></msub></mrow><mrow><msup><mi>σ</mi><mn>2</mn></msup><mo>+</mo><mi>n</mi><msub><mi>v</mi><mn>0</mn></msub></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">m_n=v_n\left(\frac{m_0}{v_0}+\frac{n\bar X}{\sigma^2}\right)=w\bar X+(1-w)m_0,\quad w=\frac{nv_0}{\sigma^2+nv_0}.</annotation></semantics></math></p>
@@ -776,7 +776,7 @@ whereas fixed proper Gaussian priors yield
 <p><strong>Identifiability:</strong> if different parameters produce
 exactly the same observed-data law, more observations from that law
 cannot distinguish them. To learn a parameter consistently, the target
-needs to be identifiable. Lesson 5 develops its link to
+needs to be identifiable. Chapter 5 develops its link to
 information-matrix rank.</p>
 <section id="dependence-matters" class="level2">
 <h2>9.1 Dependence matters</h2>
@@ -790,7 +790,7 @@ positive correlation reduces the effective amount of independent
 information; with perfectly correlated noise averaging does not reduce
 variance at all. Do not apply i.i.d. uncertainty formulas to
 time-correlated or spatially coupled telemetry without justification. We
-will address temporal dependence in Lesson 15.</p>
+will address temporal dependence in Chapter 15.</p>
 </section>
 </section>
 <section id="clt" class="level1">
@@ -839,7 +839,7 @@ limit, without requiring independence of the factors. This explains many
 plug-in standard errors. Under Gaussian data the statistic above has an
 exact
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">t_{n-1}</annotation></semantics></math>
-law (Lesson 3); asymptotically t approaches normal. In the Bernoulli
+law (Chapter 3); asymptotically t approaches normal. In the Bernoulli
 model, the plug-in error
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mover><mi>p</mi><mo accent="true">̂</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mover><mi>p</mi><mo accent="true">̂</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>n</mi></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{\widehat p(1-\widehat p)/n}</annotation></semantics></math>
 equals zero if an estimate hits a boundary; that is not evidence of zero
@@ -864,7 +864,7 @@ vector
 is the vector sample mean and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mo>diag</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>𝐩</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>𝐩</mi><msup><mi>𝐩</mi><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">V=\operatorname{diag}(\mathbf p)-\mathbf p\mathbf p^T</annotation></semantics></math>.
 The fluctuation lies in the simplex tangent subspace (since components
-always sum to one). This continues Lesson 3’s degrees-of-freedom
+always sum to one). This continues Chapter 3’s degrees-of-freedom
 geometry.</p>
 </section>
 </section>
@@ -990,7 +990,7 @@ appropriate conditions. However, pointwise convergence at each fixed
 parameter alone is not enough to guarantee convergence of a varying
 minimizer: uniform convergence or other suitable argmin/identification
 conditions are needed. This is a preview of statistical learning theory
-(Lesson 11), which controls how well empirical risk minimization
+(Chapter 11), which controls how well empirical risk minimization
 generalizes beyond the training data.</p>
 </section>
 <section id="efficiency-and-information-preview" class="level2">
@@ -1003,7 +1003,7 @@ parametric model, the MLE obeys</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mi>n</mi></msqrt><mrow><mo stretchy="true" form="prefix">(</mo><msub><mover><mi>𝛉</mi><mo accent="true">̂</mo></mover><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">L</mi></mrow></msub><mo>−</mo><msub><mi>𝛉</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mover><mo>→</mo><mi>d</mi></mover><mi>𝒩</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><msub><mi>I</mi><mn>1</mn></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>𝛉</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">\sqrt n(\widehat{\boldsymbol\theta}_{\mathrm{ML}}-\boldsymbol\theta_0)\xrightarrow{d}\mathcal N(0,I_1(\boldsymbol\theta_0)^{-1}),</annotation></semantics></math></p>
 <p>where
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mn>1</mn></msub><annotation encoding="application/x-tex">I_1</annotation></semantics></math>
-is information per observation. We’ll derive this in Lesson 5. The idea
+is information per observation. We’ll derive this in Chapter 5. The idea
 is to Taylor-expand the score about the truth; CLT gives fluctuations of
 the sum of scores of order
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mi>n</mi></msqrt><annotation encoding="application/x-tex">\sqrt n</annotation></semantics></math>,
@@ -1019,7 +1019,7 @@ not simply
 <p>Asymptotic efficiency means achieving the relevant asymptotic
 information bound among regular estimators under stated conditions;
 finite-sample unbiased efficiency uses the Cramér–Rao bound (next
-lesson). Boundaries, singular information, nonidentifiability and
+chapter). Boundaries, singular information, nonidentifiability and
 misspecification may invalidate standard MLE asymptotics. In particular,
 in misspecified regular models the asymptotic covariance typically takes
 a sandwich form rather than simply inverse likelihood curvature.</p>
@@ -1062,7 +1062,7 @@ the interior density MAP is
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>j</mi></msub><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">A_j&gt;1</annotation></semantics></math>),
 while MMSE is
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>j</mi></msub><mo>=</mo><msub><mi>A</mi><mi>j</mi></msub><mi>/</mi><msub><mi>A</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">m_j=A_j/A_0</annotation></semantics></math>.
-From Lesson 2,</p>
+From Chapter 2,</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Σ</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><mfrac><mrow><mo>diag</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>𝐦</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>𝐦</mi><msup><mi>𝐦</mi><mi>T</mi></msup></mrow><mrow><msub><mi>A</mi><mn>0</mn></msub><mo>+</mo><mn>1</mn></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\Sigma_{\mathrm{post}}=\frac{\operatorname{diag}(\mathbf m)-\mathbf m\mathbf m^T}{A_0+1}.</annotation></semantics></math></p>
 <p>This is <strong>posterior covariance</strong> conditional on the
 actual observed counts. The <strong>sampling covariance</strong> of the
@@ -1144,8 +1144,8 @@ counts are not generally an observed-data conjugate posterior. To
 quantify uncertainty, a regular inverse observed-likelihood Hessian can
 approximate sampling covariance at the MLE; inverse negative curvature
 of a log posterior at a mode instead approximates a local Gaussian
-posterior. Lessons 5 and 8 develop this distinction. Lesson 9 will cover
-posterior sampling including SGLD; Lesson 14 will revisit SOLBP,
+posterior. Chapters 5 and 8 develop this distinction. Chapter 9 will cover
+posterior sampling including SGLD; Chapter 14 will revisit SOLBP,
 second-order SPNs, and Monte Carlo benchmarks for uncertain
 inference.</p>
 <div class="panel diagram"><h3>Estimation is one link in a decision system</h3><div class="node freq"><strong>Learn parameters from telemetry</strong><span>Complete counts or incomplete records; estimator and computation</span></div><div class="down">↓ specify parameter law ↓</div><div class="two-up"><div class="node freq"><strong>Sampling covariance</strong><span>Fitted CPTs across training datasets</span></div><div class="node bayes"><strong>Posterior covariance</strong><span>Plausible CPTs conditional on observed data</span></div></div><div class="down">↓ propagate moments or samples ↓</div><div class="node teal"><strong>Uncertain network query</strong><span>q(θ), with full parameter covariance and explicit conditioning</span></div><div class="down">↓</div><div class="node neutral"><strong>Risk-aware action</strong><span>Choose loss or utility; validate predictive calibration and realized performance</span></div></div>
@@ -1367,7 +1367,7 @@ explain why the answer holds, not just recite it.</p>
 <div class="panel flash-panel"><div class="control"><span id="flash-index">Card 1 of 17</span><output id="flash-mastered">0 mastered</output></div><progress id="flash-progress" value="0" max="17"></progress><button id="flash-card" class="flash-card" aria-label="Reveal flashcard answer"><span id="flash-side" class="type">Question</span><span id="flash-content">What distinguishes an estimand, estimator, estimate and sampling distribution?</span><span id="flash-hint">Click or press Enter to flip</span></button><div class="flash-grade" id="flash-grade" hidden><button id="flash-review" class="secondary">Needs review</button><button id="flash-known">Mastered</button></div><div class="actions between"><button id="flash-prev" class="secondary">← Previous</button><button id="flash-next" class="secondary">Next →</button></div></div><div class="panel" id="static-flashcards"><h3>Review flashcards without JavaScript</h3><p class="muted">Questions and answers are shown below. Collapse individual answers if your viewer supports disclosure controls.</p><details class="static-flash" open><summary>1. What distinguishes an estimand, estimator, estimate and sampling distribution?</summary><p>The estimand is the target. The estimator is a data-dependent rule. The estimate is its realized output. The sampling distribution is the law of the rule under repeated samples at a fixed true parameter.</p></details><details class="static-flash" open><summary>2. What is a nuisance parameter?</summary><p>An unknown parameter of the sampling model needed for inference but not the primary target.</p></details><details class="static-flash" open><summary>3. How do bias, variance and MSE relate?</summary><p>Bias is Eθ[δ]−g(θ); variance is fluctuation about Eθ[δ]. MSE = variance + squared bias. For vector squared loss, replace variance with trace covariance.</p></details><details class="static-flash" open><summary>4. Why can a biased estimator improve MSE?</summary><p>Shrinkage can reduce sampling variance enough to offset its added squared bias. Benefit depends on the truth and the selected rule.</p></details><details class="static-flash" open><summary>5. What does MLE optimize?</summary><p>The likelihood of observed data as a function of candidate parameter values, equivalently the log-likelihood. It does not maximize posterior probability of the parameter.</p></details><details class="static-flash" open><summary>6. Why does Gaussian MLE lead to least squares?</summary><p>The Gaussian log-likelihood with known constant noise covariance is a negative (possibly whitened) quadratic residual penalty plus a constant.</p></details><details class="static-flash" open><summary>7. What does MAP optimize, and why is it coordinate-dependent?</summary><p>Posterior density. Its log equals log-likelihood plus log-prior up to a constant. Nonlinear coordinate transforms alter the density by a Jacobian.</p></details><details class="static-flash" open><summary>8. Why is the posterior mean MMSE?</summary><p>Posterior expected squared error equals posterior variance plus squared distance from posterior mean; only the latter depends on the chosen estimate.</p></details><details class="static-flash" open><summary>9. How does LMMSE differ from MMSE?</summary><p>MMSE is the conditional mean, allowing general observation functions. LMMSE minimizes error among affine functions; the two coincide for jointly Gaussian variables.</p></details><details class="static-flash" open><summary>10. What is sufficient about a sufficient statistic?</summary><p>Conditional on it, the data law has no remaining dependence on the parameter. This is relative to a specified model and parameter.</p></details><details class="static-flash" open><summary>11. Why can Rao–Blackwellization improve a rule?</summary><p>Conditional expectation preserves the mean and reduces or preserves variance by total variance; conditioning on a sufficient statistic yields a parameter-free estimator.</p></details><details class="static-flash" open><summary>12. Does consistency imply unbiasedness?</summary><p>No. Consistency is convergence in probability to truth as the sample size grows; bias is an expectation for a fixed sample size.</p></details><details class="static-flash" open><summary>13. What do LLN and CLT each provide?</summary><p>LLN gives convergence of empirical means to population means. CLT gives the limiting law of scaled fluctuations, typically Gaussian for i.i.d. finite-variance samples.</p></details><details class="static-flash" open><summary>14. What does Slutsky&#x27;s theorem allow in estimator analysis?</summary><p>Combine distributional convergence with convergence in probability to a constant, permitting consistent plug-in scaling without requiring independence.</p></details><details class="static-flash" open><summary>15. What is the multivariate delta covariance approximation?</summary><p>Cov[g(θ̂)] ≈ J_g Cov(θ̂) J_gᵀ, for local smoothness and appropriate concentration. A zero derivative may require higher-order treatment.</p></details><details class="static-flash" open><summary>16. Why does MLE connect to empirical risk minimization?</summary><p>Negative average log-likelihood is empirical log loss. Population log loss differs from KL divergence to the model by a fixed entropy term.</p></details><details class="static-flash" open><summary>17. Why are covariance of the posterior mean rule and posterior covariance distinct?</summary><p>The former varies training samples at fixed truth; the latter varies plausible parameters conditional on observed data. They quantify different uncertainty.</p></details></div>
 </section>
 <section id="summary" class="level1">
-<h1>17. Summary and next lesson</h1>
+<h1>17. Summary and next chapter</h1>
 <ul>
 <li>MLE, MAP, MMSE and method of moments pursue different objectives.
 Bias and variance evaluate estimation performance across possible
@@ -1385,9 +1385,9 @@ propagates uncertainty locally through smooth functions.</li>
 not match. Complete-data Dirichlet CPT learning provides a benchmark,
 while incomplete observations and nonlinearity require care.</li>
 </ul>
-<div class="panel next-panel"><span class="type">Next · Lesson 5 of 21</span><h3>Fisher Information and Estimation Uncertainty</h3><p>Derive score and information identities, expected versus observed Fisher information, Cramér–Rao bounds, regular MLE covariance, Laplace posterior curvature, identifiability and simplex parameterizations. We will explicitly connect these to inverse-Hessian methods for learning uncertain CPTs.</p></div>
+<div class="panel next-panel"><span class="type">Next · Chapter 5 of 21</span><h3>Fisher Information and Estimation Uncertainty</h3><p>Derive score and information identities, expected versus observed Fisher information, Cramér–Rao bounds, regular MLE covariance, Laplace posterior curvature, identifiability and simplex parameterizations. We will explicitly connect these to inverse-Hessian methods for learning uncertain CPTs.</p></div>
 </section>
-<footer class="footer"><span>Statistics, Inference &amp; Statistical Learning · Standalone lesson</span><a href="#lesson-top">Back to top ↑</a></footer></main></div><script>"use strict";
+<footer class="footer"><span>Statistical Foundations of Intelligent Systems · Chapter 4</span><a href="#lesson-top">Back to top ↑</a></footer></main></div><script>"use strict";
 const byId = id => document.getElementById(id);
 const key = "statistics-course.lesson-04.v1";
 const defaults = () => ({problems:Array(6).fill(false),mastered:[],flashIndex:0,theme:null});
@@ -1547,7 +1547,7 @@ byId("flash-prev").addEventListener("click",()=>stepFlash(-1));byId("flash-next"
 byId("flash-review").addEventListener("click",()=>{state.mastered=state.mastered.filter(i=>i!==state.flashIndex);stepFlash(1);byId("flash-card").focus();});
 byId("flash-known").addEventListener("click",()=>{if(!state.mastered.includes(state.flashIndex))state.mastered.push(state.flashIndex);stepFlash(1);byId("flash-card").focus();});
 document.querySelectorAll(".problem-check").forEach(box=>box.addEventListener("change",()=>{state.problems[Number(box.dataset.index)]=box.checked;save();syncProgress();}));
-document.querySelectorAll(".reset-progress").forEach(b=>b.addEventListener("click",()=>{if(confirm("Reset all problem completion and flashcard mastery for Lesson 4?")){state.problems=Array(6).fill(false);state.mastered=[];state.flashIndex=0;flipped=false;save();renderFlash();}}));
+document.querySelectorAll(".reset-progress").forEach(b=>b.addEventListener("click",()=>{if(confirm("Reset all problem completion and flashcard mastery for Chapter 4?")){state.problems=Array(6).fill(false);state.mastered=[];state.flashIndex=0;flipped=false;save();renderFlash();}}));
 renderFlash();
 
 document.querySelectorAll(".mobile-nav .toc a").forEach(a=>a.addEventListener("click",()=>{document.querySelector(".mobile-nav details").open=false;}));

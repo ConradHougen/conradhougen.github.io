@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Graduate risk-aware decision theory: expected utility, CVaR, chance constraints, robust optimization, DRO, second-order BN assurance and validation."><title>Lesson 16 — Risk-Aware and Robust Decision-Making</title><style>:root {
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Graduate risk-aware decision theory: expected utility, CVaR, chance constraints, robust optimization, DRO, second-order BN assurance and validation."><title>Chapter 16 — Risk-Aware and Robust Decision-Making</title><style>:root {
   color-scheme: light;
   --bg:#f5f6f8;--paper:#fff;--ink:#15212c;--muted:#526575;--line:#dce3e9;--soft:#edf2f4;
   --accent:#12645f;--accent-soft:#e7f4f1;--blue:#2963ad;--blue-soft:#edf4fd;
@@ -173,12 +173,12 @@ html:not([data-interactive="ready"]) .lab-controls input{pointer-events:none;opa
 @media(max-width:650px){.metrics.three{grid-template-columns:1fr}.metrics.three strong{font-size:22px}}
 @media(max-width:460px){.partition-part strong{font-size:12px}.partition-part{padding:9px 5px}.metrics.three strong{font-size:16px}}
 
-</style></head><body><div class="shell"><aside class="sidebar"><div class="brand"><span class="mark" aria-hidden="true">Σ</span><div><strong>Statistics, Inference &amp; Learning</strong><small>Module 5 · Lesson 16 of 21</small></div></div>
-<div class="side-progress"><div class="control"><span>Problems</span><output id="side-problem-count">0 / 6</output></div><progress id="side-problem-progress" max="6" value="0"></progress><div class="control"><span>Flashcards</span><output id="side-flash-count">0 / 24</output></div><progress id="side-flash-progress" max="24" value="0"></progress><p class="muted storage-status">Progress tracking requires JavaScript.</p></div><span class="toc-label">Contents</span><nav class="toc" aria-label="Lesson sections"><a href="#resources"><span>01</span>Objectives &amp; resources</a><a href="#worldview"><span>02</span>Risk worldview</a><a href="#utility"><span>03</span>Utility &amp; entropic risk</a><a href="#tail"><span>04</span>VaR &amp; CVaR</a><a href="#optimization"><span>05</span>Scenario optimization</a><a href="#chance"><span>06</span>Chance constraints</a><a href="#robust"><span>07</span>Robust optimization</a><a href="#dro"><span>08</span>Distributional robustness</a><a href="#sets"><span>09</span>Choosing uncertainty sets</a><a href="#second-order"><span>10</span>Second-order BNs</a><a href="#distributed"><span>11</span>Sequential &amp; distributed risk</a><a href="#validation"><span>12</span>Risk validation</a><a href="#workflow"><span>13</span>Mental map</a><a href="#problems"><span>14</span>Problem set</a><a href="#flashcards"><span>15</span>Flashcards</a><a href="#summary"><span>16</span>Summary &amp; next lesson</a></nav><div class="side-actions"><button class="secondary theme-toggle">Dark mode</button><button class="secondary reset-progress">Reset progress</button></div></aside>
-<div class="mobile-nav"><div class="mobile-bar"><details><summary>Lesson 16 · Contents</summary><nav class="toc" aria-label="Lesson sections"><a href="#resources"><span>01</span>Objectives &amp; resources</a><a href="#worldview"><span>02</span>Risk worldview</a><a href="#utility"><span>03</span>Utility &amp; entropic risk</a><a href="#tail"><span>04</span>VaR &amp; CVaR</a><a href="#optimization"><span>05</span>Scenario optimization</a><a href="#chance"><span>06</span>Chance constraints</a><a href="#robust"><span>07</span>Robust optimization</a><a href="#dro"><span>08</span>Distributional robustness</a><a href="#sets"><span>09</span>Choosing uncertainty sets</a><a href="#second-order"><span>10</span>Second-order BNs</a><a href="#distributed"><span>11</span>Sequential &amp; distributed risk</a><a href="#validation"><span>12</span>Risk validation</a><a href="#workflow"><span>13</span>Mental map</a><a href="#problems"><span>14</span>Problem set</a><a href="#flashcards"><span>15</span>Flashcards</a><a href="#summary"><span>16</span>Summary &amp; next lesson</a></nav><div class="side-actions"><button class="secondary reset-progress">Reset progress</button></div><p class="muted storage-status">Progress tracking requires JavaScript.</p></details><button class="secondary theme-toggle">Dark mode</button></div></div><main id="lesson-top"><header class="hero"><div class="eyebrow">Module 5 · Advanced decision-making</div><h1>Risk-Aware and Robust Decision-Making</h1><div class="meta"><span>Lesson 16 of 21</span><span>Graduate level</span><span>150–190 min lesson</span><span>150–180 min exercises</span></div><p>From calibrated predictions to decisions that account for extreme losses and imperfect models.</p><p>Derive tail-risk criteria, chance constraints, robust counterparts, and distributional ambiguity; connect second-order inference to distributed allocation.</p></header><p id="static-preview-notice" class="no-script">Static preview: the text, equations, and plots show their default values. If sliders and progress tracking do not respond, use a JavaScript-capable browser or HTML viewer. Flashcards have a text-only fallback.</p><section id="resources" class="level1">
+</style></head><body><div class="shell"><aside class="sidebar"><div class="brand"><span class="mark" aria-hidden="true">Σ</span><div><strong>Statistical Foundations of Intelligent Systems</strong><small>Part 5 · Chapter 16 of 21</small></div></div>
+<div class="side-progress"><div class="control"><span>Problems</span><output id="side-problem-count">0 / 6</output></div><progress id="side-problem-progress" max="6" value="0"></progress><div class="control"><span>Flashcards</span><output id="side-flash-count">0 / 24</output></div><progress id="side-flash-progress" max="24" value="0"></progress><p class="muted storage-status">Progress tracking requires JavaScript.</p></div><span class="toc-label">Contents</span><nav class="toc" aria-label="Chapter sections"><a href="#resources"><span>01</span>Objectives &amp; resources</a><a href="#worldview"><span>02</span>Risk worldview</a><a href="#utility"><span>03</span>Utility &amp; entropic risk</a><a href="#tail"><span>04</span>VaR &amp; CVaR</a><a href="#optimization"><span>05</span>Scenario optimization</a><a href="#chance"><span>06</span>Chance constraints</a><a href="#robust"><span>07</span>Robust optimization</a><a href="#dro"><span>08</span>Distributional robustness</a><a href="#sets"><span>09</span>Choosing uncertainty sets</a><a href="#second-order"><span>10</span>Second-order BNs</a><a href="#distributed"><span>11</span>Sequential &amp; distributed risk</a><a href="#validation"><span>12</span>Risk validation</a><a href="#workflow"><span>13</span>Mental map</a><a href="#problems"><span>14</span>Problem set</a><a href="#flashcards"><span>15</span>Flashcards</a><a href="#summary"><span>16</span>Summary &amp; next chapter</a></nav><div class="side-actions"><button class="secondary theme-toggle">Dark mode</button><button class="secondary reset-progress">Reset progress</button></div></aside>
+<div class="mobile-nav"><div class="mobile-bar"><details><summary>Chapter 16 · Contents</summary><nav class="toc" aria-label="Chapter sections"><a href="#resources"><span>01</span>Objectives &amp; resources</a><a href="#worldview"><span>02</span>Risk worldview</a><a href="#utility"><span>03</span>Utility &amp; entropic risk</a><a href="#tail"><span>04</span>VaR &amp; CVaR</a><a href="#optimization"><span>05</span>Scenario optimization</a><a href="#chance"><span>06</span>Chance constraints</a><a href="#robust"><span>07</span>Robust optimization</a><a href="#dro"><span>08</span>Distributional robustness</a><a href="#sets"><span>09</span>Choosing uncertainty sets</a><a href="#second-order"><span>10</span>Second-order BNs</a><a href="#distributed"><span>11</span>Sequential &amp; distributed risk</a><a href="#validation"><span>12</span>Risk validation</a><a href="#workflow"><span>13</span>Mental map</a><a href="#problems"><span>14</span>Problem set</a><a href="#flashcards"><span>15</span>Flashcards</a><a href="#summary"><span>16</span>Summary &amp; next chapter</a></nav><div class="side-actions"><button class="secondary reset-progress">Reset progress</button></div><p class="muted storage-status">Progress tracking requires JavaScript.</p></details><button class="secondary theme-toggle">Dark mode</button></div></div><main id="lesson-top"><header class="hero"><div class="eyebrow">Part 5 · Advanced decision-making</div><h1>Risk-Aware and Robust Decision-Making</h1><div class="meta"><span>Chapter 16 of 21</span><span>Graduate level</span><span>150–190 min reading</span><span>150–180 min exercises</span></div><p>From calibrated predictions to decisions that account for extreme losses and imperfect models.</p><p>Derive tail-risk criteria, chance constraints, robust counterparts, and distributional ambiguity; connect second-order inference to distributed allocation.</p></header><p id="static-preview-notice" class="no-script">Static preview: the text, equations, and plots show their default values. If sliders and progress tracking do not respond, use a JavaScript-capable browser or HTML viewer. Flashcards have a text-only fallback.</p><section id="resources" class="level1">
 <h1>1. Objectives and recommended resources</h1>
-<p>In Lesson 10, we learned that a rational action minimizes posterior
-expected loss. In Lessons 12–15, we learned to represent uncertainty in
+<p>In Chapter 10, we learned that a rational action minimizes posterior
+expected loss. In Chapters 12–15, we learned to represent uncertainty in
 predictions, parameters, and joint future trajectories. But what if a
 decision with excellent expected performance occasionally produces a
 severe overload? What if a forecast’s predicted failure probability is
@@ -186,7 +186,7 @@ low but the model itself is poorly learned? What if the model changes
 when deployed?</p>
 <p>The next step is to choose a decision criterion that matches the
 consequences and the confidence we actually have in our model. This
-lesson connects <strong>risk aversion, tail loss, stochastic
+chapter connects <strong>risk aversion, tail loss, stochastic
 constraints, robust optimization and distributional robustness</strong>
 using a single recurring example: allocating service capacity to
 civilian computing workloads.</p>
@@ -255,7 +255,7 @@ actions.</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>a</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mi>ξ</mi><mo>∣</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>∫</mo><msub><mi>P</mi><mi>θ</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mi>ξ</mi><mo>∣</mo><mi>d</mi><mo>,</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>π</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mi>θ</mi><mo>∣</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mover><mi>r</mi><mo accent="true">‾</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>E</mi><mrow><mi>Θ</mi><mo>∣</mo><mi>d</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>Θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">P_a(d\xi\mid d)=\int P_\theta(d\xi\mid d,a)\pi(d\theta\mid d),\qquad \bar r(a)=E_{\Theta\mid d}[r(a,\Theta)].</annotation></semantics></math></p>
 <p>The Bayes action for the specified loss is
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mo>*</mo></msup><mo>∈</mo><mo>arg</mo><msub><mo>min</mo><mi>a</mi></msub><mover><mi>r</mi><mo accent="true">‾</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">a^*\in\arg\min_a\bar r(a)</annotation></semantics></math>.
-This is still the rule in Lesson 10. But a <strong>risk
+This is still the rule in Chapter 10. But a <strong>risk
 functional</strong>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ρ</mi><mi>P</mi></msub><annotation encoding="application/x-tex">\rho_P</annotation></semantics></math>
 maps a random loss under law
@@ -684,7 +684,7 @@ averaging the resulting costs gives a clairvoyant benchmark, generally
 not a realizable policy. In a scenario tree, impose nonanticipativity
 across nodes with identical information histories. In receding-horizon
 planning, reoptimize after new measurements but evaluate the policy that
-will actually do so (Lesson 17).</p>
+will actually do so (Chapter 17).</p>
 <p>A posterior samples-based scenario model is an approximation to the
 inferred predictive law. Increasing the number of sampled trajectories
 reduces Monte Carlo error, but not misspecification or finite-data
@@ -720,7 +720,7 @@ the safe sufficient condition
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><munder><mo>⋃</mo><mi>j</mi></munder><mo stretchy="false" form="prefix">{</mo><msub><mi>g</mi><mi>j</mi></msub><mo>&gt;</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><munder><mo>∑</mo><mi>j</mi></munder><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>g</mi><mi>j</mi></msub><mo>&gt;</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>ϵ</mi><mi>j</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">P(\bigcup_j\{g_j&gt;0\})\le\sum_jP(g_j&gt;0)\le\sum_j\epsilon_j.</annotation></semantics></math></p>
 <p>This is valid regardless of correlation, but may be conservative.
 Exact joint chance constraints should use coherent joint samples,
-e.g. the state and shared parameter trajectory draws from Lesson 15.
+e.g. the state and shared parameter trajectory draws from Chapter 15.
 Temporal or cross-agent correlations cannot be reconstructed from
 marginals alone.</p>
 </section>
@@ -827,7 +827,7 @@ constraint are</p>
 <p>Here we protect against all realizations in
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝒰</mi><annotation encoding="application/x-tex">\mathcal U</annotation></semantics></math>,
 even ones with negligible probability under a nominal model. This is
-minimax in the sense of Lesson 10. A well-chosen uncertainty set may be
+minimax in the sense of Chapter 10. A well-chosen uncertainty set may be
 substantially smaller than all conceivable outcomes. If
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝒰</mi><annotation encoding="application/x-tex">\mathcal U</annotation></semantics></math>
 represents a confidence or credible region, distinguish statements about
@@ -1172,7 +1172,7 @@ near
 yields</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>sup</mo><mrow><mi>η</mi><mo>∈</mo><mi>ℰ</mi></mrow></munder><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>η</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msqrt><msubsup><mi>χ</mi><mrow><mi>d</mi><mo>,</mo><mn>1</mn><mo>−</mo><mi>β</mi></mrow><mn>2</mn></msubsup></msqrt><msqrt><mrow><msub><mi>∇</mi><mi>η</mi></msub><mi>r</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>⊤</mi></msup><mi>C</mi><msub><mi>∇</mi><mi>η</mi></msub><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">\sup_{\eta\in\mathcal E}r(a,\eta)\approx r(a,m)+\sqrt{\chi^2_{d,1-\beta}}\sqrt{\nabla_\eta r(a,m)^\top C\nabla_\eta r(a,m)}.</annotation></semantics></math></p>
 <p>This is a robust counterpart of the local sensitivity analysis in
-Lesson 14. It is exact only for an affine query on that set; nonlinear
+Chapter 14. It is exact only for an affine query on that set; nonlinear
 dependence may need a rigorous bound on the remainder or actual inner
 optimization. A one-dimensional posterior quantile of the linearized
 scalar task uses
@@ -1210,7 +1210,7 @@ and let</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>a</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>P</mi><mi>Θ</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>F</mi><mi>a</mi></msub><mo>=</mo><mn>1</mn><mo>∣</mo><mi>d</mi><mo>,</mo><mo>do</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">G_a(\Theta)=P_\Theta(F_a=1\mid d,\operatorname{do}(a))</annotation></semantics></math></p>
 <p>be a probability-valued function of uncertain parameters (and
 integrated latent state as appropriate). We assume the action model is
-causal as established in Lesson 13. SOLBP or SOSPN can represent
+causal as established in Chapter 13. SOLBP or SOSPN can represent
 approximate means and covariances of queries; a full joint posterior
 simulation can estimate tails. These methods solve inference tasks. They
 do not choose how much risk a decision-maker should tolerate.</p>
@@ -1246,7 +1246,7 @@ on one-outcome predictions but differ on multi-outcome risk.</p>
 <p>A Beta posterior
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>∼</mo><mo>Beta</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">G\sim\operatorname{Beta}(a,b)</annotation></semantics></math>
 arises for a failure CPT row with conditionally IID Bernoulli
-observations (Lesson 2). Mean is
+observations (Chapter 2). Mean is
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">a/(a+b)</annotation></semantics></math>;
 variance is
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>b</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">[</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">ab/[(a+b)^2(a+b+1)]</annotation></semantics></math>.
@@ -1331,7 +1331,7 @@ resulting query distribution.</p>
 <h1>11. Decision risk across time and agents</h1>
 <section id="from-filtering-to-joint-scenario-cost" class="level2">
 <h2>11.1 From filtering to joint scenario cost</h2>
-<p>In Lesson 15, we drew a persistent parameter vector once per
+<p>In Chapter 15, we drew a persistent parameter vector once per
 posterior world and propagated states and process innovations along
 whole paths. Given trajectory
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Ξ</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn><mo>:</mo><mi>t</mi><mo>+</mo><mi>H</mi></mrow></msub><mo>,</mo><msub><mi>Y</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn><mo>:</mo><mi>t</mi><mo>+</mo><mi>H</mi></mrow></msub><mo>,</mo><mi>Θ</mi><mo>,</mo><mi>…</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Xi=(X_{t+1:t+H},Y_{t+1:t+H},\Theta,\ldots)</annotation></semantics></math>,
@@ -1380,7 +1380,7 @@ Another approach is to track extra risk-budget/state variables so that
 continuation decisions respect the original chance or tail commitment.
 The point is not that static CVaR is wrong: decide whether the
 requirement is ex ante total cost, time-consistent preferences, or a
-continuing reliability budget. Lesson 17 will formalize this connection
+continuing reliability budget. Chapter 17 will formalize this connection
 to dynamic programming.</p>
 </section>
 <section id="distributed-decision-making" class="level2">
@@ -1409,7 +1409,7 @@ if shared disturbances are structurally incompatible. Sharing full
 common scenario IDs or parameter samples preserves dependencies but
 costs bandwidth and compute; a decentralized factorization must justify
 which correlations and messages can be compressed. Reusing overlapping
-evidence as if independent causes double counting (Lesson 15) and can
+evidence as if independent causes double counting (Chapter 15) and can
 make the entire risk model overconfident.</p>
 </section>
 </section>
@@ -1436,7 +1436,7 @@ boundary mass; estimate uncertainty with independent replicated
 simulations, properly chosen bootstrap under tail regularity, or
 problem-specific bounds. Heavy tails or discrete quantile jumps may make
 standard asymptotic approximations unreliable. Importance sampling can
-oversample rare regimes and weight them back correctly (Lesson 9); check
+oversample rare regimes and weight them back correctly (Chapter 9); check
 weight concentration, support, proposal quality, and uncertainty of the
 resulting estimate. For predictive samples using MCMC parameter draws,
 dependence affects precision; use independent chains or
@@ -1444,7 +1444,7 @@ autocorrelation-aware diagnostics, not a naive scenario count.</p>
 <p>Use an independent test ensemble for policy comparison after
 optimization. The empirical optimum over many candidate actions can
 exploit simulation error (optimizer’s curse, analogous to empirical risk
-minimization in Lesson 11). Larger samples, held-out simulations and
+minimization in Chapter 11). Larger samples, held-out simulations and
 appropriately calibrated robust penalties help. Monitoring only the
 simulated world with parameters inferred from the same training data
 cannot prove accuracy in deployment.</p>
@@ -1716,7 +1716,7 @@ probabilities.</p></li>
 and derive sufficient scalar constraints using Cantelli. Contrast with a
 robust confidence ellipsoid, making clear which vector is
 uncertain.</p></li>
-<li><p>Use the result from Lesson 15 for drift uncertainty to show how a
+<li><p>Use the result from Chapter 15 for drift uncertainty to show how a
 plug-in state predictor can miscalibrate chance constraints beyond one
 step. Simulate coherent trajectories and compare per-horizon and
 ever-violation rates.</p></li>
@@ -1829,7 +1829,7 @@ contains all 24 cards for viewers without JavaScript.</p>
 <div class="panel flash-panel"><div class="control"><span id="flash-index">Card 1 of 24</span><output id="flash-mastered">0 mastered</output></div><progress id="flash-progress" value="0" max="24"></progress><button id="flash-card" class="flash-card" aria-label="Reveal flashcard answer"><span id="flash-side" class="type">Question</span><span id="flash-content">What is a risk functional?</span><span id="flash-hint">Click or press Enter to flip</span></button><div class="flash-grade" id="flash-grade" hidden><button id="flash-review" class="secondary">Needs review</button><button id="flash-known">Mastered</button></div><div class="actions between"><button id="flash-prev" class="secondary">← Previous</button><button id="flash-next" class="secondary">Next →</button></div></div><div class="panel" id="static-flashcards"><h3>Review flashcards without JavaScript</h3><p class="muted">Questions and answers are shown below. Collapse individual answers if your viewer supports disclosure controls.</p><details class="static-flash" open><summary>1. What is a risk functional?</summary><p>A mapping from a random loss under a specified law to a scalar criterion for decision-making; expectation is one example.</p></details><details class="static-flash" open><summary>2. Risk aversion versus ambiguity aversion?</summary><p>Risk aversion dislikes variability or tails under a given law. Ambiguity aversion accounts for uncertainty about which law is correct.</p></details><details class="static-flash" open><summary>3. What does Jensen&#x27;s inequality imply for concave increasing utility?</summary><p>E[u(Z)] ≤ u(E[Z]); the certainty-equivalent reward is no larger than expected reward.</p></details><details class="static-flash" open><summary>4. What is entropic risk for loss L?</summary><p>log E[exp(ηL)] / η for η&gt;0, when the moment exists. It approaches E[L] as η→0.</p></details><details class="static-flash" open><summary>5. What is VaR under upper-loss convention?</summary><p>The lower α-quantile of loss, inf{l : P(L≤l)≥α}.</p></details><details class="static-flash" open><summary>6. What is CVaR with atoms?</summary><p>The average of the worst 1−α probability mass, including only the required fraction of possible mass at VaR.</p></details><details class="static-flash" open><summary>7. Rockafellar–Uryasev variational identity?</summary><p>CVaRα(L) = minₜ [t + E(max(L−t,0))/(1−α)]. A minimizing threshold is a quantile.</p></details><details class="static-flash" open><summary>8. Four axioms of coherent risk?</summary><p>Monotonicity, translation equivariance, positive homogeneity, and subadditivity.</p></details><details class="static-flash" open><summary>9. Why does VaR fail subadditivity?</summary><p>Two individually rare losses may each have zero VaR but their aggregate can have a positive tail quantile.</p></details><details class="static-flash" open><summary>10. What is CVaR&#x27;s finite risk envelope?</summary><p>Worst expectation over q with sum(q)=1 and 0≤qᵢ≤pᵢ/(1−α). It reweights high losses.</p></details><details class="static-flash" open><summary>11. How do you turn scenario CVaR into an LP?</summary><p>Introduce t and nonnegative slacks sᵢ≥Lᵢ(a)−t; minimize t+Σpᵢsᵢ/(1−α) for affine losses.</p></details><details class="static-flash" open><summary>12. What is a chance constraint?</summary><p>P(g(a,Ξ)&gt;0)≤ε. It limits frequency, not how severe violations are.</p></details><details class="static-flash" open><summary>13. What is the Gaussian linear chance constraint?</summary><p>bᵀμ + Φ⁻¹(1−ε)√(bᵀΣb) ≤ c, for known Gaussian distribution and scalar linear constraint.</p></details><details class="static-flash" open><summary>14. What is the Cantelli margin?</summary><p>σ√((1−ε)/ε), a sufficient one-sided margin for known mean and variance without Gaussianity.</p></details><details class="static-flash" open><summary>15. How combine local violation budgets without independence?</summary><p>The union bound: Σ εᵢ ≤ ε suffices for system risk P(any violation)≤ε.</p></details><details class="static-flash" open><summary>16. What is nonanticipativity?</summary><p>Actions may depend only on information available when selected, not on future scenario revelations.</p></details><details class="static-flash" open><summary>17. Robust optimization versus DRO?</summary><p>Robust optimization protects against a set of realizations; DRO protects against a set of probability laws.</p></details><details class="static-flash" open><summary>18. What is a norm-ball robust margin?</summary><p>For ξ=μ+Az and ||z||ₚ≤r, add r||Aᵀb||q with dual exponent 1/p+1/q=1.</p></details><details class="static-flash" open><summary>19. How does TV-DRO change finite scenario probabilities?</summary><p>It can relocate up to δ probability mass, optimally from small losses toward the largest loss.</p></details><details class="static-flash" open><summary>20. How does Wasserstein differ from KL reweighting?</summary><p>Wasserstein can transport mass to new support points with distance cost; forward KL requires absolute continuity relative to its nominal law.</p></details><details class="static-flash" open><summary>21. Predictive reliability versus posterior assurance?</summary><p>E[G|d]≤ε versus P(G≤ε|d)≥1−β. G is a conditional failure probability with a posterior distribution.</p></details><details class="static-flash" open><summary>22. Why isn&#x27;t posterior mean/variance enough to compute exact tail risk?</summary><p>Different distributions can share moments but have different tails, quantiles, and event probabilities.</p></details><details class="static-flash" open><summary>23. How do you validate zero observed failures?</summary><p>For N independent representative trials of a fixed policy, the one-sided exact upper bound at confidence 1−β is 1−β^(1/N).</p></details><details class="static-flash" open><summary>24. Why can static CVaR be time-inconsistent?</summary><p>The unconditional worst tail and the conditional worst tail within a later information branch need not coincide; nested conditional risk defines a different dynamic criterion.</p></details></div>
 </section>
 <section id="summary" class="level1">
-<h1>16. Synthesis and the next lesson</h1>
+<h1>16. Synthesis and the next chapter</h1>
 <p>We began with a predictive distribution derived from our statistical
 and causal model. We then introduced preferences over that distribution,
 constraints controlling failures, and uncertainty about the distribution
@@ -1855,14 +1855,14 @@ coherent joint trajectories.</li>
 appropriate held-out trajectories, not just the accuracy of
 training-model predictions.</li>
 </ul>
-<p><strong>Next: Lesson 17 — Sequential Decision Theory: MDPs and
+<p><strong>Next: Chapter 17 — Sequential Decision Theory: MDPs and
 POMDPs.</strong> We will move from deciding once against a distribution
 of outcomes to choosing an entire policy based on information as it
 arrives. Expect Bellman equations, dynamic programming, state-action
 value functions, belief-state updates, value of information, and the
 foundations of multi-armed bandits and Monte Carlo tree search.</p>
 </section>
-<footer class="footer"><span>Statistics, Inference &amp; Statistical Learning · Standalone lesson</span><a href="#lesson-top">Back to top ↑</a></footer></main></div><script>"use strict";
+<footer class="footer"><span>Statistical Foundations of Intelligent Systems · Chapter 16</span><a href="#lesson-top">Back to top ↑</a></footer></main></div><script>"use strict";
 const byId = id => document.getElementById(id);
 const key = "statistics-course.lesson-16.v1";
 const defaults = () => ({problems:Array(6).fill(false),mastered:[],flashIndex:0,theme:null});
@@ -2122,7 +2122,7 @@ byId("flash-prev").addEventListener("click",()=>stepFlash(-1));byId("flash-next"
 byId("flash-review").addEventListener("click",()=>{state.mastered=state.mastered.filter(i=>i!==state.flashIndex);stepFlash(1);byId("flash-card").focus();});
 byId("flash-known").addEventListener("click",()=>{if(!state.mastered.includes(state.flashIndex))state.mastered.push(state.flashIndex);stepFlash(1);byId("flash-card").focus();});
 document.querySelectorAll(".problem-check").forEach(box=>box.addEventListener("change",()=>{state.problems[Number(box.dataset.index)]=box.checked;save();syncProgress();}));
-document.querySelectorAll(".reset-progress").forEach(b=>b.addEventListener("click",()=>{if(confirm("Reset all problem completion and flashcard mastery for Lesson 14?")){state.problems=Array(6).fill(false);state.mastered=[];state.flashIndex=0;flipped=false;save();renderFlash();}}));
+document.querySelectorAll(".reset-progress").forEach(b=>b.addEventListener("click",()=>{if(confirm("Reset all problem completion and flashcard mastery for Chapter 16?")){state.problems=Array(6).fill(false);state.mastered=[];state.flashIndex=0;flipped=false;save();renderFlash();}}));
 renderFlash();
 
 document.querySelectorAll(".mobile-nav .toc a").forEach(a=>a.addEventListener("click",()=>{document.querySelector(".mobile-nav details").open=false;}));

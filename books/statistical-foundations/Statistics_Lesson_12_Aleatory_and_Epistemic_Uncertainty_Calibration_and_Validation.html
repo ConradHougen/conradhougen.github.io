@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Graduate uncertainty quantification: aleatory and epistemic uncertainty, calibration, proper scores, prediction intervals, conformal prediction, SBC and second-order Bayesian network validation."><title>Lesson 12 — Aleatory and Epistemic Uncertainty, Calibration and Validation</title><style>:root {
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Graduate uncertainty quantification: aleatory and epistemic uncertainty, calibration, proper scores, prediction intervals, conformal prediction, SBC and second-order Bayesian network validation."><title>Chapter 12 — Aleatory and Epistemic Uncertainty, Calibration and Validation</title><style>:root {
   color-scheme: light;
   --bg:#f5f6f8;--paper:#fff;--ink:#15212c;--muted:#526575;--line:#dce3e9;--soft:#edf2f4;
   --accent:#12645f;--accent-soft:#e7f4f1;--blue:#2963ad;--blue-soft:#edf4fd;
@@ -173,9 +173,9 @@ html:not([data-interactive="ready"]) .lab-controls input{pointer-events:none;opa
 @media(max-width:650px){.metrics.three{grid-template-columns:1fr}.metrics.three strong{font-size:22px}}
 @media(max-width:460px){.partition-part strong{font-size:12px}.partition-part{padding:9px 5px}.metrics.three strong{font-size:16px}}
 
-</style></head><body><div class="shell"><aside class="sidebar"><div class="brand"><span class="mark" aria-hidden="true">Σ</span><div><strong>Statistics, Inference &amp; Learning</strong><small>Module 3 · Lesson 12 of 21</small></div></div>
-<div class="side-progress"><div class="control"><span>Problems</span><output id="side-problem-count">0 / 6</output></div><progress id="side-problem-progress" max="6" value="0"></progress><div class="control"><span>Flashcards</span><output id="side-flash-count">0 / 24</output></div><progress id="side-flash-progress" max="24" value="0"></progress><p class="muted storage-status">Progress tracking requires JavaScript.</p></div><span class="toc-label">Contents</span><nav class="toc" aria-label="Lesson sections"><a href="#resources"><span>01</span>Objectives &amp; resources</a><a href="#taxonomy"><span>02</span>Uncertainty taxonomy</a><a href="#variance"><span>03</span>Total variance &amp; covariance</a><a href="#categorical"><span>04</span>Categorical uncertainty</a><a href="#reliability"><span>05</span>Reliability &amp; calibration</a><a href="#scoring"><span>06</span>Proper scoring rules</a><a href="#continuous"><span>07</span>PIT, coverage &amp; sharpness</a><a href="#recalibration"><span>08</span>Recalibration</a><a href="#conformal"><span>09</span>Conformal prediction</a><a href="#sbc"><span>10</span>Simulation-based calibration</a><a href="#shift"><span>11</span>Distribution shift</a><a href="#application"><span>12</span>SOBN validation &amp; decisions</a><a href="#workflow"><span>13</span>Validation workflow</a><a href="#problems"><span>14</span>Problem set</a><a href="#flashcards"><span>15</span>Flashcards</a><a href="#summary"><span>16</span>Summary &amp; next lesson</a></nav><div class="side-actions"><button class="secondary theme-toggle">Dark mode</button><button class="secondary reset-progress">Reset progress</button></div></aside>
-<div class="mobile-nav"><div class="mobile-bar"><details><summary>Lesson 12 · Contents</summary><nav class="toc" aria-label="Lesson sections"><a href="#resources"><span>01</span>Objectives &amp; resources</a><a href="#taxonomy"><span>02</span>Uncertainty taxonomy</a><a href="#variance"><span>03</span>Total variance &amp; covariance</a><a href="#categorical"><span>04</span>Categorical uncertainty</a><a href="#reliability"><span>05</span>Reliability &amp; calibration</a><a href="#scoring"><span>06</span>Proper scoring rules</a><a href="#continuous"><span>07</span>PIT, coverage &amp; sharpness</a><a href="#recalibration"><span>08</span>Recalibration</a><a href="#conformal"><span>09</span>Conformal prediction</a><a href="#sbc"><span>10</span>Simulation-based calibration</a><a href="#shift"><span>11</span>Distribution shift</a><a href="#application"><span>12</span>SOBN validation &amp; decisions</a><a href="#workflow"><span>13</span>Validation workflow</a><a href="#problems"><span>14</span>Problem set</a><a href="#flashcards"><span>15</span>Flashcards</a><a href="#summary"><span>16</span>Summary &amp; next lesson</a></nav><div class="side-actions"><button class="secondary reset-progress">Reset progress</button></div><p class="muted storage-status">Progress tracking requires JavaScript.</p></details><button class="secondary theme-toggle">Dark mode</button></div></div><main id="lesson-top"><header class="hero"><div class="eyebrow">Module 3 · Statistical learning and decision theory</div><h1>Aleatory and Epistemic Uncertainty, Calibration and Validation</h1><div class="meta"><span>Lesson 12 of 21</span><span>Graduate level</span><span>130–160 min lesson</span><span>120–150 min exercises</span></div><p>Separate outcome noise from parameter uncertainty using total variance, entropy and shared posterior dependence. Understand what predictive calibration can and cannot identify.</p><p>Learn proper scores, predictive coverage, conformal prediction and simulation-based calibration; apply them to validating uncertain CPTs, second-order message passing and distributed decisions.</p></header><p id="static-preview-notice" class="no-script">Static preview: the text, equations, and plots show their default values. If sliders and progress tracking do not respond, use a JavaScript-capable browser or HTML viewer. Flashcards have a text-only fallback.</p><section id="resources" class="level1">
+</style></head><body><div class="shell"><aside class="sidebar"><div class="brand"><span class="mark" aria-hidden="true">Σ</span><div><strong>Statistical Foundations of Intelligent Systems</strong><small>Part 3 · Chapter 12 of 21</small></div></div>
+<div class="side-progress"><div class="control"><span>Problems</span><output id="side-problem-count">0 / 6</output></div><progress id="side-problem-progress" max="6" value="0"></progress><div class="control"><span>Flashcards</span><output id="side-flash-count">0 / 24</output></div><progress id="side-flash-progress" max="24" value="0"></progress><p class="muted storage-status">Progress tracking requires JavaScript.</p></div><span class="toc-label">Contents</span><nav class="toc" aria-label="Chapter sections"><a href="#resources"><span>01</span>Objectives &amp; resources</a><a href="#taxonomy"><span>02</span>Uncertainty taxonomy</a><a href="#variance"><span>03</span>Total variance &amp; covariance</a><a href="#categorical"><span>04</span>Categorical uncertainty</a><a href="#reliability"><span>05</span>Reliability &amp; calibration</a><a href="#scoring"><span>06</span>Proper scoring rules</a><a href="#continuous"><span>07</span>PIT, coverage &amp; sharpness</a><a href="#recalibration"><span>08</span>Recalibration</a><a href="#conformal"><span>09</span>Conformal prediction</a><a href="#sbc"><span>10</span>Simulation-based calibration</a><a href="#shift"><span>11</span>Distribution shift</a><a href="#application"><span>12</span>SOBN validation &amp; decisions</a><a href="#workflow"><span>13</span>Validation workflow</a><a href="#problems"><span>14</span>Problem set</a><a href="#flashcards"><span>15</span>Flashcards</a><a href="#summary"><span>16</span>Summary &amp; next chapter</a></nav><div class="side-actions"><button class="secondary theme-toggle">Dark mode</button><button class="secondary reset-progress">Reset progress</button></div></aside>
+<div class="mobile-nav"><div class="mobile-bar"><details><summary>Chapter 12 · Contents</summary><nav class="toc" aria-label="Chapter sections"><a href="#resources"><span>01</span>Objectives &amp; resources</a><a href="#taxonomy"><span>02</span>Uncertainty taxonomy</a><a href="#variance"><span>03</span>Total variance &amp; covariance</a><a href="#categorical"><span>04</span>Categorical uncertainty</a><a href="#reliability"><span>05</span>Reliability &amp; calibration</a><a href="#scoring"><span>06</span>Proper scoring rules</a><a href="#continuous"><span>07</span>PIT, coverage &amp; sharpness</a><a href="#recalibration"><span>08</span>Recalibration</a><a href="#conformal"><span>09</span>Conformal prediction</a><a href="#sbc"><span>10</span>Simulation-based calibration</a><a href="#shift"><span>11</span>Distribution shift</a><a href="#application"><span>12</span>SOBN validation &amp; decisions</a><a href="#workflow"><span>13</span>Validation workflow</a><a href="#problems"><span>14</span>Problem set</a><a href="#flashcards"><span>15</span>Flashcards</a><a href="#summary"><span>16</span>Summary &amp; next chapter</a></nav><div class="side-actions"><button class="secondary reset-progress">Reset progress</button></div><p class="muted storage-status">Progress tracking requires JavaScript.</p></details><button class="secondary theme-toggle">Dark mode</button></div></div><main id="lesson-top"><header class="hero"><div class="eyebrow">Part 3 · Statistical learning and decision theory</div><h1>Aleatory and Epistemic Uncertainty, Calibration and Validation</h1><div class="meta"><span>Chapter 12 of 21</span><span>Graduate level</span><span>130–160 min reading</span><span>120–150 min exercises</span></div><p>Separate outcome noise from parameter uncertainty using total variance, entropy and shared posterior dependence. Understand what predictive calibration can and cannot identify.</p><p>Learn proper scores, predictive coverage, conformal prediction and simulation-based calibration; apply them to validating uncertain CPTs, second-order message passing and distributed decisions.</p></header><p id="static-preview-notice" class="no-script">Static preview: the text, equations, and plots show their default values. If sliders and progress tracking do not respond, use a JavaScript-capable browser or HTML viewer. Flashcards have a text-only fallback.</p><section id="resources" class="level1">
 <h1>1. Learning objectives and resources</h1>
 <p>A model can predict the correct average probability and still have
 the wrong uncertainty about that probability. A confidence interval can
@@ -183,7 +183,7 @@ have excellent coverage across repeated experiments but be too wide to
 be useful in any one decision. A Bayesian sampler can be mathematically
 correct for its target and nevertheless produce an inaccurate predictive
 distribution because its likelihood is misspecified.</p>
-<p>These are distinct failures. In this lesson, we will separate them
+<p>These are distinct failures. In this chapter, we will separate them
 and develop practical tests.</p>
 <p>By the end, you should be able to:</p>
 <ul>
@@ -225,7 +225,7 @@ decisions.</li>
 <article class="resource"><span class="type">Bayesian validation · Talts et al. (2018)</span><h3>Validating Bayesian Inference Algorithms with Simulation-Based Calibration</h3><p>Essential for testing EM/Laplace approximations, SGLD or other posterior samplers against simulated prior-predictive experiments. The Stan guide works through rank-based validation.</p><div class="actions"><a class="primary-link" href="https://arxiv.org/abs/1804.06788" target="_blank" rel="noopener noreferrer">Read paper ↗</a><a href="https://mc-stan.org/docs/stan-users-guide/simulation-based-calibration.html" target="_blank" rel="noopener noreferrer">Stan SBC guide ↗</a></div></article>
 <article class="resource"><span class="type">Deployment stress test · Ovadia et al. (2019)</span><h3>Can you trust your model's uncertainty? Evaluating predictive uncertainty under dataset shift</h3><p>A benchmark illustrating how calibration and uncertainty can deteriorate under shift. Read before the second-order BN validation workflow.</p><div class="actions"><a class="primary-link" href="https://proceedings.neurips.cc/paper/2019/hash/8558cb408c1d76621371888657d2eb1d-Abstract.html" target="_blank" rel="noopener noreferrer">Read paper ↗</a></div></article>
 </div>
-<p>Seven interactive laboratories are included. The mathematical lesson,
+<p>Seven interactive laboratories are included. The mathematical chapter,
 embedded plots and controls run offline. External links require
 internet. The lab defaults are rendered in advance for viewers where
 JavaScript is disabled.</p>
@@ -256,7 +256,7 @@ variables or process noise are not included in the parameter/state of
 conditioning. If the evidence carries no information about
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Θ</mi><annotation encoding="application/x-tex">\Theta</annotation></semantics></math>
 beyond the training data, its conditional posterior is unchanged;
-otherwise we must update or reweight it (Lesson 7).</p>
+otherwise we must update or reweight it (Chapter 7).</p>
 <p>There are at least three distinct sources of uncertainty or error in
 this pipeline:</p>
 <div class="table-scroll"><table>
@@ -332,7 +332,7 @@ parameter can be epistemically uncertain while the actual new noise draw
 is conditionally aleatory. More data about a static parameter may shrink
 its posterior in an identifiable, correctly specified model, but more
 weakly informative or biased data need not do so correctly.</p>
-<p>A useful convention throughout this lesson is:</p>
+<p>A useful convention throughout this chapter is:</p>
 <ul>
 <li>Let
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>
@@ -376,7 +376,7 @@ of a fixed parameter given the observed dataset.</p>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Θ</mi><mo>∣</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\pi(\Theta\mid d)</annotation></semantics></math>
 is a conditional law, so its variance can be propagated directly through
 the model’s probabilities. The Bernstein–von Mises/Laplace connections
-discussed in Lesson 5 explain when inverse observed information and
+discussed in Chapter 5 explain when inverse observed information and
 posterior covariance may be approximately similar (regular,
 identifiable, sufficiently informative local models). Weak
 identification, simplex boundaries, nonregular mixtures, informative
@@ -450,7 +450,7 @@ and observe
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
 measurements with sample mean
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>y</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar y</annotation></semantics></math>.
-As derived in Lesson 7,</p>
+As derived in Chapter 7,</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>n</mi></msub><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>τ</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup><mo>+</mo><mi>n</mi><mi>/</mi><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>m</mi><mi>n</mi></msub><mo>=</mo><msub><mi>v</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>m</mi><mn>0</mn></msub><mi>/</mi><msup><mi>τ</mi><mn>2</mn></msup><mo>+</mo><mi>n</mi><mover><mi>y</mi><mo accent="true">‾</mo></mover><mi>/</mi><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">v_n=(\tau^{-2}+n/\sigma^2)^{-1},\qquad
 m_n=v_n(m_0/\tau^2+n\bar y/\sigma^2).</annotation></semantics></math></p>
 <p>Thus
@@ -1239,7 +1239,7 @@ small, and can create tied scores.</p>
 predictions, not the same training outcomes used to optimize the base
 model without accounting for selection. Then assess the complete
 calibrated predictor on data not used to select the method or
-parameters. This is the Lesson 11 model-selection issue again.</p>
+parameters. This is the Chapter 11 model-selection issue again.</p>
 </section>
 <section id="calibration-ranking-and-action-loss" class="level2">
 <h2>8.2 Calibration, ranking and action loss</h2>
@@ -1250,7 +1250,7 @@ ROC curve and differ dramatically in Brier/log loss or reliability.
 Conversely, a calibrator that improves reliability might degrade
 sharpness or ranking if it uses non-monotone or coarse mappings.</p>
 <p>A correct conditional probability for the decision event supports
-cost-sensitive action thresholds from Lesson 10. But calibration
+cost-sensitive action thresholds from Chapter 10. But calibration
 <strong>conditional on forecast alone</strong> does not imply
 calibration conditional on costs or all information used to select
 actions. If the loss/cost threshold varies with a feature
@@ -1655,7 +1655,7 @@ gives</p>
 R_{\mathrm{te}}(h)=E_{\mathrm{tr}}[w(X)L(h(X),Y)].
 </annotation></semantics></math></p>
 <p>This is the same change-of-measure logic as importance sampling
-(Lesson 9). It needs support overlap, an appropriate conditional
+(Chapter 9). It needs support overlap, an appropriate conditional
 invariance assumption, and manageable weight variance. Estimating the
 ratio introduces additional uncertainty. Even calibration of a score
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Q=h(X)</annotation></semantics></math>
@@ -1690,7 +1690,7 @@ censored, selected by a previous decision, or share information with
 another agent. A policy that only receives labels for actions it chose
 cannot generally validate counterfactual predictions for unchosen
 actions from those labels alone. Conditioning on an action is not
-automatically the same as intervening on it. Lesson 13 will formalize
+automatically the same as intervening on it. Chapter 13 will formalize
 this with causal graphical models.</p>
 <p>Monitor predictive scores, group-conditional reliability, tail
 coverage, input support, and changes in realized decision losses. Use
@@ -1706,7 +1706,7 @@ established.</p>
 <h1>12. Research connection: validating second-order Bayesian network
 decisions</h1>
 <p>This section revisits the incomplete-data two-row CPT benchmark from
-Lessons 8–9. The important distinction is between calibrating the
+Chapters 8–9. The important distinction is between calibrating the
 probability of a realized event and validating the uncertainty in that
 probability.</p>
 <section id="a-shared-posterior-is-not-independent-posterior-noise"
@@ -1716,7 +1716,7 @@ class="level2">
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>p</mi><mn>0</mn></msub><mo>,</mo><msub><mi>p</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\theta=(p_0,p_1)</annotation></semantics></math>
 in two equally weighted latent regimes. The query is</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>p</mi><mn>0</mn></msub><mo>+</mo><msub><mi>p</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">q(\theta)=\tfrac12(p_0+p_1).</annotation></semantics></math></p>
-<p>The numerical posterior reference from Lesson 9 had approximately</p>
+<p>The numerical posterior reference from Chapter 9 had approximately</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>Θ</mi><mo>∣</mo><mi>D</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0.287544</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0.787380</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mo>Cov</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>Θ</mi><mo>∣</mo><mi>D</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0.00700216</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>0.00139264</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>0.00139264</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0.00511561</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
 E[\Theta\mid D]=
 \begin{bmatrix}0.287544\\0.787380\end{bmatrix},
@@ -1968,7 +1968,7 @@ experiments. When multiple agents share uncertain parameters, evaluating
 joint losses using independently sampled parameter sets for each agent
 erases the dependence that the shared posterior is intended to
 represent.</p>
-<p>Connect this back to Lesson 10: posterior means can suffice for some
+<p>Connect this back to Chapter 10: posterior means can suffice for some
 expected-loss decisions, but nonlinear joint loss, risk constraints,
 adaptive information acquisition, and confidence about the optimal
 action can depend on the posterior’s shape and correlations.</p>
@@ -2271,7 +2271,7 @@ idea and the relevant conditioning assumptions without looking.</p>
 <div class="panel flash-panel"><div class="control"><span id="flash-index">Card 1 of 24</span><output id="flash-mastered">0 mastered</output></div><progress id="flash-progress" value="0" max="24"></progress><button id="flash-card" class="flash-card" aria-label="Reveal flashcard answer"><span id="flash-side" class="type">Question</span><span id="flash-content">What is aleatory uncertainty?</span><span id="flash-hint">Click or press Enter to flip</span></button><div class="flash-grade" id="flash-grade" hidden><button id="flash-review" class="secondary">Needs review</button><button id="flash-known">Mastered</button></div><div class="actions between"><button id="flash-prev" class="secondary">← Previous</button><button id="flash-next" class="secondary">Next →</button></div></div><div class="panel" id="static-flashcards"><h3>Review flashcards without JavaScript</h3><p class="muted">Questions and answers are shown below. Collapse individual answers if your viewer supports disclosure controls.</p><details class="static-flash" open><summary>1. What is aleatory uncertainty?</summary><p>Variation of outcomes conditional on a specified model, parameters and information. It is not necessarily irreducible under additional observations.</p></details><details class="static-flash" open><summary>2. What is epistemic uncertainty?</summary><p>Uncertainty about unknown model quantities conditional on the information available; often reducible by relevant data, subject to the model and identifiability.</p></details><details class="static-flash" open><summary>3. State total variance.</summary><p>Var(Y|D) = E[Var(Y|Θ,D)|D] + Var(E[Y|Θ,D]|D). The components are expected conditional variation and variation of conditional mean.</p></details><details class="static-flash" open><summary>4. State total covariance for an outcome vector.</summary><p>Cov(Y|D) = E[Cov(Y|Θ,D)|D] + Cov(E[Y|Θ,D]|D). Both terms are positive semidefinite.</p></details><details class="static-flash" open><summary>5. What is the linear Gaussian predictive covariance?</summary><p>If Θ|D ∼ N(m,V), Y=AΘ+ε, ε∼N(0,R) independent, then Cov(Y|D)=AVAᵀ+R.</p></details><details class="static-flash" open><summary>6. Why does a shared parameter induce predictive dependence?</summary><p>Even if Y₁,Y₂ are independent given Θ, their conditional means can co-vary over Θ. Their marginal predictive covariance includes that covariance.</p></details><details class="static-flash" open><summary>7. What is Beta posterior epistemic variance?</summary><p>For Beta(μκ,(1−μ)κ), Var(Θ)=μ(1−μ)/(κ+1). Expected Bernoulli noise is μ(1−μ)κ/(κ+1).</p></details><details class="static-flash" open><summary>8. Can single-event calibration identify the Beta concentration?</summary><p>No. One binary outcome has Bernoulli predictive law with mean μ regardless of concentration κ. Joint predictions can differ.</p></details><details class="static-flash" open><summary>9. State categorical entropy decomposition.</summary><p>H(Y|D)=E[H(Y|Θ,D)|D]+I(Y;Θ|D). The mutual information is the reduction of outcome uncertainty from knowing Θ.</p></details><details class="static-flash" open><summary>10. Define binary probability calibration.</summary><p>E[Y|Q=q]=q (almost surely over reported scores Q). Calibration by input or subgroup is a stronger or different condition.</p></details><details class="static-flash" open><summary>11. Why does the constant prevalence forecast calibrate?</summary><p>Its only score equals the unconditional event frequency. It can provide no discrimination between regimes.</p></details><details class="static-flash" open><summary>12. What is ECE?</summary><p>A weighted average of absolute differences between observed event rates and mean forecast scores in bins. It depends on binning and validation sample size.</p></details><details class="static-flash" open><summary>13. Define a strictly proper loss.</summary><p>Expected loss under the true law is uniquely minimized by reporting that law, within the permitted reporting class.</p></details><details class="static-flash" open><summary>14. Why is log loss proper?</summary><p>Expected negative log probability equals entropy of the true law plus KL divergence from truth to the forecast.</p></details><details class="static-flash" open><summary>15. State the Brier decomposition.</summary><p>BS = reliability − resolution + uncertainty. Reliability penalizes miscalibration; resolution rewards separating regimes with different event rates.</p></details><details class="static-flash" open><summary>16. What does sharpness mean?</summary><p>Concentration of the predictive distribution, independent of the realized value. Prefer sharp forecasts subject to calibration.</p></details><details class="static-flash" open><summary>17. What is PIT?</summary><p>U=F(Y), using the forecast CDF F. It is Uniform(0,1) for a correct continuous conditional predictive law; uniformity alone is weaker than correctness.</p></details><details class="static-flash" open><summary>18. How do predictive and credible intervals differ?</summary><p>Predictive intervals target a future outcome and include outcome noise; credible intervals target a posterior quantity such as a parameter.</p></details><details class="static-flash" open><summary>19. What does split conformal guarantee?</summary><p>Marginal target coverage at least 1−α under exchangeability of calibration/test scores, with proper quantile rank correction and independently trained predictor.</p></details><details class="static-flash" open><summary>20. How does SBC work?</summary><p>Draw truth from prior, data from model, infer posterior, rank truth among posterior draws. Under exact independent posterior sampling the rank is discrete uniform.</p></details><details class="static-flash" open><summary>21. What does SBC not establish?</summary><p>That the assumed generative model is correct in real deployment. It primarily checks computational self-consistency under that model.</p></details><details class="static-flash" open><summary>22. What are posterior predictive checks?</summary><p>Compare summaries of observed data with replicated data simulated under the fitted posterior predictive, to criticize model adequacy.</p></details><details class="static-flash" open><summary>23. How does distribution shift affect calibration?</summary><p>Source calibration need not survive target shift; even covariate shift alters within-score mixture unless stronger conditional correctness holds.</p></details><details class="static-flash" open><summary>24. How should SOBN uncertainty be validated?</summary><p>Validate estimator/posterior, covariance and joint queries, message-passing approximation and decision performance separately, preserving shared-parameter dependence.</p></details></div>
 </section>
 <section id="summary" class="level1">
-<h1>16. Lesson synthesis and what comes next</h1>
+<h1>16. Chapter synthesis and what comes next</h1>
 <ul>
 <li>Total variance separates expected conditional outcome variation from
 variation of the conditional mean. Entropy and mutual information offer
@@ -2297,13 +2297,13 @@ message passing, and downstream decision rules separately. Preserve
 shared posterior correlations and check the actual decision-relevant
 joint law.</li>
 </ul>
-<p><strong>Next: Lesson 13 — Probabilistic Graphical Models and Causal
-Inference.</strong> We will transition into Module 4: factorization,
+<p><strong>Next: Chapter 13 — Probabilistic Graphical Models and Causal
+Inference.</strong> We will transition into Part 4: factorization,
 conditional independence, d-separation, factor graphs and message
 passing, causal interventions versus observational conditioning, and
 their implications for learning uncertain decision models.</p>
 </section>
-<footer class="footer"><span>Statistics, Inference &amp; Statistical Learning · Standalone lesson</span><a href="#lesson-top">Back to top ↑</a></footer></main></div><script>"use strict";
+<footer class="footer"><span>Statistical Foundations of Intelligent Systems · Chapter 12</span><a href="#lesson-top">Back to top ↑</a></footer></main></div><script>"use strict";
 const byId = id => document.getElementById(id);
 const key = "statistics-course.lesson-12.v1";
 const defaults = () => ({problems:Array(6).fill(false),mastered:[],flashIndex:0,theme:null});
@@ -2503,7 +2503,7 @@ byId("flash-prev").addEventListener("click",()=>stepFlash(-1));byId("flash-next"
 byId("flash-review").addEventListener("click",()=>{state.mastered=state.mastered.filter(i=>i!==state.flashIndex);stepFlash(1);byId("flash-card").focus();});
 byId("flash-known").addEventListener("click",()=>{if(!state.mastered.includes(state.flashIndex))state.mastered.push(state.flashIndex);stepFlash(1);byId("flash-card").focus();});
 document.querySelectorAll(".problem-check").forEach(box=>box.addEventListener("change",()=>{state.problems[Number(box.dataset.index)]=box.checked;save();syncProgress();}));
-document.querySelectorAll(".reset-progress").forEach(b=>b.addEventListener("click",()=>{if(confirm("Reset all problem completion and flashcard mastery for Lesson 12?")){state.problems=Array(6).fill(false);state.mastered=[];state.flashIndex=0;flipped=false;save();renderFlash();}}));
+document.querySelectorAll(".reset-progress").forEach(b=>b.addEventListener("click",()=>{if(confirm("Reset all problem completion and flashcard mastery for Chapter 12?")){state.problems=Array(6).fill(false);state.mastered=[];state.flashIndex=0;flipped=false;save();renderFlash();}}));
 renderFlash();
 
 document.querySelectorAll(".mobile-nav .toc a").forEach(a=>a.addEventListener("click",()=>{document.querySelector(".mobile-nav details").open=false;}));

@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Graduate stochastic and contextual bandits: regret, UCB, Thompson sampling, optimal Bayesian learning, structured rewards, offline evaluation and distribution shift."><title>Lesson 18 — Multi-Armed Bandits</title><style>:root {
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Graduate stochastic and contextual bandits: regret, UCB, Thompson sampling, optimal Bayesian learning, structured rewards, offline evaluation and distribution shift."><title>Chapter 18 — Multi-Armed Bandits</title><style>:root {
   color-scheme: light;
   --bg:#f5f6f8;--paper:#fff;--ink:#15212c;--muted:#526575;--line:#dce3e9;--soft:#edf2f4;
   --accent:#12645f;--accent-soft:#e7f4f1;--blue:#2963ad;--blue-soft:#edf4fd;
@@ -173,9 +173,9 @@ html:not([data-interactive="ready"]) .lab-controls input{pointer-events:none;opa
 @media(max-width:650px){.metrics.three{grid-template-columns:1fr}.metrics.three strong{font-size:22px}}
 @media(max-width:460px){.partition-part strong{font-size:12px}.partition-part{padding:9px 5px}.metrics.three strong{font-size:16px}}
 
-</style></head><body><div class="shell"><aside class="sidebar"><div class="brand"><span class="mark" aria-hidden="true">Σ</span><div><strong>Statistics, Inference &amp; Learning</strong><small>Module 5 · Lesson 18 of 21</small></div></div>
-<div class="side-progress"><div class="control"><span>Problems</span><output id="side-problem-count">0 / 6</output></div><progress id="side-problem-progress" max="6" value="0"></progress><div class="control"><span>Flashcards</span><output id="side-flash-count">0 / 24</output></div><progress id="side-flash-progress" max="24" value="0"></progress><p class="muted storage-status">Progress tracking requires JavaScript.</p></div><span class="toc-label">Contents</span><nav class="toc" aria-label="Lesson sections"><a href="#resources"><span>01</span>Objectives &amp; resources</a><a href="#worldview"><span>02</span>Bandit information flow</a><a href="#regret"><span>03</span>Regret &amp; benchmarks</a><a href="#baselines"><span>04</span>Greedy &amp; exploration</a><a href="#ucb"><span>05</span>Upper confidence bounds</a><a href="#thompson"><span>06</span>Thompson sampling</a><a href="#compare"><span>07</span>Compare algorithms</a><a href="#bayes-optimal"><span>08</span>Bayes-optimal planning</a><a href="#context"><span>09</span>Contextual &amp; linear bandits</a><a href="#structured"><span>10</span>Structured posterior sampling</a><a href="#evaluation"><span>11</span>Offline evaluation</a><a href="#extensions"><span>12</span>Nonstationary &amp; distributed</a><a href="#workflow"><span>13</span>Mental map</a><a href="#problems"><span>14</span>Problem set</a><a href="#flashcards"><span>15</span>Flashcards</a><a href="#summary"><span>16</span>Summary &amp; next lesson</a></nav><div class="side-actions"><button class="secondary theme-toggle">Dark mode</button><button class="secondary reset-progress">Reset progress</button></div></aside>
-<div class="mobile-nav"><div class="mobile-bar"><details><summary>Lesson 18 · Contents</summary><nav class="toc" aria-label="Lesson sections"><a href="#resources"><span>01</span>Objectives &amp; resources</a><a href="#worldview"><span>02</span>Bandit information flow</a><a href="#regret"><span>03</span>Regret &amp; benchmarks</a><a href="#baselines"><span>04</span>Greedy &amp; exploration</a><a href="#ucb"><span>05</span>Upper confidence bounds</a><a href="#thompson"><span>06</span>Thompson sampling</a><a href="#compare"><span>07</span>Compare algorithms</a><a href="#bayes-optimal"><span>08</span>Bayes-optimal planning</a><a href="#context"><span>09</span>Contextual &amp; linear bandits</a><a href="#structured"><span>10</span>Structured posterior sampling</a><a href="#evaluation"><span>11</span>Offline evaluation</a><a href="#extensions"><span>12</span>Nonstationary &amp; distributed</a><a href="#workflow"><span>13</span>Mental map</a><a href="#problems"><span>14</span>Problem set</a><a href="#flashcards"><span>15</span>Flashcards</a><a href="#summary"><span>16</span>Summary &amp; next lesson</a></nav><div class="side-actions"><button class="secondary reset-progress">Reset progress</button></div><p class="muted storage-status">Progress tracking requires JavaScript.</p></details><button class="secondary theme-toggle">Dark mode</button></div></div><main id="lesson-top"><header class="hero"><div class="eyebrow">Module 5 · Advanced decision-making</div><h1>Multi-Armed Bandits</h1><div class="meta"><span>Lesson 18 of 21</span><span>Graduate level</span><span>150–190 min lesson</span><span>150–180 min exercises</span></div><p>Learn uncertain rewards while making sequential decisions: when to explore and when to exploit.</p><p>Derive confidence-based optimism, posterior probability matching, contextual bandits and regret; connect structured posterior inference to resource selection.</p></header><p id="static-preview-notice" class="no-script">Static preview: the text, equations, and plots show their default values. If sliders and progress tracking do not respond, use a JavaScript-capable browser or HTML viewer. Flashcards have a text-only fallback.</p><section id="resources" class="level1">
+</style></head><body><div class="shell"><aside class="sidebar"><div class="brand"><span class="mark" aria-hidden="true">Σ</span><div><strong>Statistical Foundations of Intelligent Systems</strong><small>Part 5 · Chapter 18 of 21</small></div></div>
+<div class="side-progress"><div class="control"><span>Problems</span><output id="side-problem-count">0 / 6</output></div><progress id="side-problem-progress" max="6" value="0"></progress><div class="control"><span>Flashcards</span><output id="side-flash-count">0 / 24</output></div><progress id="side-flash-progress" max="24" value="0"></progress><p class="muted storage-status">Progress tracking requires JavaScript.</p></div><span class="toc-label">Contents</span><nav class="toc" aria-label="Chapter sections"><a href="#resources"><span>01</span>Objectives &amp; resources</a><a href="#worldview"><span>02</span>Bandit information flow</a><a href="#regret"><span>03</span>Regret &amp; benchmarks</a><a href="#baselines"><span>04</span>Greedy &amp; exploration</a><a href="#ucb"><span>05</span>Upper confidence bounds</a><a href="#thompson"><span>06</span>Thompson sampling</a><a href="#compare"><span>07</span>Compare algorithms</a><a href="#bayes-optimal"><span>08</span>Bayes-optimal planning</a><a href="#context"><span>09</span>Contextual &amp; linear bandits</a><a href="#structured"><span>10</span>Structured posterior sampling</a><a href="#evaluation"><span>11</span>Offline evaluation</a><a href="#extensions"><span>12</span>Nonstationary &amp; distributed</a><a href="#workflow"><span>13</span>Mental map</a><a href="#problems"><span>14</span>Problem set</a><a href="#flashcards"><span>15</span>Flashcards</a><a href="#summary"><span>16</span>Summary &amp; next chapter</a></nav><div class="side-actions"><button class="secondary theme-toggle">Dark mode</button><button class="secondary reset-progress">Reset progress</button></div></aside>
+<div class="mobile-nav"><div class="mobile-bar"><details><summary>Chapter 18 · Contents</summary><nav class="toc" aria-label="Chapter sections"><a href="#resources"><span>01</span>Objectives &amp; resources</a><a href="#worldview"><span>02</span>Bandit information flow</a><a href="#regret"><span>03</span>Regret &amp; benchmarks</a><a href="#baselines"><span>04</span>Greedy &amp; exploration</a><a href="#ucb"><span>05</span>Upper confidence bounds</a><a href="#thompson"><span>06</span>Thompson sampling</a><a href="#compare"><span>07</span>Compare algorithms</a><a href="#bayes-optimal"><span>08</span>Bayes-optimal planning</a><a href="#context"><span>09</span>Contextual &amp; linear bandits</a><a href="#structured"><span>10</span>Structured posterior sampling</a><a href="#evaluation"><span>11</span>Offline evaluation</a><a href="#extensions"><span>12</span>Nonstationary &amp; distributed</a><a href="#workflow"><span>13</span>Mental map</a><a href="#problems"><span>14</span>Problem set</a><a href="#flashcards"><span>15</span>Flashcards</a><a href="#summary"><span>16</span>Summary &amp; next chapter</a></nav><div class="side-actions"><button class="secondary reset-progress">Reset progress</button></div><p class="muted storage-status">Progress tracking requires JavaScript.</p></details><button class="secondary theme-toggle">Dark mode</button></div></div><main id="lesson-top"><header class="hero"><div class="eyebrow">Part 5 · Advanced decision-making</div><h1>Multi-Armed Bandits</h1><div class="meta"><span>Chapter 18 of 21</span><span>Graduate level</span><span>150–190 min reading</span><span>150–180 min exercises</span></div><p>Learn uncertain rewards while making sequential decisions: when to explore and when to exploit.</p><p>Derive confidence-based optimism, posterior probability matching, contextual bandits and regret; connect structured posterior inference to resource selection.</p></header><p id="static-preview-notice" class="no-script">Static preview: the text, equations, and plots show their default values. If sliders and progress tracking do not respond, use a JavaScript-capable browser or HTML viewer. Flashcards have a text-only fallback.</p><section id="resources" class="level1">
 <h1>1. Objectives and recommended resources</h1>
 <p>Imagine a computing scheduler has several candidate service routes or
 allocation heuristics. Their rewards (success, throughput minus cost, or
@@ -190,7 +190,7 @@ stochastic bandit does not model action-dependent physical state
 transitions: the main consequence of an action for later choices is
 which information is revealed. The posterior over unknown reward
 parameters is an information state. We derived a small Bayes-adaptive
-bandit example in Lesson 17; now we study scalable policies and their
+bandit example in Chapter 17; now we study scalable policies and their
 statistical guarantees.</p>
 <p>By the end you should be able to:</p>
 <ul>
@@ -268,13 +268,13 @@ coupling, or delayed reward may invalidate it.</p>
 on that request. With full feedback, selecting an action would not hide
 the other outcomes; exploration can be much easier. With bandit
 feedback, our decision determines which data arrive.</p>
-<p>Throughout much of this lesson we <strong>maximize reward</strong>,
+<p>Throughout much of this chapter we <strong>maximize reward</strong>,
 as in reinforcement-learning bandit literature. If your engineering
 objective is a loss, define
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><mi>−</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">Y=-L</annotation></semantics></math>
 (or a bounded rescaling with higher reward preferred). If losses have
 rare severe penalties or safety constraints, ordinary mean-reward regret
-is not sufficient by itself (Lesson 16). The choice of reward is a
+is not sufficient by itself (Chapter 16). The choice of reward is a
 decision-design question, not an inference theorem.</p>
 <div class="panel"><h3>Bandit information flow</h3><div class="partition"><div class="partition-part reduced"><strong>History</strong><span>Observed rewards for selected arms</span></div><div class="partition-part added"><strong>Reward inference</strong><span>Mean estimates or a joint parameter posterior</span></div><div class="partition-part residual"><strong>Policy</strong><span>Choose next arm; observe its reward only</span></div></div><p class="lab-note">The policy changes the observations collected, which change future beliefs. Reward prediction and action selection are different mathematical objects. An unchosen arm's missing counterfactual is not a zero reward.</p></div>
 </section>
@@ -322,7 +322,7 @@ changes the state transition as well as immediate cost. In a classical
 bandit the best action does not depend on a physical state, and choosing
 one arm doesn’t physically change the other reward laws. However, the
 agent’s belief changes. The Bayes-adaptive state can be the reward
-posterior (Lesson 17). A contextual bandit observes a context
+posterior (Chapter 17). A contextual bandit observes a context
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>t</mi></msub><annotation encoding="application/x-tex">X_t</annotation></semantics></math>
 before acting, allowing
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mi>a</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mu_a(x)</annotation></semantics></math>
@@ -333,7 +333,7 @@ actions may depend on current allocation; an MDP/POMDP is more
 appropriate than a sequence of independent contextual decisions.</p>
 <p>A bandit can be used as a <strong>subroutine</strong> inside a larger
 architecture: select a solver heuristic each time an independent problem
-is presented, or select an action at a node of a search tree (Lesson
+is presented, or select an action at a node of a search tree (Chapter
 19). State dynamics and observation timing still need to be modeled at
 the level where they matter.</p>
 </section>
@@ -527,7 +527,7 @@ one method’s general superiority from one plotted run.</p>
 <h1>5. Upper confidence bounds: optimism under uncertainty</h1>
 <section id="derive-the-confidence-bonus" class="level2">
 <h2>5.1 Derive the confidence bonus</h2>
-<p>Recall Hoeffding’s inequality (Lesson 11) for IID samples in
+<p>Recall Hoeffding’s inequality (Chapter 11) for IID samples in
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math>.
 For the average of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
@@ -648,7 +648,7 @@ the infimum is
 <p>Near an interior mean,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>kl</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>,</mo><mi>p</mi><mo>+</mo><mi>Δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><msup><mi>Δ</mi><mn>2</mn></msup><mi>/</mi><mrow><mo stretchy="true" form="prefix">[</mo><mn>2</mn><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">\operatorname{kl}(p,p+\Delta)\approx\Delta^2/[2p(1-p)]</annotation></semantics></math>
 by Taylor expansion; the local curvature is Bernoulli Fisher information
-(Lesson 5). The regret difficulty depends on statistical
+(Chapter 5). The regret difficulty depends on statistical
 distinguishability, not just mean gap. KL-UCB uses an index solving
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>a</mi></msub><mo>kl</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mover><mi>μ</mi><mo accent="true">̂</mo></mover><mi>a</mi></msub><mo>,</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">N_a\operatorname{kl}(\hat\mu_a,u)\le f(t)</annotation></semantics></math>
 with largest feasible
@@ -758,7 +758,7 @@ at fixed data; it does not update the posterior.</p>
 </section>
 <section id="mcmc-versus-thompson-sampling" class="level2">
 <h2>6.3 MCMC versus Thompson sampling</h2>
-<p>Recall Lesson 9: an MCMC iteration applies one transition kernel to a
+<p>Recall Chapter 9: an MCMC iteration applies one transition kernel to a
 chain state, targeting a specified posterior invariant distribution.
 Metropolis, Metropolis–Hastings, Gibbs, or Langevin algorithms are
 inference procedures. When conjugate Beta/Gaussian posteriors are
@@ -807,7 +807,7 @@ Sample
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>)
 for Thompson.</li>
 <li>Counts or positive costs: use suitable likelihoods and priors
-(Lesson 2), integrating or modeling utility; avoid treating unbounded
+(Chapter 2), integrating or modeling utility; avoid treating unbounded
 rewards as if the basic UCB1 bound for
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math>
 applied.</li>
@@ -941,7 +941,7 @@ confidence width.</li>
 reward definition, and model. A low-regret unsafe policy may be
 unsuitable.</li>
 <li>A high-probability guarantee for fixed time is not automatically
-uniform in time or valid after data-dependent stopping (Lesson 6). Use
+uniform in time or valid after data-dependent stopping (Chapter 6). Use
 confidence sequences or appropriate time-uniform results for continual
 monitoring.</li>
 <li>Adaptive sampling does not inherently make a Bayesian likelihood
@@ -961,7 +961,7 @@ argument.</li>
 class="level2">
 <h2>8.1 Exact Bayesian dynamic programming benchmark</h2>
 <p>Return to the known-route versus experimental-route example from
-Lesson 17, with known reward
+Chapter 17, with known reward
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mn>0</mn></msub><annotation encoding="application/x-tex">r_0</annotation></semantics></math>,
 and a Beta posterior
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a,b)</annotation></semantics></math>
@@ -1052,7 +1052,7 @@ Let the conditional expected reward be</p>
 intervention. Logged conditional means
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>Y</mi><mo>∣</mo><mi>X</mi><mo>=</mo><mi>x</mi><mo>,</mo><mi>A</mi><mo>=</mo><mi>a</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">E[Y\mid X=x,A=a]</annotation></semantics></math>
 identify it under suitable exchangeability/consistency/positivity
-assumptions (Lesson 13). A policy
+assumptions (Chapter 13). A policy
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>∣</mo><msub><mi>H</mi><mi>t</mi></msub><mo>,</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\pi_t(a\mid H_t,x)</annotation></semantics></math>
 maps observed context to an action. The standard contextual comparator
 is the best action for each realized context,</p>
@@ -1086,7 +1086,7 @@ martingale noise is common. Define ridge design matrix and statistic</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>t</mi></msub><mo>=</mo><mi>λ</mi><mi>I</mi><mo>+</mo><munder><mo>∑</mo><mrow><mi>s</mi><mo>&lt;</mo><mi>t</mi></mrow></munder><msub><mi>ϕ</mi><mi>s</mi></msub><msubsup><mi>ϕ</mi><mi>s</mi><mi>⊤</mi></msubsup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>b</mi><mi>t</mi></msub><mo>=</mo><munder><mo>∑</mo><mrow><mi>s</mi><mo>&lt;</mo><mi>t</mi></mrow></munder><msub><mi>ϕ</mi><mi>s</mi></msub><msub><mi>Y</mi><mi>s</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mover><mi>θ</mi><mo accent="true">̂</mo></mover><mi>t</mi></msub><mo>=</mo><msubsup><mi>V</mi><mi>t</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><msub><mi>b</mi><mi>t</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">V_t=\lambda I+\sum_{s&lt;t}\phi_s\phi_s^\top,\qquad b_t=\sum_{s&lt;t}\phi_sY_s,\qquad \hat\theta_t=V_t^{-1}b_t.</annotation></semantics></math></p>
 <p>These follow by minimizing
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mrow><mi>s</mi><mo>&lt;</mo><mi>t</mi></mrow></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>Y</mi><mi>s</mi></msub><mo>−</mo><msubsup><mi>ϕ</mi><mi>s</mi><mi>⊤</mi></msubsup><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><mi>λ</mi><mo stretchy="false" form="postfix">∥</mo><mi>θ</mi><msubsup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">\sum_{s&lt;t}(Y_s-\phi_s^\top\theta)^2+\lambda\|\theta\|_2^2</annotation></semantics></math>.
-Ridge estimator and regularization (Lessons 4, 11) now drive sequential
+Ridge estimator and regularization (Chapters 4, 11) now drive sequential
 action choice. Features are selected by actions, so the design is
 adaptive. Directions with many diverse samples are well identified;
 directions with little excitation remain uncertain. With Gaussian noise
@@ -1107,7 +1107,7 @@ gives a valid radius for standard predictable features:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mi>t</mi></msub><mo>=</mo><mi>R</mi><msqrt><mrow><mn>2</mn><mo>log</mo><mfrac><mrow><mo>det</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>V</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup></mrow><mrow><mo>det</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><mi>δ</mi></mrow></mfrac></mrow></msqrt><mo>+</mo><msqrt><mi>λ</mi></msqrt><mi>S</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\beta_t=R\sqrt{2\log\frac{\det(V_t)^{1/2}}{\det(\lambda I)^{1/2}\delta}}+\sqrt\lambda S.</annotation></semantics></math></p>
 <p>This is not an IID OLS t interval. It accounts for adaptive sample
 features and regularization bias in the assumed setting. The geometric
-idea mirrors robust support functions from Lesson 16; optimism (maximize
+idea mirrors robust support functions from Chapter 16; optimism (maximize
 over plausible parameters) uses the upper extreme:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>max</mo><mrow><mi>θ</mi><mo>∈</mo><msub><mi>𝒞</mi><mi>t</mi></msub></mrow></munder><msup><mi>ϕ</mi><mi>⊤</mi></msup><mi>θ</mi><mo>=</mo><msup><mi>ϕ</mi><mi>⊤</mi></msup><msub><mover><mi>θ</mi><mo accent="true">̂</mo></mover><mi>t</mi></msub><mo>+</mo><msub><mi>β</mi><mi>t</mi></msub><msqrt><mrow><msup><mi>ϕ</mi><mi>⊤</mi></msup><msubsup><mi>V</mi><mi>t</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><mi>ϕ</mi></mrow></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">\max_{\theta\in\mathcal C_t}\phi^\top\theta=\phi^\top\hat\theta_t+\beta_t\sqrt{\phi^\top V_t^{-1}\phi}.</annotation></semantics></math></p>
 <p>Derive by expressing
@@ -1167,7 +1167,7 @@ prior
 then conjugacy gives</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>C</mi><mi>t</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><mo>=</mo><msubsup><mi>C</mi><mn>0</mn><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><mo>+</mo><msup><mi>σ</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup><munder><mo>∑</mo><mrow><mi>s</mi><mo>&lt;</mo><mi>t</mi></mrow></munder><msub><mi>ϕ</mi><mi>s</mi></msub><msubsup><mi>ϕ</mi><mi>s</mi><mi>⊤</mi></msubsup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>m</mi><mi>t</mi></msub><mo>=</mo><msub><mi>C</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mi>C</mi><mn>0</mn><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><msub><mi>m</mi><mn>0</mn></msub><mo>+</mo><msup><mi>σ</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup><munder><mo>∑</mo><mrow><mi>s</mi><mo>&lt;</mo><mi>t</mi></mrow></munder><msub><mi>ϕ</mi><mi>s</mi></msub><msub><mi>Y</mi><mi>s</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">C_t^{-1}=C_0^{-1}+\sigma^{-2}\sum_{s&lt;t}\phi_s\phi_s^\top,\qquad m_t=C_t\left(C_0^{-1}m_0+\sigma^{-2}\sum_{s&lt;t}\phi_sY_s\right).</annotation></semantics></math></p>
 <p>This is exactly the information-form Gaussian update you saw in
-Lesson 7, under a static parameter model. The log likelihood conditioned
+Chapter 7, under a static parameter model. The log likelihood conditioned
 on the adaptively chosen features/actions has this quadratic form if the
 decision mechanism depends on observed history and contexts and the
 stated residual model holds; the predictable feature conditional
@@ -1234,7 +1234,7 @@ information), use
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo>∣</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\pi(\theta\mid d)</annotation></semantics></math>
 instead; if it is a generative new observation informative about unknown
 CPTs, conditioning on it updates the parameter law as discussed in
-Lesson 14. Learned causal mechanisms and observation semantics determine
+Chapter 14. Learned causal mechanisms and observation semantics determine
 which posterior is relevant. The same joint posterior draw must be used
 for all actions. Otherwise correlations in the estimated reward
 differences are destroyed.</p>
@@ -1281,7 +1281,7 @@ risk criteria. For instance, require</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>Θ</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>G</mi><mi>a</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Θ</mi><mo>,</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>ϵ</mi><mo>∣</mo><mi>d</mi><mo>,</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mn>1</mn><mo>−</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">P_\Theta(G_a(\Theta,x)\le\epsilon\mid d,x)\ge1-\beta</annotation></semantics></math></p>
 <p>for a conditional failure-rate query
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>a</mi></msub><annotation encoding="application/x-tex">G_a</annotation></semantics></math>,
-before applying exploration among admissible actions (Lesson 16). This
+before applying exploration among admissible actions (Chapter 16). This
 is a posterior assurance rule, not by itself a frequentist safety
 guarantee or a promise about future distribution shift. Alternative
 safe-bandit designs use known safe baselines, confidence sets, budgets
@@ -1405,7 +1405,7 @@ the form</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mover><mi>μ</mi><mo accent="true">̂</mo></mover><mi>a</mi><mi>W</mi></msubsup><mo>+</mo><mi>c</mi><msqrt><mfrac><mrow><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>,</mo><mi>W</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msubsup><mi>N</mi><mi>a</mi><mi>W</mi></msubsup></mfrac></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">\hat\mu_a^W+c\sqrt{\frac{\log(\min(t,W))}{N_a^W}}.</annotation></semantics></math></p>
 <p>Index details and confidence guarantees depend on the chosen window
 and nonstationarity assumptions. Discounted methods use exponentially
-decaying weights (Lesson 15 signal-processing connection). Smaller
+decaying weights (Chapter 15 signal-processing connection). Smaller
 windows adapt faster but forget information, yielding noisier estimates
 and more exploration. More structured approaches use change-point
 detectors, dynamic logistic models, hidden Markov regimes or particle
@@ -1466,7 +1466,7 @@ exploration.</p>
 posterior draws per agent can be appropriate for independent decision
 mechanisms, but shared unknown model effects and contention require a
 joint action decision or coordination. If agents combine posterior
-updates, account for duplicates/common information (Lesson 15),
+updates, account for duplicates/common information (Chapter 15),
 otherwise they become falsely confident and stop exploring. A
 distributed learning architecture may allocate experiment budgets,
 communicate sufficient counts or parameter statistics, and coordinate
@@ -1509,7 +1509,7 @@ appropriate to changing conditions.</li>
 <tr class="header">
 <th>Concept</th>
 <th>What it is</th>
-<th>Relevant earlier lesson</th>
+<th>Relevant earlier chapter</th>
 </tr>
 </thead>
 <tbody>
@@ -1561,7 +1561,7 @@ node, rewards are simulated rollout estimates used to allocate
 computation. The underlying decision model may be already known;
 simulated outcomes are not new real-world evidence about its true
 unknown parameter unless you explicitly have a Bayesian model of that
-learning process. The next lesson will make this distinction
+learning process. The next chapter will make this distinction
 precise.</p>
 </section>
 <section id="problems" class="level1">
@@ -1745,7 +1745,7 @@ all 24 prompts.</p>
 <div class="panel flash-panel"><div class="control"><span id="flash-index">Card 1 of 24</span><output id="flash-mastered">0 mastered</output></div><progress id="flash-progress" value="0" max="24"></progress><button id="flash-card" class="flash-card" aria-label="Reveal flashcard answer"><span id="flash-side" class="type">Question</span><span id="flash-content">What makes feedback bandit feedback?</span><span id="flash-hint">Click or press Enter to flip</span></button><div class="flash-grade" id="flash-grade" hidden><button id="flash-review" class="secondary">Needs review</button><button id="flash-known">Mastered</button></div><div class="actions between"><button id="flash-prev" class="secondary">← Previous</button><button id="flash-next" class="secondary">Next →</button></div></div><div class="panel" id="static-flashcards"><h3>Review flashcards without JavaScript</h3><p class="muted">Questions and answers are shown below. Collapse individual answers if your viewer supports disclosure controls.</p><details class="static-flash" open><summary>1. What makes feedback bandit feedback?</summary><p>Only the chosen action&#x27;s outcome is observed, rather than rewards for all available actions.</p></details><details class="static-flash" open><summary>2. Classical stochastic bandit assumptions?</summary><p>Stationary reward laws, IID draws per arm conditional on the environment, action choice based on available history, and no action-dependent physical state transition.</p></details><details class="static-flash" open><summary>3. What is pathwise pseudo-regret?</summary><p>Σₜ(μ*−μ_Aₜ)=ΣₐΔₐNₐ(T); random through actions but not directly realized reward innovations.</p></details><details class="static-flash" open><summary>4. Why equals expected reward shortfall in expectation?</summary><p>E[Yₜ|Hₜ,Aₜ]=μ_Aₜ; apply the tower property.</p></details><details class="static-flash" open><summary>5. What is Bayesian regret?</summary><p>Expected fixed-model regret integrated over the prior on reward-model parameters.</p></details><details class="static-flash" open><summary>6. Cumulative versus simple regret?</summary><p>Cumulative sums opportunity cost while learning; simple regret evaluates the final recommended arm.</p></details><details class="static-flash" open><summary>7. Why can pure greedy learning fail?</summary><p>An initially unlucky superior arm may never be tried again; adaptive estimates then never correct that error.</p></details><details class="static-flash" open><summary>8. How does epsilon-greedy explore?</summary><p>With probability ε choose uniformly from available arms; otherwise choose an empirical best. Fixed positive ε typically gives linear regret.</p></details><details class="static-flash" open><summary>9. How does UCB1 choose the next action?</summary><p>Maximize empirical mean plus √(2 log(t)/Nₐ); initially pull every arm.</p></details><details class="static-flash" open><summary>10. Why does UCB have logarithmic instance-dependent regret?</summary><p>After O(log T/Δₐ²) pulls, a suboptimal arm can win only on concentration failures or ties; sum over arms and times.</p></details><details class="static-flash" open><summary>11. What determines information lower bounds?</summary><p>Arm distributions&#x27; KL divergence to an alternative environment making the arm optimal; distinguishability requires enough observations.</p></details><details class="static-flash" open><summary>12. Thompson sampling in one sentence?</summary><p>Draw a joint model from the posterior, choose the action with best expected reward in that model, observe its reward, update the posterior.</p></details><details class="static-flash" open><summary>13. What is Thompson probability matching?</summary><p>P(choose arm a | history) equals the posterior probability that a is optimal with consistent tie-breaking and exact posterior sampling.</p></details><details class="static-flash" open><summary>14. Bernoulli Beta posterior?</summary><p>Beta(α₀+s,β₀+f), for s successes and f failures under the independent conditional reward model.</p></details><details class="static-flash" open><summary>15. Why TS samples a parameter rather than an actual future reward?</summary><p>The policy explores plausible conditional mean rankings. Predictive outcome draws add aleatory noise unrelated to which arm has better mean.</p></details><details class="static-flash" open><summary>16. Is one Thompson decision one MCMC iteration?</summary><p>No. MCMC computes posterior samples; one decision may need many MCMC moves or direct sampling, followed by optimization, execution and inference update.</p></details><details class="static-flash" open><summary>17. Is Thompson sampling Bayes-optimal at every horizon?</summary><p>No. With one action left, the Bayes-optimal action maximizes posterior mean; TS may choose another arm. Full optimal policy plans future learning.</p></details><details class="static-flash" open><summary>18. What is contextual bandit regret?</summary><p>Sum of gaps between the mean of the best available action for each observed context and the mean of the action actually taken.</p></details><details class="static-flash" open><summary>19. What is the linear UCB bonus?</summary><p>βₜ√(φᵀVₜ⁻¹φ), the support of a confidence ellipsoid in the selected feature direction.</p></details><details class="static-flash" open><summary>20. What is elliptical potential?</summary><p>Adding φφᵀ to V increases log det V by log(1+φᵀV⁻¹φ); accumulated uncertainty is bounded by information gained.</p></details><details class="static-flash" open><summary>21. Why preserve joint CPT samples across actions?</summary><p>The probability of a utility difference depends on cross-action posterior covariance; independent draws destroy that correlation.</p></details><details class="static-flash" open><summary>22. What does IPS require?</summary><p>Logged action propensities, outcome consistency, appropriate conditional exchangeability and positive probability for target actions.</p></details><details class="static-flash" open><summary>23. What are stationary vs dynamic regret comparators?</summary><p>Stationary regret compares to a best fixed mean arm; dynamic regret compares to the best mean action at each time under a changing law.</p></details><details class="static-flash" open><summary>24. How does a bandit differ from a general MDP?</summary><p>Classical bandit actions affect observations used for learning, but do not change evolving physical state/context; MDPs model controlled state transitions.</p></details></div>
 </section>
 <section id="summary" class="level1">
-<h1>16. Synthesis and the next lesson</h1>
+<h1>16. Synthesis and the next chapter</h1>
 <p>The multi-armed bandit makes the link between statistics and decision
 theory unusually clear. Estimating an expected reward and posterior law
 is an inference problem. Selecting which experiment to run next is a
@@ -1771,14 +1771,14 @@ does not select a risk-aware decision or guarantee safety.</li>
 shared constraints and controlled physical state dynamics can invalidate
 naive bandit assumptions.</li>
 </ul>
-<p><strong>Next: Lesson 19 — Monte Carlo Tree Search.</strong> We will
+<p><strong>Next: Chapter 19 — Monte Carlo Tree Search.</strong> We will
 connect sequential planning to bandit allocation of simulation effort at
 decision nodes: selection, expansion, rollout, backpropagation, UCT,
 stochastic/chance transitions, belief-space planning and model
 uncertainty. We will distinguish search statistics, simulated evidence,
 and real-world Bayesian updating.</p>
 </section>
-<footer class="footer"><span>Statistics, Inference &amp; Statistical Learning · Standalone lesson</span><a href="#lesson-top">Back to top ↑</a></footer></main></div><script>"use strict";
+<footer class="footer"><span>Statistical Foundations of Intelligent Systems · Chapter 18</span><a href="#lesson-top">Back to top ↑</a></footer></main></div><script>"use strict";
 const byId = id => document.getElementById(id);
 const key = "statistics-course.lesson-18.v1";
 const defaults = () => ({problems:Array(6).fill(false),mastered:[],flashIndex:0,theme:null});
@@ -2089,7 +2089,7 @@ byId("flash-prev").addEventListener("click",()=>stepFlash(-1));byId("flash-next"
 byId("flash-review").addEventListener("click",()=>{state.mastered=state.mastered.filter(i=>i!==state.flashIndex);stepFlash(1);byId("flash-card").focus();});
 byId("flash-known").addEventListener("click",()=>{if(!state.mastered.includes(state.flashIndex))state.mastered.push(state.flashIndex);stepFlash(1);byId("flash-card").focus();});
 document.querySelectorAll(".problem-check").forEach(box=>box.addEventListener("change",()=>{state.problems[Number(box.dataset.index)]=box.checked;save();syncProgress();}));
-document.querySelectorAll(".reset-progress").forEach(b=>b.addEventListener("click",()=>{if(confirm("Reset all problem completion and flashcard mastery for Lesson 14?")){state.problems=Array(6).fill(false);state.mastered=[];state.flashIndex=0;flipped=false;save();renderFlash();}}));
+document.querySelectorAll(".reset-progress").forEach(b=>b.addEventListener("click",()=>{if(confirm("Reset all problem completion and flashcard mastery for Chapter 18?")){state.problems=Array(6).fill(false);state.mastered=[];state.flashIndex=0;flipped=false;save();renderFlash();}}));
 renderFlash();
 
 document.querySelectorAll(".mobile-nav .toc a").forEach(a=>a.addEventListener("click",()=>{document.querySelector(".mobile-nav details").open=false;}));
